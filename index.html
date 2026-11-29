@@ -418,6 +418,7 @@ section[data-theme="datos"] .btn-ghost{border-color:rgba(22,19,16,.3); color:var
     <a href="#cuerpo">Cuerpo</a>
     <a href="#agua">Agua</a>
     <a href="#clima">Clima</a>
+    <a href="#simulador">Simulador</a>
     <a href="#datos">Datos</a>
     <a href="#fuentes">Fuentes</a>
   </nav>
@@ -640,6 +641,362 @@ section[data-theme="datos"] .btn-ghost{border-color:rgba(22,19,16,.3); color:var
       <p>Una hectárea de dosel arbóreo produce el oxígeno que respira diariamente un grupo de 18 personas, y un 35% de la seguridad alimentaria mundial depende de polinizadores que necesitan bosques estables para reproducirse. Por eso la elección de especie importa: nativas como el mezquite o el huizache se adaptan al clima semiárido a costo casi nulo, mientras que especies exóticas como el eucalipto o el ficus exigen riego intensivo y dañan banquetas y tuberías con sus raíces invasivas.</p>
     </div>
   </div>
+</section>
+
+<!-- =====================================================================
+  SIMULADOR BUP v2 — pegar COMPLETO entre </section> de #clima y <section id="datos">
+  Opcional en <nav class="dots">:  <a href="#simulador">Simulador</a>
+  Trae sus propios tokens (mismos valores de tu página), fuentes y estilos base,
+  todo acotado a #simulador: se ve igual pegado en tu página o abierto solo.
+===================================================================== -->
+<section data-theme="simulador" id="simulador">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap');
+#simulador{
+  --canopy-950:#0E1A14;--canopy-800:#1B3328;--feozem-700:#5A2C18;--feozem-500:#9B4B2E;--feozem-300:#C97A4E;
+  --agua-800:#0F2F36;--agua-500:#3C92A0;--agua-300:#7FC4CE;--hoja-400:#B7D94C;--hoja-300:#CFE87E;--parchment-50:#F4F0E4;
+  --accent:var(--hoja-400);--accent-soft:rgba(183,217,76,.14);
+  --ink:var(--parchment-50);--ink-soft:rgba(244,240,228,.68);
+  --card-bg:rgba(244,240,228,.05);--card-border:rgba(244,240,228,.12);
+  --font-display:'Fraunces',serif;--font-body:'Inter',system-ui,sans-serif;--font-mono:'JetBrains Mono',monospace;
+  position:relative;padding-block:clamp(4rem,9vw,7.5rem);color:var(--ink);
+  font-family:var(--font-body);font-size:1.05rem;line-height:1.65;box-sizing:border-box;
+  background:linear-gradient(180deg,var(--agua-800) 0%,var(--canopy-950) 100%);}
+#simulador *{box-sizing:border-box}
+#simulador .container{max-width:1180px;margin-inline:auto;padding-inline:clamp(1.25rem,5vw,3.5rem)}
+#simulador .eyebrow{display:flex;align-items:center;gap:.65rem;font-family:var(--font-mono);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:1.1rem}
+#simulador .eyebrow::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
+#simulador .h2-row{display:flex;flex-direction:column;gap:1.1rem;max-width:760px;margin-bottom:2.75rem}
+#simulador h2{font-family:var(--font-display);font-weight:600;line-height:1.05;margin:0;font-size:clamp(2rem,3.4vw,2.85rem)}
+#simulador .lead{font-size:1.2rem;color:var(--ink-soft);max-width:680px;margin:0}
+#simulador .sim-grid{display:grid;grid-template-columns:320px minmax(0,1fr);gap:1.5rem;align-items:start}
+@media(max-width:980px){#simulador .sim-grid{grid-template-columns:1fr}}
+#simulador .panel{background:var(--card-bg);border:1px solid var(--card-border);border-radius:18px;padding:1.5rem}
+#simulador .ctl{margin-bottom:1.4rem}
+#simulador .ctl label{display:flex;justify-content:space-between;gap:.5rem;font-size:.92rem;font-weight:700;margin-bottom:.45rem}
+#simulador .ctl output{font-family:var(--font-mono);color:var(--accent);font-weight:700}
+#simulador input[type=range]{width:100%;accent-color:var(--hoja-400);height:28px}
+#simulador .hint{font-size:.8rem;color:var(--ink-soft);margin:.2rem 0 0;line-height:1.45}
+#simulador button{font-family:var(--font-body);font-size:.88rem;font-weight:500;color:var(--ink);cursor:pointer;background:transparent;
+  border:1px solid rgba(244,240,228,.28);border-radius:12px;padding:.6rem .8rem;text-align:left;transition:background .25s,border-color .25s,transform .25s}
+#simulador button:hover{border-color:var(--accent);transform:translateY(-1px)}
+#simulador button[aria-pressed=true]{background:var(--accent-soft);border-color:var(--accent)}
+#simulador button:focus-visible,#simulador input:focus-visible{outline:2px solid var(--agua-300);outline-offset:2px}
+#simulador .seg{display:grid;gap:.45rem}
+#simulador .seg small{display:block;color:var(--ink-soft);font-size:.76rem;font-weight:400}
+#simulador .quick{display:grid;grid-template-columns:1fr 1fr;gap:.45rem;margin-top:.6rem}
+#simulador .quick button{text-align:center;padding:.5rem}
+#simulador .quick button.sun{grid-column:1/-1}
+#simulador .scenes{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+@media(max-width:700px){#simulador .scenes{grid-template-columns:1fr}}
+#simulador .scene{border:1px solid var(--card-border);border-radius:18px;overflow:hidden;background:rgba(14,26,20,.5)}
+#simulador .scene h3{font-family:var(--font-body);font-size:.98rem;font-weight:700;margin:0;padding:.85rem 1rem .2rem}
+#simulador .scene p{font-family:var(--font-mono);font-size:.74rem;color:var(--ink-soft);margin:0;padding:0 1rem .6rem}
+#simulador .scene svg{width:100%;height:auto;display:block}
+#simulador svg text{font-family:var(--font-mono)}
+#simulador .drop{stroke-linecap:round;animation:simfall 1s linear infinite}
+@keyframes simfall{from{transform:translateY(-30px);opacity:1}to{transform:translateY(var(--d,150px));opacity:.2}}
+#simulador .inf{animation:siminf 2.2s linear infinite}
+@keyframes siminf{from{transform:translateY(0);opacity:1}to{transform:translateY(80px);opacity:0}}
+#simulador .heat{animation:simheat 3s ease-in-out infinite}
+@keyframes simheat{50%{transform:translateY(-8px)}}
+#simulador .wave{animation:simwave 3s linear infinite}
+@keyframes simwave{to{transform:translateX(60px)}}
+#simulador .sunray{transform-box:fill-box;transform-origin:center;animation:simspin 40s linear infinite}
+@keyframes simspin{to{transform:rotate(360deg)}}
+#simulador .tr{transition:transform .6s ease;transform-box:fill-box;transform-origin:50% 100%}
+#simulador .pp{transition:opacity .5s ease}
+#simulador .legend{display:none;align-items:center;gap:.7rem;margin-top:.8rem;font-family:var(--font-mono);font-size:.74rem;color:var(--ink-soft)}
+#simulador .legend i{flex:0 1 220px;height:9px;border-radius:9px;background:linear-gradient(90deg,hsl(158,75%,50%),hsl(75,75%,50%),hsl(32,75%,50%),hsl(0,75%,50%))}
+#simulador .kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:.8rem;margin-top:1rem}
+@media(max-width:1100px){#simulador .kpis{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:640px){#simulador .kpis{grid-template-columns:1fr 1fr}}
+#simulador .kpi{background:var(--card-bg);border:1px solid var(--card-border);border-radius:14px;padding:.95rem}
+#simulador .kpi b{display:block;font-family:var(--font-mono);font-size:1.3rem;color:var(--accent);line-height:1.15}
+#simulador .kpi span{font-size:.78rem;color:var(--ink-soft);display:block;margin-top:.3rem;line-height:1.4}
+#simulador .cmp{margin-top:1rem}
+#simulador .row{padding:.7rem 0;border-bottom:1px solid rgba(244,240,228,.1)}
+#simulador .row>div:first-child{font-size:.88rem;font-weight:600;margin-bottom:.35rem}
+#simulador .bar{display:grid;grid-template-columns:20px 1fr 118px;gap:.5rem;align-items:center;font-family:var(--font-mono);font-size:.76rem;color:var(--ink-soft);margin:.15rem 0}
+#simulador .bar i{display:block;height:9px;border-radius:9px;background:rgba(244,240,228,.08);overflow:hidden}
+#simulador .bar i u{display:block;height:100%;border-radius:9px;transition:width .5s ease}
+#simulador .bar .a u{background:var(--feozem-300)}#simulador .bar .b u{background:var(--hoja-400)}
+#simulador .bar em{font-style:normal;color:var(--ink);text-align:right}
+#simulador .note{font-size:.82rem;color:var(--ink-soft);margin:1rem 0 0}
+@media(prefers-reduced-motion:reduce){#simulador .drop,#simulador .inf,#simulador .heat,#simulador .wave,#simulador .sunray{animation:none}}
+#simulador .wfacts{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;margin-bottom:1rem}
+@media(max-width:700px){#simulador .wfacts{grid-template-columns:1fr}}
+#simulador .wgrid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;align-items:start}
+@media(max-width:980px){#simulador .wgrid{grid-template-columns:1fr}}
+#simulador .panel h3{font-family:var(--font-body);font-size:1rem;font-weight:700;margin:0 0 .3rem}
+#simulador .panel .sub{font-size:.82rem;color:var(--ink-soft);margin:0 0 1rem}
+#simulador .wctl{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:.8rem}
+@media(max-width:560px){#simulador .wctl{grid-template-columns:1fr}}
+#simulador .wctl label{display:flex;justify-content:space-between;font-size:.84rem;font-weight:700}
+#simulador .wctl output{font-family:var(--font-mono);color:var(--accent)}
+#simulador .cal{display:grid;grid-template-columns:96px repeat(12,1fr);gap:3px;font-family:var(--font-mono);font-size:.68rem;align-items:stretch}
+#simulador .cal>span{color:var(--ink-soft);display:flex;align-items:center;font-size:.72rem;font-family:var(--font-body)}
+#simulador .cal>b{font-weight:500;text-align:center;color:var(--ink-soft)}
+#simulador .cal>i{font-style:normal;min-height:30px;border-radius:5px;display:flex;align-items:flex-end;justify-content:center;color:#0E1A14;font-weight:700;overflow:hidden;position:relative}
+#simulador .cal>i u{position:absolute;left:0;right:0;bottom:0;background:var(--agua-500);opacity:.8;text-decoration:none}
+#simulador .cal>i s{position:relative;text-decoration:none;padding-bottom:2px}
+#simulador .wnote{font-size:.78rem;color:var(--ink-soft);margin:.9rem 0 0}
+</style>
+<div class="container">
+  <div class="eyebrow">Simulador interactivo</div>
+  <div class="h2-row">
+    <h2>Un mismo predio, dos futuros.</h2>
+    <p class="lead">Mueve la superficie, la lluvia y la madurez del proyecto y compara en vivo un terreno convencional con un Nodo de Bosque Urbano Productivo.</p>
+  </div>
+
+  <div class="sim-grid">
+    <div class="panel" aria-label="Controles del simulador">
+      <div class="ctl"><label for="s-area">Superficie del predio <output id="o-area"></output></label>
+        <input type="range" id="s-area" min="800" max="6000" step="100" value="3000">
+        <p class="hint">800 m² (colonia de alta densidad) a 6,000 m² (máximo recomendado).</p></div>
+      <div class="ctl"><label for="s-rain">Precipitación <output id="o-rain"></output></label>
+        <input type="range" id="s-rain" min="0" max="530" step="5" value="530">
+        <div class="quick">
+          <button type="button" id="q-storm" aria-pressed="false">Tormenta: 30 mm en 1 h</button>
+          <button type="button" id="q-year" aria-pressed="true">Ciclo anual: 530 mm</button>
+          <button type="button" id="q-sun" class="sun" aria-pressed="false">Sin lluvia · día soleado (32 °C)</button></div></div>
+      <div class="ctl"><label for="s-mod">Módulos del Mercado Verde <output id="o-mod"></output></label>
+        <input type="range" id="s-mod" min="8" max="24" step="1" value="16">
+        <p class="hint" id="h-mod"></p></div>
+      <div class="ctl" style="margin-bottom:0"><label id="l-stage">Etapa de madurez</label>
+        <div class="seg" role="group" aria-labelledby="l-stage" id="stages"></div></div>
+    </div>
+
+    <div>
+      <div class="scenes">
+        <div class="scene"><h3>A · Predio convencional</h3><p id="t-a"></p>
+          <svg id="svgA" viewBox="0 0 480 360" role="img" aria-label="Predio de concreto: la lluvia se encharca y el sol lo calienta"></svg></div>
+        <div class="scene"><h3>B · Nodo de Bosque Urbano Productivo</h3><p id="t-b"></p>
+          <svg id="svgB" viewBox="0 0 480 360" role="img" aria-label="Nodo BUP con dosel, módulos, cisterna, jardín de agua y personas"></svg></div>
+      </div>
+      <div class="legend" id="legend"><span>Más fresco</span><i></i><span>Más caliente</span></div>
+      <div class="kpis" id="kpis"></div>
+      <div class="panel cmp"><div id="rows"></div><p class="note" id="note"></p></div>
+    </div>
+  </div>
+
+  <div class="h2-row" style="margin-top:4.5rem">
+    <div class="eyebrow">Escasez de agua en Aguascalientes</div>
+    <h2>Lo que pasa bajo la ciudad.</h2>
+    <p class="lead">El acuífero del que depende la capital extrae más de lo que recibe. Mira cuánto aporta un nodo, cuántos km² de Bosques Urbanos Productivos harían falta para cerrar el déficit y cómo se comporta el agua mes a mes.</p>
+  </div>
+  <div class="wfacts">
+    <div class="kpi"><b>235–250 hm³/año</b><span>recarga media anual del Valle de Aguascalientes, según la fuente consultada</span></div>
+    <div class="kpi"><b>≈100–115 hm³/año</b><span>déficit entre lo que se extrae y lo que se recarga (se usa 115 en el simulador)</span></div>
+    <div class="kpi"><b>≈2 m/año</b><span>abatimiento promedio del nivel del agua, con máximos de hasta 6 m/año en el oriente</span></div>
+  </div>
+  <div class="wgrid">
+    <div class="panel">
+      <h3>Nivel del acuífero con y sin BUP</h3>
+      <p class="sub">Descenso acumulado del agua subterránea si se mantiene el ritmo actual.</p>
+      <div class="wctl">
+        <div><label for="w-y">Años proyectados <output id="o-wy"></output></label><input type="range" id="w-y" min="1" max="20" value="10"></div>
+        <div><label for="w-n">Bosques Urbanos Productivos <output id="o-wn"></output></label><input type="range" id="w-n" min="0" max="100" step="1" value="20"></div>
+      </div>
+      <svg id="svgW" viewBox="0 0 460 240" style="width:100%;height:auto" role="img" aria-label="Descenso del nivel del acuífero sin y con nodos BUP"></svg>
+      <div class="kpis" id="wk" style="grid-template-columns:1fr 1fr"></div>
+      <p class="wnote">Cada m² de BUP suma el agua que infiltra más la de la cisterna que deja de pedirse a pozos (ciclo de 530 mm, con el predio, los módulos y la etapa que elegiste arriba). El slider llega hasta la superficie que cubriría todo el déficit; esa cifra cambia con la etapa de madurez.</p>
+    </div>
+    <div class="panel">
+      <h3>Calendario de agua: un año en el nodo</h3>
+      <p class="sub">Cuánta agua pide cada mes a la red municipal: predio convencional (A) frente a nodo BUP (B).</p>
+      <div class="cal" id="cal"></div>
+      <div class="kpis" id="ck" style="grid-template-columns:1fr 1fr"></div>
+      <p class="wnote">Distribución mensual de lluvia aproximada (cerca del 86 % cae entre junio y octubre) y demanda constante de riego y comercios; son supuestos ilustrativos, editables en <code>W</code> y en la demanda <code>D</code>.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+const $=id=>document.getElementById(id), fmt=n=>Math.round(n).toLocaleString('es-MX');
+const ST=[
+ {n:'Establecimiento',y:'Años 1–3',d:'riego asistido, desarrollo radicular',cool:2,core:4,ie:.45,ci:.03,jf:.15,rate:15,eff:.5,ann:25,dep:70,tree:.4},
+ {n:'Consolidación',y:'Años 2–5',d:'cisternas conectadas, cobertura parcial',cool:3.5,core:6,ie:.7,ci:.08,jf:.20,rate:27,eff:.85,ann:45,dep:30,tree:.7},
+ {n:'Madurez y autonomía',y:'Año 5+',d:'dosel completo de mezquites, huizaches y tepozanes',cool:5,core:8,ie:.9,ci:.15,jf:.25,rate:40,eff:1,ann:60,dep:0,tree:1}];
+const ROOF=20, BASE=32, PCOL=['#F4F0E4','#CFE87E','#C97A4E','#7FC4CE'];
+let st=2, userMod=false;
+const area=$('s-area'),rain=$('s-rain'),mod=$('s-mod');
+
+ST.forEach((s,i)=>{const b=document.createElement('button');b.type='button';
+  b.innerHTML=(i+1)+'. '+s.n+'<small>'+s.y+' · '+s.d+'</small>';
+  b.onclick=()=>{st=i;update()};$('stages').appendChild(b)});
+
+function person(id,x,y,c){return '<g class="pp" id="'+id+'" opacity="0"><circle cx="'+x+'" cy="'+(y-16)+'" r="3.2" fill="'+c+'"/><path d="M'+x+' '+(y-12)+'v8M'+x+' '+(y-4)+'l-3 5M'+x+' '+(y-4)+'l3 5M'+(x-4)+' '+(y-10)+'h8" stroke="'+c+'" stroke-width="1.8" fill="none" stroke-linecap="round"/></g>'}
+function drops(g,n,x0,x1,y0,dy,col){let h='';for(let i=0;i<n;i++){const x=x0+((i*83.7)%(x1-x0));
+  h+='<line class="drop" x1="'+x+'" y1="'+(y0+(i*37)%40)+'" x2="'+(x-3)+'" y2="'+(y0+10+(i*37)%40)+'" stroke="'+col+'" stroke-width="1.6" style="--d:'+dy+'px;animation-delay:-'+((i*0.37)%1).toFixed(2)+'s"/>'}g.innerHTML=h}
+const sunSVG=(id,x,y)=>'<g id="'+id+'" opacity="0"><circle cx="'+x+'" cy="'+y+'" r="34" fill="#f2c94c" opacity=".25"/><g class="sunray" stroke="#f2c94c" stroke-width="3" stroke-linecap="round"><path d="M'+x+' '+(y-34)+'v-10M'+x+' '+(y+34)+'v10M'+(x-34)+' '+y+'h-10M'+(x+34)+' '+y+'h10M'+(x-24)+' '+(y-24)+'l-7-7M'+(x+24)+' '+(y-24)+'l7-7M'+(x-24)+' '+(y+24)+'l-7 7M'+(x+24)+' '+(y+24)+'l7 7"/></g><circle cx="'+x+'" cy="'+y+'" r="20" fill="#f2c94c"/></g>';
+const cloudSVG=(id,x,y)=>'<g id="'+id+'" fill="#56656a"><ellipse cx="'+x+'" cy="'+y+'" rx="46" ry="14"/><ellipse cx="'+(x+30)+'" cy="'+(y+4)+'" rx="40" ry="12"/><ellipse cx="'+(x+190)+'" cy="'+(y-4)+'" rx="50" ry="14"/><ellipse cx="'+(x+250)+'" cy="'+(y+6)+'" rx="40" ry="12"/></g>';
+const AX=[44,118,196,270,350], BX=i=>64+((i*0.618034)%1)*284;
+
+// ---------- Escena A ----------
+let a='<defs><linearGradient id="aHg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e2452f" stop-opacity="0"/><stop offset="1" stop-color="#e2452f" stop-opacity=".7"/></linearGradient></defs>'+
+'<rect width="480" height="360" fill="#2a2f2e"/><rect width="480" height="200" fill="#3b4547"/>'+
+sunSVG('aSun',60,56)+cloudSVG('aCloud',90,34)+
+'<rect id="aHeatBg" y="20" width="480" height="180" fill="url(#aHg)" opacity="0"/>'+
+'<g id="aWaves" fill="none" stroke="#ff7a3c" stroke-width="3" stroke-linecap="round" opacity=".4"><g class="heat"><path d="M40 190q10-20 0-40t0-40"/><path d="M110 190q10-20 0-40t0-40"/></g><g class="heat" style="animation-delay:-1s"><path d="M200 190q10-20 0-40t0-40"/><path d="M290 190q10-20 0-40t0-40"/></g><g class="heat" style="animation-delay:-2s"><path d="M380 190q10-20 0-40t0-40"/><path d="M450 190q10-20 0-40t0-40"/></g></g>'+
+'<g id="aRain"></g>'+
+'<rect y="200" width="480" height="14" fill="#8b8f8d"/><rect y="214" width="480" height="146" fill="#4a4f4d"/>'+
+'<rect id="aHot" y="200" width="480" height="14" fill="#e2452f" opacity="0"/>';
+AX.forEach((x,i)=>a+=person('pa'+i,x,206,PCOL[i%4]));
+a+='<rect x="410" y="196" width="56" height="150" rx="6" fill="#1d2221" stroke="#8b8f8d"/><rect id="aDrain" x="412" y="346" width="52" height="0" fill="#7FC4CE" opacity=".85"/>'+
+'<g id="aFlood" opacity="0"><path id="aFlW" class="wave" fill="#7FC4CE" fill-opacity=".62" d=""/></g>'+
+'<text x="438" y="190" fill="#f4f0e4" font-size="10" text-anchor="middle">Drenaje</text>'+
+'<text x="16" y="290" fill="#f4f0e4" font-size="12">Concreto impermeable</text><text id="aCap" x="16" y="308" fill="#cfd3d0" font-size="11"></text><text id="aTemp" x="16" y="336" fill="#ffb08a" font-size="11"></text>';
+$('svgA').innerHTML=a;
+
+// ---------- Escena B ----------
+let b='<defs><linearGradient id="bsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2d5b66"/><stop offset="1" stop-color="#3f7a73"/></linearGradient></defs>'+
+'<rect width="480" height="360" fill="#4a2a1a"/><rect width="480" height="190" fill="url(#bsky)"/>'+
+sunSVG('bSun',436,50)+cloudSVG('bCloud',70,34);
+[[0,62],[62,143],[205,145],[350,130]].forEach((z,i)=>b+='<rect id="bz'+i+'" x="'+z[0]+'" y="20" width="'+z[1]+'" height="170" opacity="0"/>');
+b+='<g id="bRain"></g>'+
+'<rect y="190" width="480" height="170" fill="#5A2C18"/><rect y="190" width="480" height="8" fill="#6d8f3a"/>'+
+'<g id="bShadow" fill="#000" opacity="0"><ellipse cx="242" cy="194" rx="30" ry="4"/><ellipse cx="290" cy="194" rx="36" ry="4"/><ellipse cx="331" cy="194" rx="26" ry="4"/></g>'+
+'<rect y="318" width="480" height="42" fill="#0F2F36"/><path d="M0 326q30-8 60 0t60 0 60 0 60 0 60 0 60 0 60 0 60 0" stroke="#3C92A0" fill="none" stroke-width="2"/><text x="240" y="348" fill="#7FC4CE" font-size="10" text-anchor="middle">Acuífero · recarga</text>'+
+'<g fill="#7aa63a"><circle cx="18" cy="182" r="10"/><circle cx="36" cy="184" r="8"/><circle cx="54" cy="183" r="9"/></g>'+
+'<polygon points="66,160 126,152 126,190 66,190" fill="#2a1d14"/><polygon points="62,160 130,148 130,153 62,165" fill="#CFE87E"/><polygon points="136,160 196,152 196,190 136,190" fill="#2a1d14"/><polygon points="132,160 200,148 200,153 132,165" fill="#CFE87E"/>'+
+'<path d="M128 168v40M198 168v40" stroke="#7FC4CE" stroke-width="2"/>'+
+'<rect x="84" y="212" width="132" height="62" rx="8" fill="#0F2F36" stroke="#7FC4CE"/><rect id="bCis" x="86" y="272" width="128" height="0" fill="#3C92A0"/><text x="150" y="228" fill="#f4f0e4" font-size="9" text-anchor="middle">Cisterna subterránea</text>'+
+'<path d="M150 274v14M150 288l-30 10M150 288l30 10" stroke="#7FC4CE" stroke-dasharray="3 3" fill="none"/>'+
+'<g id="bTrees" fill="#2f6b34"><g class="tr"><rect x="238" y="140" width="8" height="50" fill="#3a2414"/><circle cx="242" cy="124" r="34"/></g><g class="tr"><rect x="286" y="130" width="8" height="60" fill="#3a2414"/><circle cx="290" cy="110" r="40"/></g><g class="tr"><rect x="328" y="146" width="7" height="44" fill="#3a2414"/><circle cx="331" cy="132" r="28"/></g></g>';
+for(let i=0;i<24;i++)b+=person('pb'+i,BX(i),192+(i%3)*2,PCOL[i%4]);
+b+='<clipPath id="bTrC"><path d="M366 190L376 214H436L446 190ZM452 190V232H460V190Z"/></clipPath><path d="M366 190L376 214H436L446 190ZM452 190V232H460V190Z" fill="#2a1810"/><rect id="bGW" x="366" y="232" width="100" height="0" fill="#3C92A0" clip-path="url(#bTrC)"/><g id="bInf" fill="#7FC4CE"></g>'+
+'<g id="bTemps" opacity="0" fill="#f4f0e4" font-size="11" font-weight="700" text-anchor="middle"><text x="31" y="38"></text><text x="134" y="38"></text><text x="278" y="38"></text><text x="415" y="38"></text></g>'+
+'<g fill="#f4f0e4" font-size="9"><text x="6" y="172">Perímetro</text><text x="70" y="142">Módulos</text><text x="262" y="206">Núcleo</text><text x="366" y="176">Jardín de agua</text><text x="352" y="248">Zanja de infiltración</text></g>';
+$('svgB').innerHTML=b;
+(function(){let h='';for(let i=0;i<5;i++)h+='<circle class="inf" cx="'+(384+i*12)+'" cy="200" r="3" style="animation-delay:-'+(i*0.4)+'s"/>';h+='<circle class="inf" cx="456" cy="205" r="3"/>';
+ for(let i=0;i<3;i++)h+='<circle class="inf" cx="'+(268+i*30)+'" cy="214" r="3" style="animation-delay:-'+(i*0.7)+'s"/>';
+ $('bInf').innerHTML=h})();
+
+const heat=t=>'hsl('+Math.max(0,Math.min(190,190-(t-22)/12*190))+',75%,50%)';
+
+function calc(Rov){
+  const A=+area.value,R=(Rov===undefined?+rain.value:Rov),N=+mod.value,s=ST[st];
+  const roof=N*ROOF, V=A*R, Vr=roof*R, Vg=Math.max(0,A-roof)*R;
+  const captured=Vr*.9, stored=captured*s.eff;
+  const ci=Vg*s.ci, avail=Vg-ci;
+  const inf=avail*s.ie+Math.min(24000*Math.max(1,R/30),avail*(1-s.ie));
+  const runA=V*.95, runB=Math.max(0,V-ci-inf-stored);
+  const ann=R===0?0:s.ann*(.92+.08*Math.min(1,R/530));
+  return {A,R,N,s,roof,V,captured,stored,inf,runA,runB,pctA:95,pctB:V?runB/V*100:0,ann,dep:R===0?100:s.dep,jobs:N*2,garden:A*s.jf};
+}
+const ROWS=[
+ ['Temperatura a nivel peatonal',m=>[BASE,BASE-m.s.cool,40,v=>v.toFixed(1)+' °C']],
+ ['Agua de lluvia aprovechada',m=>[0,m.stored,Math.max(m.stored,1),v=>fmt(v)+' L']],
+ ['Agua infiltrada al subsuelo',m=>[0,m.inf,Math.max(m.inf,1),v=>fmt(v)+' L']],
+ ['Escorrentía hacia el drenaje (% de la lluvia)',m=>[m.pctA,m.pctB,100,v=>v.toFixed(0)+' %']],
+ ['Dependencia de la red municipal en temporada de lluvias',m=>[100,m.dep,100,v=>v.toFixed(0)+' %']],
+ ['Empleos directos',m=>[0,m.jobs,48,v=>fmt(v)]]];
+$('rows').innerHTML=ROWS.map((r,i)=>'<div class="row"><div>'+r[0]+'</div>'+
+ ['a','b'].map(c=>'<div class="bar"><span>'+c.toUpperCase()+'</span><i class="'+c+'"><u id="u'+i+c+'" style="width:0"></u></i><em id="e'+i+c+'"></em></div>').join('')+'</div>').join('');
+
+function update(){
+  if(!userMod)mod.value=Math.round(8+(area.value-800)/5200*16);
+  const m=calc(),s=m.s,sun=m.R===0;
+  $('o-area').textContent=fmt(m.A)+' m²';
+  $('o-rain').textContent=sun?'Sin lluvia':m.R+' mm';
+  $('o-mod').textContent=m.N+' módulos';
+  $('h-mod').textContent='Techos: '+fmt(m.roof)+' m² (20 m² c/u, pendiente ≥ 5 %, escorrentía 0.90). Se ajusta al tamaño del predio; puedes moverlo.';
+  $('q-storm').setAttribute('aria-pressed',m.R===30);$('q-year').setAttribute('aria-pressed',m.R===530);$('q-sun').setAttribute('aria-pressed',sun);
+  [...$('stages').children].forEach((x,i)=>x.setAttribute('aria-pressed',i===st));
+  $('legend').style.display=sun?'flex':'none';
+
+  // cielo
+  ['aSun','bSun'].forEach(i=>$(i).setAttribute('opacity',sun?1:0));
+  ['aCloud','bCloud'].forEach(i=>$(i).setAttribute('opacity',sun?0:1));
+
+  // ===== A =====
+  $('t-a').textContent=sun?'Aire '+BASE+' °C · el concreto retiene el calor':BASE+' °C · 0 L aprovechados · encharcamiento';
+  $('aHeatBg').setAttribute('opacity',sun?1:0);$('aHot').setAttribute('opacity',sun?.85:0);
+  $('aWaves').setAttribute('opacity',sun?1:0);
+  drops($('aRain'),sun?0:Math.round(4+m.R/530*36),10,400,10,190,'#9fc9d3');
+  const H=sun?0:Math.min(120,Math.sqrt(m.R/530)*120);
+  let d='M-60 '+(200-H);for(let i=0;i<22;i++)d+=(i?'t30 0':'q15 -4 30 0');
+  d+='V214H-60Z';$('aFlW').setAttribute('d',d);$('aFlood').setAttribute('opacity',sun?0:1);
+  const dh=sun?0:Math.min(150,40+m.R*4);$('aDrain').setAttribute('y',346-dh);$('aDrain').setAttribute('height',dh);
+  const na=sun?1:0;AX.forEach((x,i)=>$('pa'+i).setAttribute('opacity',i<na?1:0));
+  $('aCap').textContent=sun?'Sin sombra: pocas personas en la zona':'Calle intransitable · infiltración ≈ 0 mm/h · lámina ≈ '+Math.round(m.R*.95)+' mm';
+  $('aTemp').textContent=sun?'Superficie muy caliente: sol directo todo el día':'';
+
+  // ===== B =====
+  const zt=[BASE-s.cool*.5,BASE-s.cool*.6,BASE-s.core,BASE-s.core+1.5];
+  $('t-b').textContent=sun?'Núcleo '+(BASE-s.core).toFixed(0)+' °C · sombra y evaporación del dosel':(BASE-s.core)+' °C en el núcleo · '+m.N+' módulos · '+m.N+' personas';
+  zt.forEach((t,i)=>{const z=$('bz'+i);z.setAttribute('fill',heat(t));z.setAttribute('opacity',sun?.5:0);$('bTemps').children[i].textContent=t.toFixed(1)+' °C'});
+  $('bTemps').setAttribute('opacity',sun?1:0);$('bShadow').setAttribute('opacity',sun?.4:0);
+  drops($('bRain'),sun?0:Math.round(4+m.R/530*36),10,470,10,170,'#9fc9d3');
+  [...$('bTrees').children].forEach((t,i)=>t.style.transform='scale('+(s.tree*(1-i*.05)).toFixed(2)+')');
+  const full=Math.min(1,m.stored/Math.max(1,ROOF*m.N*530*.9)),ch=Math.round(58*Math.max(m.stored>0?.06:0,full));
+  $('bCis').setAttribute('y',272-ch);$('bCis').setAttribute('height',ch);
+  $('bInf').setAttribute('opacity',sun?0:Math.min(1,.4+s.ie*.6));
+  const hw=sun?0:Math.min(42,10+Math.sqrt(m.R/530)*32*(.6+.4*s.ie));$('bGW').setAttribute('y',232-hw);$('bGW').setAttribute('height',hw);
+  for(let i=0;i<24;i++)$('pb'+i).setAttribute('opacity',i<m.N?1:0);
+
+  // KPIs y barras
+  $('kpis').innerHTML=[
+   [fmt(m.captured),'L captados en techos ('+fmt(m.captured/1000)+' tinacos de 1,000 L); '+fmt(m.stored)+' L almacenados bajo tierra'],
+   [fmt(m.inf),'L infiltrados al acuífero · '+s.rate+' mm/h · jardín de agua '+fmt(m.garden)+' m² ('+Math.round(s.jf*100)+' %)'],
+   ['−'+s.cool+' °C','a nivel peatonal; hasta −'+s.core+' °C en el núcleo'],
+   [fmt(m.jobs),'empleos directos (2 por módulo) frente a 0'],
+   [m.ann.toFixed(0)+' %','menos agua de la red al año; '+(100-m.dep)+' % de autonomía en lluvias']
+  ].map(k=>'<div class="kpi"><b>'+k[0]+'</b><span>'+k[1]+'</span></div>').join('');
+  ROWS.forEach((r,i)=>{const [x,y,max,f]=r[1](m);
+    $('u'+i+'a').style.width=Math.max(x?2:0,x/max*100)+'%';$('e'+i+'a').textContent=f(x);
+    $('u'+i+'b').style.width=Math.max(y?2:0,y/max*100)+'%';$('e'+i+'b').textContent=f(y)});
+  $('note').textContent='Escorrentía: A ≈ '+fmt(m.runA)+' L al drenaje; B ≈ '+fmt(m.runB)+' L. '+
+    (st===2?'En Fase 3 el 15–20 % de las cuotas de locatarios se reinvierte en el mantenimiento del bosque. ':'')+
+    'Modelo ilustrativo con los parámetros técnicos del proyecto BUP; no sustituye un estudio hidrológico.';
+  water();
+}
+const W=[.02,.01,.01,.015,.03,.18,.22,.21,.16,.095,.02,.03], MES='ENE FEB MAR ABR MAY JUN JUL AGO SEP OCT NOV DIC'.split(' ');
+const DEFICIT=115e9; // litros/año (115 hm³)
+function water(){
+  const y=+$('w-y').value;
+  $('o-wy').textContent=y+(y===1?' año':' años');
+  const m=calc(530), per=m.inf+m.stored, perM2=per/m.A, need=perM2>0?DEFICIT/perM2/1e6:0;
+  const wn=$('w-n'); wn.max=Math.max(10,Math.ceil(need*1.05/10)*10);
+  const km=+wn.value, tot=km*1e6*perM2, cov=Math.min(1,tot/DEFICIT), nb=Math.round(km*1e6/m.A);
+  $('o-wn').textContent=(km<10?km.toFixed(1):fmt(km))+' km²';
+  const dA=2*y, dB=dA*(1-cov), Y=v=>(60+v*3.4).toFixed(1);
+  const col=(x,d,lab,c)=>'<rect x="'+x+'" y="30" width="160" height="200" fill="#5A2C18"/><rect x="'+x+'" y="'+Y(d)+'" width="160" height="'+(230-Y(d))+'" fill="#3C92A0" opacity=".85"/>'+
+   '<line x1="'+x+'" x2="'+(x+160)+'" y1="60" y2="60" stroke="#F4F0E4" stroke-dasharray="4 4" opacity=".7"/>'+
+   '<text x="'+(x+80)+'" y="20" fill="#f4f0e4" font-size="11" text-anchor="middle">'+lab+'</text>'+
+   '<text x="'+(x+80)+'" y="'+(+Y(d)-6)+'" fill="'+c+'" font-size="12" font-weight="700" text-anchor="middle">−'+d.toFixed(1)+' m</text>';
+  $('svgW').innerHTML=col(30,dA,'A · Sin BUP','#ffb08a')+col(270,dB,'B · Con '+(km<10?km.toFixed(1):fmt(km))+' km² de BUP','#CFE87E')+'<text x="230" y="56" fill="#f4f0e4" font-size="9" text-anchor="middle" opacity=".7">nivel inicial</text>';
+    $('wk').innerHTML=[[(tot/1e9).toFixed(tot<1e9?3:2)+' hm³','de agua al año que recarga o deja de extraerse (≈ '+fmt(nb)+' bosques de '+fmt(m.A)+' m²)'],
+   [(cov*100).toFixed(cov<.01?2:1)+' %','del déficit anual cubierto'],
+   [fmt(perM2),'litros al año por m² de bosque (infiltración + cisterna)'],[fmt(need)+' km²','de BUP para cerrar el déficit completo (con la configuración actual)']]
+   .map(k=>'<div class="kpi"><b>'+k[0]+'</b><span>'+k[1]+'</span></div>').join('');
+  // calendario
+  const s=m.s, S=m.stored, D=S/(s.ann/100)||1, cap=S*.35; let stor=0,peak=0,sh=[],lv=[];
+  for(let k=0;k<24;k++){const i=k%12,avail=stor+S*W[i],d=D/12,use=Math.min(avail,d);
+    stor=Math.min(cap,avail-use);if(k>=12){sh.push((d-use)/d);lv.push(stor);peak=Math.max(peak,avail)}}
+  const wmax=Math.max(...W), cl=p=>'hsl('+(100-p*75)+',65%,'+(62-p*6)+'%)';
+  let h='<span></span>'+MES.map(x=>'<b>'+x+'</b>').join('')+'<span>Lluvia</span>'+W.map(w=>'<i style="background:rgba(244,240,228,.06)"><u style="height:'+(w/wmax*100)+'%"></u></i>').join('')+
+   '<span>Red · A</span>'+W.map(()=>'<i style="background:var(--feozem-300)"><s>100</s></i>').join('')+
+   '<span>Red · B</span>'+sh.map(p=>'<i style="background:'+cl(p)+'"><s>'+Math.round(p*100)+'</s></i>').join('');
+  $('cal').innerHTML=h;
+  const dem=sh.reduce((a,p)=>a+p,0)/12, rainy=[5,6,7,8,9].reduce((a,i)=>a+sh[i],0)/5, days=Math.round(peak/(D/365));
+  $('ck').innerHTML=[[Math.round((1-dem)*100)+' %','menos agua de la red en el año (valores en % de demanda mensual)'],
+   [Math.round(rainy*100)+' %','dependencia de la red en jun–oct (A: 100 %)'],
+   [fmt(days)+' días','de autonomía con la cisterna llena si se corta la red'],
+   [fmt(D)+' L','demanda anual supuesta (riego + comercios)']].map(k=>'<div class="kpi"><b>'+k[0]+'</b><span>'+k[1]+'</span></div>').join('');
+}
+$('w-y').oninput=$('w-n').oninput=water;
+area.oninput=()=>{userMod=false;update()};
+rain.oninput=update;
+mod.oninput=()=>{userMod=true;update()};
+$('q-storm').onclick=()=>{rain.value=30;update()};
+$('q-year').onclick=()=>{rain.value=530;update()};
+$('q-sun').onclick=()=>{rain.value=0;update()};
+update();
+})();
+</script>
 </section>
 
 <!-- ============ 05 DATOS ============ -->
