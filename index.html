@@ -670,7 +670,7 @@ section[data-theme="datos"] .btn-ghost{border-color:rgba(22,19,16,.3); color:var
 #simulador h2{font-family:var(--font-display);font-weight:600;line-height:1.05;margin:0;font-size:clamp(2rem,3.4vw,2.85rem)}
 #simulador .lead{font-size:1.2rem;color:var(--ink-soft);max-width:680px;margin:0}
 #simulador .sim-grid{display:grid;grid-template-columns:320px minmax(0,1fr);gap:1.5rem;align-items:start}
-@media(max-width:980px){#simulador .sim-grid{grid-template-columns:1fr}}
+@media(max-width:980px){#simulador .sim-grid{grid-template-columns:minmax(0,1fr)}}
 #simulador .panel{background:var(--card-bg);border:1px solid var(--card-border);border-radius:18px;padding:1.5rem}
 #simulador .ctl{margin-bottom:1.4rem}
 #simulador .ctl label{display:flex;justify-content:space-between;gap:.5rem;font-size:.92rem;font-weight:700;margin-bottom:.45rem}
@@ -726,8 +726,8 @@ section[data-theme="datos"] .btn-ghost{border-color:rgba(22,19,16,.3); color:var
 @media(prefers-reduced-motion:reduce){#simulador .drop,#simulador .inf,#simulador .heat,#simulador .wave,#simulador .sunray{animation:none}}
 #simulador .wfacts{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;margin-bottom:1rem}
 @media(max-width:700px){#simulador .wfacts{grid-template-columns:1fr}}
-#simulador .wgrid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;align-items:start}
-@media(max-width:980px){#simulador .wgrid{grid-template-columns:1fr}}
+#simulador .wgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem;align-items:start}
+@media(max-width:980px){#simulador .wgrid{grid-template-columns:minmax(0,1fr)}}
 #simulador .panel h3{font-family:var(--font-body);font-size:1rem;font-weight:700;margin:0 0 .3rem}
 #simulador .panel .sub{font-size:.82rem;color:var(--ink-soft);margin:0 0 1rem}
 #simulador .wctl{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:.8rem}
@@ -740,6 +740,9 @@ section[data-theme="datos"] .btn-ghost{border-color:rgba(22,19,16,.3); color:var
 #simulador .cal>i{font-style:normal;min-height:30px;border-radius:5px;display:flex;align-items:flex-end;justify-content:center;color:#0E1A14;font-weight:700;overflow:hidden;position:relative}
 #simulador .cal>i u{position:absolute;left:0;right:0;bottom:0;background:var(--agua-500);opacity:.8;text-decoration:none}
 #simulador .cal>i s{position:relative;text-decoration:none;padding-bottom:2px}
+#simulador .calwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:.4rem}
+#simulador .swipe{display:none;font-size:.74rem;color:var(--ink-soft);margin:.2rem 0 .8rem}
+@media(max-width:700px){#simulador .cal{min-width:540px;grid-template-columns:70px repeat(12,1fr)}#simulador .swipe{display:block}}
 #simulador .wnote{font-size:.78rem;color:var(--ink-soft);margin:.9rem 0 0}
 </style>
 <div class="container">
@@ -787,9 +790,10 @@ section[data-theme="datos"] .btn-ghost{border-color:rgba(22,19,16,.3); color:var
   </div>
   <div class="wfacts">
     <div class="kpi"><b>235–250 hm³/año</b><span>recarga media anual del Valle de Aguascalientes, según la fuente consultada</span></div>
-    <div class="kpi"><b>≈100–115 hm³/año</b><span>déficit entre lo que se extrae y lo que se recarga (se usa 115 en el simulador)</span></div>
-    <div class="kpi"><b>≈2 m/año</b><span>abatimiento promedio del nivel del agua, con máximos de hasta 6 m/año en el oriente</span></div>
+    <div class="kpi"><b>≈93.1 hm³/año</b><span>déficit entre lo que se extrae y lo que se recarga en el acuífero del Valle de Aguascalientes</span></div>
+    <div class="kpi"><b>0.6–0.8 m/año</b><span>descenso del nivel del acuífero, según el Instituto del Agua del Estado</span></div>
   </div>
+  <p class="wnote" style="margin:-.2rem 0 1rem">Déficit y descenso: titular del Instituto del Agua del Estado (Inagua), nota de BI Noticias del 23 de marzo de 2026. No existe un estudio exacto de cuánta presión más soporta el acuífero.</p>
   <div class="wgrid">
     <div class="panel">
       <h3>Nivel del acuífero con y sin BUP</h3>
@@ -798,14 +802,19 @@ section[data-theme="datos"] .btn-ghost{border-color:rgba(22,19,16,.3); color:var
         <div><label for="w-y">Años proyectados <output id="o-wy"></output></label><input type="range" id="w-y" min="1" max="20" value="10"></div>
         <div><label for="w-n">Bosques Urbanos Productivos <output id="o-wn"></output></label><input type="range" id="w-n" min="0" max="100" step="1" value="20"></div>
       </div>
+      <div class="wctl">
+        <div><label for="w-k">Pavimento que drena a cada m² de BUP <output id="o-wk"></output></label><input type="range" id="w-k" min="0" max="10" step="1" value="5"></div>
+        <div><label for="w-f">Tuberías reparadas <output id="o-wf"></output></label><input type="range" id="w-f" min="0" max="100" step="5" value="0"></div>
+      </div>
       <svg id="svgW" viewBox="0 0 460 240" style="width:100%;height:auto" role="img" aria-label="Descenso del nivel del acuífero sin y con nodos BUP"></svg>
       <div class="kpis" id="wk" style="grid-template-columns:1fr 1fr"></div>
-      <p class="wnote">Cada m² de BUP suma el agua que infiltra más la de la cisterna que deja de pedirse a pozos (ciclo de 530 mm, con el predio, los módulos y la etapa que elegiste arriba). El slider llega hasta la superficie que cubriría todo el déficit; esa cifra cambia con la etapa de madurez.</p>
+      <p class="wnote">Cada m² de BUP aporta la lluvia que infiltra más la de la cisterna (530 mm, con el predio, los módulos y la etapa elegidos arriba), y además capta la mitad del escurrimiento del pavimento que drena hacia él (supuesto editable; la razón de 5 a 1 es un punto de partida, no una medición). El pavimento total es de 180 km². Las tuberías reparadas se calculan con el supuesto de que arreglar todas las fugas reduce el déficit a la mitad; confírmalo con el organismo operador, porque depende de qué parte de la extracción va a la red urbana. El descenso del acuífero se escala de forma proporcional al déficit restante. El slider llega al valor que cierra el déficit.</p>
     </div>
     <div class="panel">
       <h3>Calendario de agua: un año en el nodo</h3>
       <p class="sub">Cuánta agua pide cada mes a la red municipal: predio convencional (A) frente a nodo BUP (B).</p>
-      <div class="cal" id="cal"></div>
+      <div class="calwrap"><div class="cal" id="cal"></div></div>
+      <p class="swipe">Desliza el calendario hacia los lados para ver los 12 meses →</p>
       <div class="kpis" id="ck" style="grid-template-columns:1fr 1fr"></div>
       <p class="wnote">Distribución mensual de lluvia aproximada (cerca del 86 % cae entre junio y octubre) y demanda constante de riego y comercios; son supuestos ilustrativos, editables en <code>W</code> y en la demanda <code>D</code>.</p>
     </div>
@@ -954,24 +963,36 @@ function update(){
   water();
 }
 const W=[.02,.01,.01,.015,.03,.18,.22,.21,.16,.095,.02,.03], MES='ENE FEB MAR ABR MAY JUN JUL AGO SEP OCT NOV DIC'.split(' ');
-const DEFICIT=115e9; // litros/año (115 hm³)
+const DEFICIT0=93.1e9;   // L/año: déficit del acuífero 0101 (Inagua, marzo 2026)
+const PAVED=180;         // km² pavimentados en la zona metropolitana
+const EXT_EFF=.5;        // supuesto: fracción del escurrimiento externo que el BUP logra captar
+const FUGAS_MAX=.5;      // supuesto: reparar TODAS las fugas reduce 50 % del déficit (por confirmar)
+const ABAT=.7;           // m/año de descenso (Inagua: 0.6 a 0.8)
 function water(){
   const y=+$('w-y').value;
   $('o-wy').textContent=y+(y===1?' año':' años');
-  const m=calc(530), per=m.inf+m.stored, perM2=per/m.A, need=perM2>0?DEFICIT/perM2/1e6:0;
-  const wn=$('w-n'); wn.max=Math.max(10,Math.ceil(need*1.05/10)*10);
-  const km=+wn.value, tot=km*1e6*perM2, cov=Math.min(1,tot/DEFICIT), nb=Math.round(km*1e6/m.A);
+  const m=calc(530), per=m.inf+m.stored, perM2=per/m.A;
+  const k=+$('w-k').value, fx=+$('w-f').value/100, ext=530*.95*EXT_EFF;
+  $('o-wk').textContent=k+' m² por m²';$('o-wf').textContent=Math.round(fx*100)+' %';
+  const aport=x=>x*1e6*perM2+Math.min(x*k,PAVED)*1e6*ext;
+  const leaks=fx*FUGAS_MAX*DEFICIT0, DEF=DEFICIT0-leaks;
+  let need=Infinity;if(aport(600)>=DEF){let lo=0,hi=600;for(let i=0;i<40;i++){const md=(lo+hi)/2;aport(md)>=DEF?hi=md:lo=md}need=hi}
+  const wn=$('w-n'); wn.max=isFinite(need)?Math.max(10,Math.ceil(need*1.05/10)*10):600;
+  const km=+wn.value, tot=aport(km), pav=Math.min(km*k,PAVED), rem=Math.max(0,DEF-tot)/DEFICIT0, nb=Math.round(km*1e6/m.A);
   $('o-wn').textContent=(km<10?km.toFixed(1):fmt(km))+' km²';
-  const dA=2*y, dB=dA*(1-cov), Y=v=>(60+v*3.4).toFixed(1);
+  const dA=ABAT*y, dB=dA*rem, Y=v=>(60+v*8).toFixed(1);
   const col=(x,d,lab,c)=>'<rect x="'+x+'" y="30" width="160" height="200" fill="#5A2C18"/><rect x="'+x+'" y="'+Y(d)+'" width="160" height="'+(230-Y(d))+'" fill="#3C92A0" opacity=".85"/>'+
    '<line x1="'+x+'" x2="'+(x+160)+'" y1="60" y2="60" stroke="#F4F0E4" stroke-dasharray="4 4" opacity=".7"/>'+
    '<text x="'+(x+80)+'" y="20" fill="#f4f0e4" font-size="11" text-anchor="middle">'+lab+'</text>'+
    '<text x="'+(x+80)+'" y="'+(+Y(d)-6)+'" fill="'+c+'" font-size="12" font-weight="700" text-anchor="middle">−'+d.toFixed(1)+' m</text>';
   $('svgW').innerHTML=col(30,dA,'A · Sin BUP','#ffb08a')+col(270,dB,'B · Con '+(km<10?km.toFixed(1):fmt(km))+' km² de BUP','#CFE87E')+'<text x="230" y="56" fill="#f4f0e4" font-size="9" text-anchor="middle" opacity=".7">nivel inicial</text>';
-    $('wk').innerHTML=[[(tot/1e9).toFixed(tot<1e9?3:2)+' hm³','de agua al año que recarga o deja de extraerse (≈ '+fmt(nb)+' bosques de '+fmt(m.A)+' m²)'],
-   [(cov*100).toFixed(cov<.01?2:1)+' %','del déficit anual cubierto'],
-   [fmt(perM2),'litros al año por m² de bosque (infiltración + cisterna)'],[fmt(need)+' km²','de BUP para cerrar el déficit completo (con la configuración actual)']]
-   .map(k=>'<div class="kpi"><b>'+k[0]+'</b><span>'+k[1]+'</span></div>').join('');
+    $('wk').innerHTML=[[(tot/1e9).toFixed(tot<1e9?3:1)+' hm³','de agua al año que aportan '+(km<10?km.toFixed(1):fmt(km))+' km² de BUP (≈ '+fmt(nb)+' bosques de '+fmt(m.A)+' m²)'],
+   [(leaks/1e9).toFixed(1)+' hm³','de extracción evitada con tuberías reparadas (supuesto: reparar todo = 50 % del déficit)'],
+   [((1-rem)*100).toFixed(rem>.99?2:0)+' %','del déficit anual cubierto (BUP + tuberías)'],
+   [fmt(pav)+' km² ('+Math.round(pav/PAVED*100)+' %)','de los 180 km² pavimentados cuyo escurrimiento llega a un BUP'],
+   [fmt(perM2),'L al año por m² de bosque, sin contar el pavimento vecino'],
+   [isFinite(need)?fmt(need)+' km²':'—',isFinite(need)?'de BUP para cerrar el déficit con estos supuestos':'no se cierra el déficit ni con 600 km² de BUP']]
+   .map(q=>'<div class="kpi"><b>'+q[0]+'</b><span>'+q[1]+'</span></div>').join('');
   // calendario
   const s=m.s, S=m.stored, D=S/(s.ann/100)||1, cap=S*.35; let stor=0,peak=0,sh=[],lv=[];
   for(let k=0;k<24;k++){const i=k%12,avail=stor+S*W[i],d=D/12,use=Math.min(avail,d);
@@ -987,7 +1008,7 @@ function water(){
    [fmt(days)+' días','de autonomía con la cisterna llena si se corta la red'],
    [fmt(D)+' L','demanda anual supuesta (riego + comercios)']].map(k=>'<div class="kpi"><b>'+k[0]+'</b><span>'+k[1]+'</span></div>').join('');
 }
-$('w-y').oninput=$('w-n').oninput=water;
+$('w-y').oninput=$('w-n').oninput=$('w-k').oninput=$('w-f').oninput=water;
 area.oninput=()=>{userMod=false;update()};
 rain.oninput=update;
 mod.oninput=()=>{userMod=true;update()};
@@ -1101,20 +1122,13 @@ update();
         <h4>Contacto</h4>
         <div class="contact-line"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z" opacity="0"/><path d="M3 6l9 7 9-7M3 6h18v12H3z"/></svg> bosquesurbanosags@gmail.com</div>
         <div class="contact-line"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1 1 .3 2 .6 2.9a2 2 0 01-.5 2.1L8 10a16 16 0 006 6l1.3-1.2a2 2 0 012.1-.5c.9.3 1.9.5 2.9.6a2 2 0 011.7 2z"/></svg> 449 493 2405</div>
-        <div class="contact-line"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.1-7-11a7 7 0 1114 0c0 5.9-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg> Diego Jose Marquez Brand</div>
-        <h4 style="margin-top:2.2rem;">Aliados institucionales</h4>
-        <div class="logo-row">
-          <span class="logo-chip">N/A</span>
-          <span class="logo-chip">N/A</span>
-          <span class="logo-chip">N/A</span>
-          <span class="logo-chip">N/A</span>
-        </div>
+        <div class="contact-line"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.1-7-11a7 7 0 1114 0c0 5.9-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg> Diego José Márquez Brand</div>
       </div>
     </div>
 
     <div class="bottom-bar">
-      <span>© 2026 Bosque Urbano Productivo · Aguascalientes. echo por el C. Diego Jose Marquez Brand».</span>
-      <span>Diseño de la pagina hecho por Diego Jose Marquez Brand.</span>
+      <span>© 2026 Bosque Urbano Productivo · Aguascalientes. Hecho por el C. Diego José Márquez Brand.</span>
+      <span>Diseño de la página hecho por Diego José Márquez Brand.</span>
     </div>
   </div>
 </footer>
