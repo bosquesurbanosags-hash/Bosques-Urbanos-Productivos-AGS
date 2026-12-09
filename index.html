@@ -3,7 +3,19 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>El bosque que sostiene a la ciudad — Infraestructura Verde Urbana</title>
+<title>Bosque Urbano Productivo · Aguascalientes</title>
+<meta name="description" content="Una propuesta para Aguascalientes que une árboles nativos, mercados de barrio y captación de lluvia en colonias marginadas. Evidencia científica, simulador interactivo e informe técnico.">
+<meta name="theme-color" content="#0E1A14">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_MX">
+<meta property="og:title" content="Bosque Urbano Productivo · Aguascalientes">
+<meta property="og:description" content="Árboles nativos, mercado de barrio y captación de lluvia en un mismo predio. Mira la evidencia y prueba el simulador.">
+<meta property="og:url" content="https://bosquesurbanosags-hash.github.io/Bosques-Urbanos-Productivos-AGS/">
+<meta property="og:image" content="https://bosquesurbanosags-hash.github.io/Bosques-Urbanos-Productivos-AGS/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%230E1A14'/%3E%3Cpath d='M12 3.5c3 2.6 4.8 5 4.8 7.8a4.8 4.8 0 11-9.6 0c0-2.8 1.8-5.2 4.8-7.8z' fill='none' stroke='%23B7D94C' stroke-width='1.8'/%3E%3Cpath d='M12 14v6.5M9.5 20.5h5' stroke='%23B7D94C' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E">
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap');
 
@@ -59,6 +71,10 @@ body{
 }
 img,svg{display:block;max-width:100%;}
 a{color:inherit;}
+html,body{overflow-x:clip;}
+:focus-visible{outline:2px solid var(--agua-300); outline-offset:3px; border-radius:6px;}
+.skip{position:absolute; left:1rem; top:-4rem; z-index:100; background:var(--hoja-400); color:var(--canopy-950); padding:.6rem 1rem; border-radius:10px; font-weight:600; text-decoration:none;}
+.skip:focus{top:1rem;}
 .container{
   max-width:var(--container);
   margin-inline:auto;
@@ -158,7 +174,21 @@ header.site-nav.show{
 nav.dots{display:flex; gap:1.4rem; font-size:.8rem;}
 nav.dots a{text-decoration:none; color:var(--ink-soft); transition:color .2s;}
 nav.dots a:hover{color:var(--accent);}
-@media (max-width:880px){ nav.dots{display:none;} }
+.nav-right{display:flex; align-items:center; gap:.6rem;}
+.menu-btn{display:none; align-items:center; gap:.45rem; font:600 .85rem var(--font-body); color:var(--ink); background:transparent; border:1px solid rgba(244,240,228,.35); border-radius:100px; padding:.5rem .95rem; cursor:pointer;}
+.menu-btn svg{width:16px; height:16px;}
+nav.dots .nav-only-mobile{display:none;}
+@media (max-width:880px){
+  .menu-btn{display:inline-flex;}
+  nav.dots{display:none; position:absolute; top:100%; left:0; right:0; flex-direction:column; gap:0;
+    background:#0E1A14; padding:.4rem var(--gutter) 1.2rem;
+    border-bottom:1px solid rgba(244,240,228,.1);}
+  nav.dots.open{display:flex;}
+  nav.dots a{padding:.8rem 0; font-size:1.02rem; color:var(--ink); border-bottom:1px solid rgba(244,240,228,.08);}
+  nav.dots .nav-only-mobile{display:block; color:var(--accent);}
+  header.site-nav{transform:none; background:rgba(14,26,20,.86); backdrop-filter:blur(10px); border-bottom:1px solid rgba(244,240,228,.08);}
+}
+@media (max-width:560px){ .nav-dl{display:none !important;} }
 
 /* ============ HERO ============ */
 .hero{
@@ -208,11 +238,11 @@ nav.dots a:hover{color:var(--accent);}
 .tree-leader{stroke:var(--hoja-400); stroke-width:1; stroke-dasharray:2 5; fill:none; opacity:.85;}
 .tree-node{fill:var(--hoja-400);}
 .tree-label-title{
-  font-family:var(--font-mono); font-size:12.5px; font-weight:700; letter-spacing:.08em;
+  font-family:var(--font-mono); font-size:20px; font-weight:700; letter-spacing:.08em;
   fill:var(--hoja-300);
 }
 .tree-label-sub{
-  font-family:var(--font-mono); font-size:11px; fill:rgba(244,240,228,.62);
+  font-family:var(--font-mono); font-size:17px; fill:rgba(244,240,228,.75);
 }
 @media (max-width:1000px){
   .hero-inner{grid-template-columns:1fr; gap:0;}
@@ -238,14 +268,13 @@ nav.dots a:hover{color:var(--accent);}
   padding:1.6rem 1.5rem;
   transition:transform .3s ease, border-color .3s ease, background .3s ease;
 }
-.card:hover{transform:translateY(-4px); border-color:rgba(244,240,228,.28);}
+.card:hover{border-color:rgba(244,240,228,.28);}
 .card .icon{
   width:42px; height:42px; border-radius:62% 38% 55% 45% / 48% 60% 40% 52%;
   display:flex; align-items:center; justify-content:center;
   background:var(--accent-soft); color:var(--accent); margin-bottom:1rem;
   transition:border-radius .4s ease;
 }
-.card:hover .icon{border-radius:45% 55% 40% 60% / 55% 45% 60% 40%;}
 .card .icon svg{width:22px; height:22px;}
 .card h3{font-family:var(--font-body); font-weight:700; font-size:1.04rem; margin-bottom:.5rem; color:var(--ink);}
 .card p{color:var(--ink-soft); font-size:.96rem; margin:0;}
@@ -297,6 +326,60 @@ footer[data-theme="fuentes"]{
   --accent:var(--hoja-400); --accent-soft:rgba(183,217,76,.14);
   padding-top:5rem;
 }
+
+/* ===== propuesta ===== */
+section[data-theme="proyecto"]{
+  --accent:var(--hoja-400); --accent-soft:rgba(183,217,76,.14);
+  background:linear-gradient(180deg, #0a140f 0%, var(--agua-800) 100%);
+}
+.bup-grid{display:grid; grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr); gap:clamp(2rem,5vw,4.5rem); align-items:start;}
+@media (max-width:900px){ .bup-grid{grid-template-columns:1fr;} }
+.zones{margin:0;}
+.zones svg{width:100%; max-width:440px; margin-inline:auto;}
+.zones text{font-family:var(--font-mono);}
+.zone-key{list-style:none; padding:0; margin:1.6rem 0 0; display:grid; gap:.75rem;}
+.zone-key li{display:grid; grid-template-columns:14px 1fr; gap:.75rem; font-size:.93rem; color:var(--ink-soft); line-height:1.5;}
+.zone-key i{width:14px; height:14px; border-radius:50%; margin-top:.3rem;}
+.zone-key b{color:var(--ink); font-weight:600;}
+.comp{padding:1.6rem 0; border-top:1px solid rgba(244,240,228,.14);}
+.comp:first-child{border-top:0; padding-top:0;}
+.comp h3{font-size:1.55rem; margin-bottom:.55rem;}
+.comp p{color:var(--ink-soft); margin:0; max-width:60ch;}
+.comp .facts{display:flex; flex-wrap:wrap; gap:.45rem; margin-top:.9rem;}
+.comp .facts span{font-size:.8rem; border:1px solid rgba(244,240,228,.22); border-radius:100px; padding:.22rem .75rem; color:var(--ink);}
+.sub-h{font-size:clamp(1.55rem,2.6vw,2.05rem); margin:4.5rem 0 1.6rem; max-width:760px;}
+.phases{list-style:none; padding:0; margin:0; display:grid; grid-template-columns:repeat(3,1fr); gap:1.25rem;}
+@media (max-width:880px){ .phases{grid-template-columns:1fr;} }
+.phases li{padding:1.5rem 1.4rem; border-radius:18px; background:var(--card-bg); border:1px solid var(--card-border); border-top:3px solid var(--accent);}
+.phases li:nth-child(2){border-top-color:var(--feozem-300);}
+.phases li:nth-child(3){border-top-color:var(--agua-300);}
+.phases .when{font-family:var(--font-mono); font-size:.82rem; color:var(--ink-soft);}
+.phases h4{font-family:var(--font-display); font-weight:600; font-size:1.3rem; margin:.3rem 0 .55rem;}
+.phases p{color:var(--ink-soft); font-size:.95rem; margin:0;}
+.scale{display:grid; grid-template-columns:1fr 1fr; gap:1.25rem;}
+@media (max-width:700px){ .scale{grid-template-columns:1fr;} }
+.scale > div{padding:1.7rem; border-radius:18px; background:rgba(127,196,206,.07); border:1px solid rgba(127,196,206,.24);}
+.scale h4{font-family:var(--font-body); font-size:1rem; margin:0 0 1.1rem;}
+.scale dl{margin:0; display:grid; gap:1rem;}
+.scale dt{font-family:var(--font-mono); font-weight:700; font-size:1.3rem; color:var(--agua-300); line-height:1.2;}
+.scale dd{margin:.2rem 0 0; font-size:.9rem; color:var(--ink-soft);}
+.scale-note{font-size:.82rem; color:var(--ink-soft); margin:1rem 0 0; max-width:760px;}
+.ask{margin-top:4.5rem; display:grid; grid-template-columns:1fr 1.1fr; gap:clamp(1.5rem,4vw,3rem); align-items:start;
+  padding:clamp(1.7rem,4vw,2.8rem); border-radius:22px; background:var(--hoja-400); color:var(--canopy-950);}
+@media (max-width:880px){ .ask{grid-template-columns:1fr;} }
+.ask h3{font-size:clamp(1.7rem,3vw,2.3rem); margin-bottom:.8rem;}
+.ask > div > p{margin:0; color:rgba(14,26,20,.78);}
+.ask ul{list-style:none; padding:0; margin:0; display:grid; gap:.9rem;}
+.ask li{padding-bottom:.9rem; border-bottom:1px solid rgba(14,26,20,.16); font-size:.96rem; color:rgba(14,26,20,.82);}
+.ask li b{display:block; color:var(--canopy-950);}
+.ask .cta-row{display:flex; flex-wrap:wrap; gap:.8rem; margin-top:1.6rem;}
+.ask .btn-primary{background:var(--canopy-950); color:var(--parchment-50);}
+.ask .btn-primary:hover{background:#1f3a2c;}
+.ask .btn-ghost{border-color:rgba(14,26,20,.4); color:var(--canopy-950);}
+.ask .btn-ghost:hover{border-color:var(--canopy-950);}
+.alt-link{font-size:.86rem; color:var(--ink-soft); align-self:center; text-underline-offset:3px;}
+.contact-line a{text-decoration:none;}
+.contact-line a:hover{color:var(--accent);}
 
 /* ===== quiet protective card (suicide section) ===== */
 .quiet-card{
@@ -410,19 +493,25 @@ section[data-theme="datos"] .btn-ghost{border-color:rgba(22,19,16,.3); color:var
 </head>
 <body>
 
+<a class="skip" href="#proyecto">Saltar al contenido</a>
 <div id="progress"></div>
 <header class="site-nav" id="siteNav">
   <a href="#top" class="brand"><svg class="mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c3.5 3 5.5 5.8 5.5 9a5.5 5.5 0 11-11 0c0-3.2 2-6 5.5-9z"/><path d="M12 14v8M9 22h6"/></svg>BOSQUE URBANO · AGS</a>
-  <nav class="dots">
+  <nav class="dots" id="mainNav" aria-label="Secciones">
+    <a href="#proyecto">Propuesta</a>
+    <a href="#simulador">Simulador</a>
     <a href="#mente">Mente</a>
     <a href="#cuerpo">Cuerpo</a>
     <a href="#agua">Agua</a>
     <a href="#clima">Clima</a>
-    <a href="#simulador">Simulador</a>
     <a href="#datos">Datos</a>
     <a href="#fuentes">Fuentes</a>
+    <a href="Bosque_Urbano.pdf" class="nav-only-mobile">Descargar el informe (PDF)</a>
   </nav>
-  <a href="Bosque_Urbano.docx" download class="btn btn-ghost" style="padding:.5rem 1.1rem;font-size:.82rem;">Descargar informe</a>
+  <div class="nav-right">
+    <a href="Bosque_Urbano.pdf" class="btn btn-ghost nav-dl" style="padding:.5rem 1.1rem;font-size:.82rem;">Informe PDF</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mainNav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menú</button>
+  </div>
 </header>
 
 <!-- ============ HERO ============ -->
@@ -434,12 +523,13 @@ section[data-theme="datos"] .btn-ghost{border-color:rgba(22,19,16,.3); color:var
       <h1 class="reveal">Un árbol no es paisaje.<br><em>Es infraestructura vital.</em></h1>
       <p class="lead reveal">Durante décadas tratamos al arbolado urbano como ornamento. La evidencia científica dice otra cosa: cada árbol es una pieza activa de infraestructura pública que regula el agua, refresca el aire, protege la salud física y mental, y sostiene la economía de los barrios donde crece.</p>
       <div class="hero-cta reveal">
-        <a href="#mente" class="btn btn-primary">Conoce los beneficios
+        <a href="#proyecto" class="btn btn-primary">Conoce la propuesta
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
         </a>
-        <a href="Bosque_Urbano.docx" download class="btn btn-ghost">Descargar el informe completo
+        <a href="Bosque_Urbano.pdf" class="btn btn-ghost">Descargar el informe (PDF)
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg>
         </a>
+        <a href="Bosque_Urbano.docx" download class="alt-link">o en Word</a>
       </div>
       <div class="scroll-cue"><span class="line"></span>Desplázate para recorrer el bosque</div>
     </div>
@@ -481,177 +571,179 @@ section[data-theme="datos"] .btn-ghost{border-color:rgba(22,19,16,.3); color:var
         <circle class="tree-node" cx="322" cy="86" r="3"/>
         <path class="tree-leader" d="M322,86 L420,58"/>
         <text x="430" y="50" class="tree-label-title">DOSEL</text>
-        <text x="430" y="68" class="tree-label-sub">Filtra PM10/PM2.5</text>
+        <text x="430" y="74" class="tree-label-sub">Filtra PM10/PM2.5</text>
 
         <!-- leader: tronco -->
         <circle class="tree-node" cx="240" cy="300" r="3"/>
         <path class="tree-leader" d="M240,300 L420,300"/>
         <text x="430" y="292" class="tree-label-title">TRONCO</text>
-        <text x="430" y="310" class="tree-label-sub">≈150 kg CO₂/año</text>
+        <text x="430" y="316" class="tree-label-sub">≈150 kg CO₂/año</text>
 
         <!-- leader: raices -->
         <circle class="tree-node" cx="313" cy="494" r="3"/>
         <path class="tree-leader" d="M313,494 L420,524"/>
         <text x="430" y="518" class="tree-label-title">RAÍCES</text>
-        <text x="430" y="536" class="tree-label-sub">100+ gal/tormenta</text>
+        <text x="430" y="542" class="tree-label-sub">380+ L/tormenta</text>
       </svg>
     </div>
   </div>
 </section>
 
-<!-- ============ 01 MENTE ============ -->
-<section data-theme="mente" id="mente">
+<!-- ============ LA PROPUESTA ============ -->
+<section data-theme="proyecto" id="proyecto">
   <div class="container">
-    <div class="eyebrow"><svg class="mark-icon" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20c-5-1-8-5-7.5-10C4 5 7.5 2 12 2c2 3 2.5 6.5 1 9.5C11.5 15 9 17 11 20z"/><path d="M8.3 12c1.2-1.6 3.1-2.1 4.7-1"/></svg>01 / Salud mental y psiquiatría preventiva</div>
+    <div class="eyebrow">La propuesta</div>
     <div class="h2-row reveal">
-      <h2>Las ciudades nos están volviendo ansiosos.</h2>
-      <p class="lead">El diseño urbano de alta densidad somete a quienes lo habitan a estrés crónico: ruido constante, hacinamiento, congestión, sobreestimulación sensorial. Los investigadores llaman a esto el fenómeno de las <strong style="color:var(--ink)">"ciudades ansiosas"</strong> — y no es una metáfora, es un marco clínico. Frente a la arquitectura gris, el bosque urbano actúa como un amortiguador neuropsicológico.</p>
+      <h2>Qué es un Bosque Urbano Productivo.</h2>
+      <p class="lead">Un predio de 800 a 6,000 m² en una colonia marginada donde conviven tres cosas: árboles nativos, un mercado de barrio bajo su sombra y un sistema que guarda la lluvia y la devuelve al acuífero. No es un parque para mirar: es infraestructura pública que, con los años, la colonia opera y mantiene.</p>
     </div>
 
-    <div class="grid grid-2 reveal">
-      <div class="card">
-        <span class="stat">+20%</span>
-        <h3>Cobertura verde al 20%</h3>
-        <p>Las proyecciones epidemiológicas estiman que llevar la cobertura vegetal al 20% en zonas residenciales reduciría más del 10% la depresión y casi 20% el estrés y la ansiedad poblacional.</p>
-      </div>
-      <div class="card">
-        <span class="stat">21.5 → 7.1</span>
-        <h3>Terapia forestal asistida</h3>
-        <p>En ensayos clínicos con apoyo de app móvil, pacientes con depresión bajaron su puntuación en la escala MADRS de una media de 21.5 a 7.1 tras el programa.</p>
-      </div>
-      <div class="card">
-        <span class="stat">↓</span>
-        <h3>Menos fármacos</h3>
-        <p>En los distritos de Londres con mayor densidad arbórea, las personas con depresión clínica necesitaron tasas significativamente más bajas de antidepresivos.</p>
-      </div>
-      <div class="card">
-        <span class="stat">≈</span>
-        <h3>"Fascinación suave"</h3>
-        <p>El dosel arbóreo induce un estado atencional restaurador: la corteza prefrontal se recupera de la fatiga mental de forma similar a los estados meditativos.</p>
+    <div class="bup-grid">
+      <figure class="zones reveal">
+        <svg viewBox="0 0 400 400" role="img" aria-labelledby="zonesTitle">
+        <title id="zonesTitle">Plano de un nodo visto desde arriba: perímetro con arbustos y accesos, anillo de transición con módulos comerciales, núcleo arbolado con jardín de agua</title>
+        <circle cx="200" cy="200" r="188" fill="rgba(201,122,78,.06)" stroke="rgba(244,240,228,.35)" stroke-dasharray="2 6"/>
+        <circle cx="200" cy="200" r="134" fill="rgba(201,122,78,.10)" stroke="rgba(201,122,78,.55)"/>
+        <circle cx="200" cy="200" r="78" fill="rgba(183,217,76,.10)" stroke="rgba(183,217,76,.6)"/>
+        <circle cx="362.4" cy="238.9" r="5" fill="#6d8f3a" opacity=".75"/>
+        <circle cx="343.4" cy="264.0" r="5" fill="#6d8f3a" opacity=".75"/>
+        <circle cx="337.4" cy="294.9" r="7" fill="#6d8f3a" opacity=".75"/>
+        <circle cx="310.6" cy="311.4" r="5" fill="#6d8f3a" opacity=".75"/>
+        <circle cx="293.9" cy="338.1" r="5" fill="#6d8f3a" opacity=".75"/>
+        <circle cx="262.9" cy="343.9" r="7" fill="#6d8f3a" opacity=".75"/>
+        <circle cx="237.6" cy="362.7" r="5" fill="#6d8f3a" opacity=".75"/>
+        <circle cx="176.3" cy="365.3" r="7" fill="#6d8f3a" opacity=".75"/>
+        <circle cx="149.5" cy="348.7" r="5" fill="#6d8f3a" opacity=".75"/>
+        <circle cx="118.2" cy="345.6" r="5" fill="#6d8f3a" opacity=".75"/>
+        <circle cx="99.2" cy="320.4" r="7" fill="#6d8f3a" opacity=".75"/>
+        <circle cx="71.1" cy="306.2" r="5" fill="#6d8f3a" opacity=".75"/>
+        <circle cx="62.6" cy="275.9" r="5" fill="#6d8f3a" opacity=".75"/>
+        <circle cx="41.5" cy="252.5" r="7" fill="#6d8f3a" opacity=".75"/>
+        <circle cx="47.3" cy="163.5" r="7" fill="#6d8f3a" opacity=".75"/>
+        <circle cx="47.5" cy="132.0" r="5" fill="#6d8f3a" opacity=".75"/>
+        <circle cx="70.8" cy="110.8" r="5" fill="#6d8f3a" opacity=".75"/>
+        <circle cx="82.4" cy="81.5" r="7" fill="#6d8f3a" opacity=".75"/>
+        <circle cx="111.8" cy="70.1" r="5" fill="#6d8f3a" opacity=".75"/>
+        <circle cx="133.1" cy="47.0" r="5" fill="#6d8f3a" opacity=".75"/>
+        <circle cx="164.6" cy="47.0" r="7" fill="#6d8f3a" opacity=".75"/>
+        <circle cx="222.3" cy="44.6" r="5" fill="#6d8f3a" opacity=".75"/>
+        <circle cx="253.7" cy="41.9" r="7" fill="#6d8f3a" opacity=".75"/>
+        <circle cx="276.9" cy="63.1" r="5" fill="#6d8f3a" opacity=".75"/>
+        <circle cx="307.2" cy="71.9" r="5" fill="#6d8f3a" opacity=".75"/>
+        <circle cx="321.2" cy="100.2" r="7" fill="#6d8f3a" opacity=".75"/>
+        <circle cx="346.2" cy="119.3" r="5" fill="#6d8f3a" opacity=".75"/>
+        <circle cx="349.0" cy="150.7" r="5" fill="#6d8f3a" opacity=".75"/>
+        <line x1="378.0" y1="200.0" x2="398.0" y2="200.0" stroke="#F4F0E4" stroke-width="2.5" stroke-linecap="round"/>
+        <line x1="200.0" y1="378.0" x2="200.0" y2="398.0" stroke="#F4F0E4" stroke-width="2.5" stroke-linecap="round"/>
+        <line x1="22.0" y1="200.0" x2="2.0" y2="200.0" stroke="#F4F0E4" stroke-width="2.5" stroke-linecap="round"/>
+        <line x1="200.0" y1="22.0" x2="200.0" y2="2.0" stroke="#F4F0E4" stroke-width="2.5" stroke-linecap="round"/>
+        <rect x="296.0" y="212.7" width="16" height="16" rx="2.5" fill="#C97A4E" transform="rotate(11 304.0 220.7)"/>
+        <rect x="280.1" y="250.9" width="16" height="16" rx="2.5" fill="#C97A4E" transform="rotate(34 288.1 258.9)"/>
+        <rect x="250.9" y="280.1" width="16" height="16" rx="2.5" fill="#C97A4E" transform="rotate(56 258.9 288.1)"/>
+        <rect x="212.7" y="296.0" width="16" height="16" rx="2.5" fill="#C97A4E" transform="rotate(79 220.7 304.0)"/>
+        <rect x="171.3" y="296.0" width="16" height="16" rx="2.5" fill="#C97A4E" transform="rotate(101 179.3 304.0)"/>
+        <rect x="133.1" y="280.1" width="16" height="16" rx="2.5" fill="#C97A4E" transform="rotate(124 141.1 288.1)"/>
+        <rect x="103.9" y="250.9" width="16" height="16" rx="2.5" fill="#C97A4E" transform="rotate(146 111.9 258.9)"/>
+        <rect x="88.0" y="212.7" width="16" height="16" rx="2.5" fill="#C97A4E" transform="rotate(169 96.0 220.7)"/>
+        <rect x="88.0" y="171.3" width="16" height="16" rx="2.5" fill="#C97A4E" transform="rotate(191 96.0 179.3)"/>
+        <rect x="103.9" y="133.1" width="16" height="16" rx="2.5" fill="#C97A4E" transform="rotate(214 111.9 141.1)"/>
+        <rect x="133.1" y="103.9" width="16" height="16" rx="2.5" fill="#C97A4E" transform="rotate(236 141.1 111.9)"/>
+        <rect x="171.3" y="88.0" width="16" height="16" rx="2.5" fill="#C97A4E" transform="rotate(259 179.3 96.0)"/>
+        <rect x="212.7" y="88.0" width="16" height="16" rx="2.5" fill="#C97A4E" transform="rotate(281 220.7 96.0)"/>
+        <rect x="250.9" y="103.9" width="16" height="16" rx="2.5" fill="#C97A4E" transform="rotate(304 258.9 111.9)"/>
+        <rect x="280.1" y="133.1" width="16" height="16" rx="2.5" fill="#C97A4E" transform="rotate(326 288.1 141.1)"/>
+        <rect x="296.0" y="171.3" width="16" height="16" rx="2.5" fill="#C97A4E" transform="rotate(349 304.0 179.3)"/>
+        <path d="M196 214c18-6 42 0 46 16s-12 30-34 30-36-8-38-22 10-20 26-24z" fill="#3C92A0" opacity=".85"/>
+        <circle cx="170" cy="160" r="17" fill="#2f6b34" stroke="#B7D94C" stroke-opacity=".5"/>
+        <circle cx="206" cy="150" r="20" fill="#2f6b34" stroke="#B7D94C" stroke-opacity=".5"/>
+        <circle cx="242" cy="170" r="15" fill="#2f6b34" stroke="#B7D94C" stroke-opacity=".5"/>
+        <circle cx="160" cy="198" r="15" fill="#2f6b34" stroke="#B7D94C" stroke-opacity=".5"/>
+        <circle cx="232" cy="204" r="12" fill="#2f6b34" stroke="#B7D94C" stroke-opacity=".5"/>
+        <circle cx="184" cy="236" r="11" fill="#2f6b34" stroke="#B7D94C" stroke-opacity=".5"/>
+        <circle cx="150" cy="232" r="10" fill="#2f6b34" stroke="#B7D94C" stroke-opacity=".5"/>
+        <circle cx="220" cy="128" r="9" fill="#2f6b34" stroke="#B7D94C" stroke-opacity=".5"/>
+        <g fill="#F4F0E4" font-size="11" text-anchor="middle"><text x="200" y="24">Perímetro</text><text x="200" y="80">Transición</text><text x="200" y="196" font-weight="700">Núcleo</text></g>
+        </svg>
+        <ul class="zone-key">
+          <li><i style="background:#6d8f3a"></i><span><b>Perímetro.</b> Accesos peatonales y para bici, y una franja de arbustos nativos y cactáceas que filtra ruido y tráfico.</span></li>
+          <li><i style="background:#C97A4E"></i><span><b>Transición.</b> Módulos comerciales techados, comida con mesas comunes y techos que captan la lluvia.</span></li>
+          <li><i style="background:#2f6b34;box-shadow:inset 0 0 0 2px #B7D94C"></i><span><b>Núcleo.</b> Dosel completo, bancas y juegos; entre 4 y 8 °C más fresco que una calle comercial sin árboles.</span></li>
+          <li><i style="background:#3C92A0"></i><span><b>Jardín de agua.</b> Del 15 al 25 % del predio, donde las raíces son más profundas, para infiltrar la lluvia al acuífero.</span></li>
+        </ul>
+      </figure>
+
+      <div class="components reveal">
+        <div class="comp">
+          <h3>Árboles nativos con riego por etapas</h3>
+          <p>Mezquites, huizaches y tepozanes del matorral de Aguascalientes. Los primeros tres años se riegan con pipas o brigadas vecinales; después, con cisternas; y desde el quinto año sus raíces alcanzan la humedad del subsuelo y casi no necesitan riego. El costo de mantenimiento baja justo cuando los beneficios suben.</p>
+          <div class="facts"><span>Años 1–3: pipas</span><span>Años 2–5: cisternas</span><span>Año 5+: goteo mínimo</span></div>
+        </div>
+        <div class="comp">
+          <h3>Mercado Verde Barrial</h3>
+          <p>Módulos ligeros bajo el dosel para verdura fresca, comida tradicional y oficios como sastrería o reparación de calzado. Dan un local digno a quien hoy vende en la informalidad, acercan alimentos frescos a colonias sin mercado y llenan el espacio de gente a todas horas.</p>
+          <div class="facts"><span>8 a 24 módulos</span><span>8 a 20 m² cada uno</span><span>16 a 48 empleos directos</span><span>Prioridad a vecinos</span></div>
+        </div>
+        <div class="comp">
+          <h3>Captación de lluvia y recarga del acuífero</h3>
+          <p>Los techos de los módulos llevan la lluvia a una cisterna subterránea que riega el bosque y abastece a los comercios en temporada de lluvias, sin tomar agua de la red. Lo que sobra se infiltra por zanjas y por el jardín de agua, que se articula con la iniciativa de jardines de lluvia de la diputada Jedsabel Sánchez Montes.</p>
+          <div class="facts"><span>Techos con 5 % de pendiente</span><span>55–65 % menos agua de la red</span><span>Zanjas de infiltración</span></div>
+        </div>
       </div>
     </div>
 
-    <div class="quiet-card reveal">
-      <h3 style="display:flex; align-items:flex-start; gap:.6rem;"><svg width="20" height="20" viewBox="0 0 22 22" fill="none" stroke="var(--agua-300)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0; margin-top:.2rem;"><path d="M11 20c-5-1-8-5-7.5-10C4 5 7.5 2 12 2c2 3 2.5 6.5 1 9.5C11.5 15 9 17 11 20z"/><path d="M8.3 12c1.2-1.6 3.1-2.1 4.7-1"/></svg>Un factor protector frente al riesgo de suicidio</h3>
-      <p style="color:var(--ink-soft);">La correlación entre vegetación urbana y mortalidad por suicidio es uno de los hallazgos más sólidos de la epidemiología ambiental reciente. Estudios satelitales que miden el índice de vegetación (NDVI) encuentran una asociación inversa robusta, independiente del nivel de ingreso, el género o el grado de urbanización.</p>
-      <ul>
-        <li>Un estudio de 368 municipios en Taiwán, con 18 años de seguimiento, encontró que <strong style="color:var(--ink)">cada 1% adicional de cobertura verde</strong> en una zona urbana se asocia con una caída del <strong style="color:var(--ink)">0.2% en su tasa de suicidios</strong>.</li>
-        <li>La cercanía a <strong style="color:var(--ink)">"espacios azules"</strong> — cuerpos de agua integrados al paisaje — se asocia con una reducción del <strong style="color:var(--ink)">17.9%</strong> en el riesgo; la cercanía a zonas con árboles priorizados, con una reducción del <strong style="color:var(--ink)">15.1%</strong>.</li>
-        <li>El efecto protector tiende a ser más fuerte en mujeres que en hombres, y se intensifica durante crisis colectivas: en Seúl, los parques urbanos amplios ayudaron a reducir las tasas de suicidio durante la pandemia de H1N1 de 2009.</li>
-      </ul>
-      <p class="care-note">Estos datos se presentan con fines informativos sobre planeación urbana y salud pública. <strong>Si tú o alguien que conoces está pasando por una crisis emocional, no estás solo/a:</strong> en México puedes llamar a la Línea de la Vida (800 911 2000) o a SAPTEL (55 5259 8121), disponibles las 24 horas, los 365 días del año.</p>
-    </div>
-  </div>
-</section>
-
-<!-- ============ 02 CUERPO ============ -->
-<section data-theme="cuerpo" id="cuerpo">
-  <div class="container">
-    <div class="eyebrow"><svg class="mark-icon" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20c-5-1-8-5-7.5-10C4 5 7.5 2 12 2c2 3 2.5 6.5 1 9.5C11.5 15 9 17 11 20z"/><path d="M5 11h2.3l1.3-2.3L11 13l1.3-2h3"/></svg>02 / Fisiología clínica y salud pública</div>
-    <div class="h2-row reveal">
-      <h2>El cuerpo también vive mejor cerca de los árboles.</h2>
-      <p class="lead">La silvicultura urbana interviene la biología humana mucho más allá de lo psicológico: longevidad, recuperación clínica y desarrollo infantil están directamente vinculados a la densidad arbórea de un vecindario.</p>
-    </div>
-
-    <div class="grid grid-4 reveal">
-      <div class="card">
-        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 8.6c0-3.2-2.6-5.6-5.6-5.6-1.8 0-3.4.9-4.4 2.3C9.8 3.9 8.2 3 6.4 3 3.4 3 .8 5.4.8 8.6c0 5 6 9 11.2 12.4C17.2 17.6 23.2 13.6 23.2 8.6"/><path d="M3 12h3l2-3 3 5 2-3h4"/></svg></div>
-        <h3>Corazón y pulmones</h3>
-        <p>Mayor densidad de copa arbórea se asocia con menor mortalidad por enfermedad cardiovascular y respiratoria crónica; el efecto crece con la edad del árbol.</p>
-      </div>
-      <div class="card">
-        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/></svg></div>
-        <h3>Sistema inmune</h3>
-        <p>La exposición recreativa pasiva a entornos verdes fortalece de forma medible la respuesta del sistema inmunológico humano.</p>
-      </div>
-      <div class="card">
-        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M5 21c0-3.9 3.1-7 7-7s7 3.1 7 7"/><path d="M9.5 8a2.5 2.5 0 015 0"/></svg></div>
-        <h3>TDAH infantil</h3>
-        <p>Niños con TDAH muestran mejor concentración y menos hiperactividad jugando en entornos naturales que en estacionamientos o patios de cemento.</p>
-      </div>
-      <div class="card">
-        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a3 3 0 013-3h12a3 3 0 013 3v6"/><path d="M3 18h18M7 12V8a2 2 0 012-2h6a2 2 0 012 2v4"/></svg></div>
-        <h3>Recuperación hospitalaria</h3>
-        <p>Pacientes con vista a árboles desde su habitación se recuperan más rápido, reportan menos dolor y usan menos analgésicos narcóticos que quienes ven un muro.</p>
-      </div>
-    </div>
-
-    <div class="note-strip reveal">
+    <div class="note-strip reveal" style="max-width:860px">
       <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12c2-4 5-6 9-6s7 2 9 6c-2 4-5 6-9 6s-7-2-9-6z"/><circle cx="12" cy="12" r="2.5"/></svg></div>
-      <p>Los bosques periurbanos intactos, lejos del centro urbano, funcionan como una barrera profiláctica: al conservar biodiversidad y hábitat, reducen el contagio de patógenos (<em>spillover</em>) desde la fauna silvestre hacia las poblaciones humanas — desde la malaria hasta nuevos virus respiratorios. A esto se suma evidencia de pesos al nacer más altos en comunidades con mayor densidad arbórea, y menos caídas físicas en programas de naturaleza para población geriátrica.</p>
-    </div>
-  </div>
-</section>
-
-<!-- ============ 03 AGUA ============ -->
-<section data-theme="agua" id="agua">
-  <div class="container">
-    <div class="eyebrow"><svg class="mark-icon" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 3c3 4 5.5 7.3 5.5 10.3a5.5 5.5 0 11-11 0C5.5 10.3 8 7 11 3z"/><path d="M11 9.5v7M8.7 14c1-1.3 2.6-1.6 4.3-1"/></svg>03 / Resiliencia hídrica</div>
-    <div class="h2-row reveal">
-      <h2>Cada árbol es una esponja biológica.</h2>
-      <p class="lead">El asfalto impide que el agua se infiltre, multiplicando la velocidad y el volumen de la escorrentía: alcantarillados sobrecargados, inundaciones y ríos contaminados. El bosque urbano resuelve esto a múltiples escalas, desde la hoja hasta el acuífero.</p>
+      <p><strong style="color:var(--ink)">Más ojos en la calle, menos delitos.</strong> En un conjunto de vivienda social de Chicago, los edificios rodeados de árboles registraron 48 % menos delitos contra la propiedad y 56 % menos delitos violentos que sus vecinos sin árboles. En Baltimore, 10 % más de copa arbórea se asoció con cerca de 12 % menos delitos, y en Filadelfia, sanear y arbolar lotes baldíos redujo los asaltos con arma de fuego entre 7 y 8 %.</p>
     </div>
 
-    <ul class="bullets reveal">
-      <li><strong>Más de 100 galones</strong> de agua interceptados, almacenados y evaporados por un árbol maduro en cada tormenta; algunas especies de hoja densa superan los <strong>15,000 litros al año</strong>.</li>
-      <li>Combinada con azoteas verdes, pavimentos porosos y biorretención, la cobertura arbórea de un distrito puede reducir hasta <strong>65% el volumen de escorrentía pluvial</strong>.</li>
-      <li>Por cada <strong>5% adicional</strong> de dosel urbano, la escorrentía superficial de la ciudad cae alrededor de un <strong>2%</strong>.</li>
-      <li>Más del <strong>47% de los contaminantes</strong> superficiales se neutralizan en los primeros 15 minutos de una tormenta, gracias a la biomasa edáfica y los sistemas de raíces.</li>
-      <li>Los sistemas radiculares evitan que se pierdan cerca de <strong>11,000 toneladas de suelo fértil</strong> al año en una ciudad de tamaño medio.</li>
-    </ul>
+    <h3 class="sub-h reveal">Del municipio a la colonia, en tres fases</h3>
+    <ol class="phases reveal">
+      <li><span class="when">Años 1–2</span><h4>Arranque municipal</h4><p>El ayuntamiento construye la infraestructura, abre una convocatoria para locatarios con prioridad a gente de la colonia y crea el fideicomiso que administra el nodo. Las rentas son simbólicas.</p></li>
+      <li><span class="when">Años 2–4</span><h4>Transición comunitaria</h4><p>Se forma una asociación de locatarios que asume limpieza, seguridad y riego con supervisión municipal. Las rentas suben poco a poco hasta cubrir la operación.</p></li>
+      <li><span class="when">Año 4 en adelante</span><h4>Autonomía</h4><p>La asociación opera el nodo con auditoría municipal y reinvierte del 15 al 20 % de las rentas en el bosque. El predio sigue siendo público.</p></li>
+    </ol>
 
-    <div class="case-study reveal">
-      <h3 style="display:flex; align-items:flex-start; gap:.65rem;"><svg width="24" height="24" viewBox="0 0 22 22" fill="none" stroke="var(--feozem-300)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0; margin-top:.3rem;"><path d="M11 3c3 4 5.5 7.3 5.5 10.3a5.5 5.5 0 11-11 0C5.5 10.3 8 7 11 3z"/><path d="M11 9.5v7M8.7 14c1-1.3 2.6-1.6 4.3-1"/></svg>Bosque de Cobos-Parga, Aguascalientes</h3>
-      <p class="lead" style="color:var(--ink-soft);">A escala local, esta reserva periurbana ilustra con precisión el potencial hidrológico del arbolado nativo bien conservado.</p>
-      <p style="color:var(--ink-soft); max-width:680px;">Con una precipitación media regional de 530 mm anuales, las 176.6 hectáreas del Bosque de Cobos-Parga tienen un potencial de captación documentado de hasta <strong style="color:var(--ink)">935,980 metros cúbicos de agua al año</strong>. Sus suelos tipo <strong style="color:var(--ink)">Feozem</strong> — ricos en materia orgánica — junto con una cobertura vegetal continua, mantienen una tasa de erosión prácticamente nula y garantizan la infiltración profunda hacia los acuíferos de los que depende la capital del estado.</p>
-      <div class="case-stats">
-        <div class="mini"><span class="num">176.6 ha</span><span class="lbl">Superficie de la reserva</span></div>
-        <div class="mini"><span class="num">530 mm</span><span class="lbl">Precipitación media anual</span></div>
-        <div class="mini"><span class="num">935,980 m³</span><span class="lbl">Captación potencial / año</span></div>
-        <div class="mini"><span class="num">≈0%</span><span class="lbl">Erosión en suelo Feozem</span></div>
+    <h3 class="sub-h reveal">De un piloto a una red</h3>
+    <div class="scale reveal">
+      <div>
+        <h4>Un nodo con 20 módulos</h4>
+        <dl>
+          <div><dt>180,000–201,400 L</dt><dd>de lluvia captada en techos por temporada: entre 180 y 201 tinacos de 1,000 L</dd></div>
+          <div><dt>40 empleos</dt><dd>directos, más proveedores, transporte y mantenimiento</dd></div>
+        </dl>
+      </div>
+      <div>
+        <h4>Una red de 50 nodos</h4>
+        <dl>
+          <div><dt>9–12 millones de L</dt><dd>captados por temporada, el consumo doméstico anual de 120 a 160 familias</dd></div>
+          <div><dt>15–25 millones de L</dt><dd>al año de recarga del acuífero por jardines de agua y zanjas</dd></div>
+          <div><dt>+30 millones de L</dt><dd>menos al drenaje en cada tormenta, en las colonias que hoy se inundan</dd></div>
+        </dl>
       </div>
     </div>
+    <p class="scale-note">Órdenes de magnitud del informe técnico. No resuelven solos la crisis del acuífero; demuestran, con instalaciones medibles en colonias concretas, otra forma de usar la lluvia que ya cae.</p>
 
-    <div class="note-strip reveal">
-      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c3 4 6 7.5 6 11.5a6 6 0 11-12 0C6 9.5 9 6 12 2z"/></svg></div>
-      <p>A escala continental, las grandes masas forestales liberan vapor de agua hacia la atmósfera formando corrientes conocidas como <strong>"ríos voladores"</strong>, que transportan y estabilizan el régimen de lluvias del que dependen las ciudades, actuando como un blindaje natural frente a las sequías.</p>
+    <div class="ask reveal">
+      <div>
+        <h3>¿Cómo puedes sumarte?</h3>
+        <p>El proyecto está abierto a la valoración de autoridades, vecinos y especialistas. Escríbenos y platicamos.</p>
+        <div class="cta-row">
+          <a href="mailto:bosquesurbanosags@gmail.com?subject=Bosque%20Urbano%20Productivo" class="btn btn-primary">Escribir por correo</a>
+          <a href="https://wa.me/524494932405" target="_blank" rel="noopener" class="btn btn-ghost">WhatsApp</a>
+        </div>
+      </div>
+      <ul>
+        <li><b>Autoridades y regidores</b>Revisen el informe técnico y abramos una mesa de trabajo para un nodo piloto.</li>
+        <li><b>Vecinos y comerciantes</b>Propongan un predio en su colonia o apúntense como futuros locatarios.</li>
+        <li><b>Universidades y organizaciones</b>Ayuden con estudios hidrológicos, monitoreo y selección de especies.</li>
+      </ul>
     </div>
   </div>
 </section>
 
-<!-- ============ 04 CLIMA ============ -->
-<section data-theme="clima" id="clima">
-  <div class="container">
-    <div class="eyebrow"><svg class="mark-icon" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="15.5" cy="6" r="2.3"/><path d="M15.5 1.7v1.3M15.5 9v1.3M11.6 6h1.3M17.7 6H19M12.6 3.1l.9.9M17.5 7.9l.9.9M12.6 8.9l.9-.9M17.5 4.1l.9-.9"/><path d="M9 20c-4.3-1-7-4.6-6.4-9C3.2 7 6.4 4 10 4.3c1.3 2.6 1.5 5.7.2 8.3C9 15 7.2 17.2 9 20z"/></svg>04 / Regulación ecológica y climática</div>
-    <div class="h2-row reveal">
-      <h2>El bosque urbano es el aire acondicionado de la ciudad.</h2>
-      <p class="lead">El concreto y el asfalto absorben calor durante el día y lo liberan lentamente de noche: el llamado <strong style="color:var(--ink)">Efecto de Isla de Calor Urbana</strong>. Las superficies artificiales del centro pueden ser entre 20 y 40 °F más calientes que el entorno rural circundante.</p>
-    </div>
-
-    <ul class="bullets reveal">
-      <li>Mediante sombra directa y enfriamiento evaporativo, los corredores arbolados bajan la temperatura a nivel de calle entre <strong>2 y 8 grados Celsius</strong>.</li>
-      <li>Si las principales ciudades europeas hubieran duplicado su cobertura arbórea —de 15% a 30%— antes de la ola de calor de 2015, se habrían evitado más de <strong>2,600 muertes prematuras</strong>.</li>
-      <li>Las hojas filtran mecánicamente las partículas <strong>PM10 y PM2.5</strong> —las más peligrosas para los pulmones— y absorben gases como ozono, SO₂, NOx, COV y CO.</li>
-      <li>El bosque urbano de Houston remueve <strong>60,575 toneladas</strong> de contaminantes al año (valor estimado: 295.7 millones de dólares); el de Nueva York, <strong>1,821 toneladas métricas</strong>.</li>
-      <li>Un árbol grande y maduro (tronco mayor a 30 pulgadas) elimina hasta <strong>70 veces más contaminación</strong> que un ejemplar joven, y secuestra cerca de <strong>150 kg de CO₂</strong> al año.</li>
-    </ul>
-
-    <div class="note-strip reveal">
-      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9a3 3 0 013-3h7a2.5 2.5 0 110 5H4M4 15h13a2.5 2.5 0 110 5H9"/></svg></div>
-      <p>Una hectárea de dosel arbóreo produce el oxígeno que respira diariamente un grupo de 18 personas, y un 35% de la seguridad alimentaria mundial depende de polinizadores que necesitan bosques estables para reproducirse. Por eso la elección de especie importa: nativas como el mezquite o el huizache se adaptan al clima semiárido a costo casi nulo, mientras que especies exóticas como el eucalipto o el ficus exigen riego intensivo y dañan banquetas y tuberías con sus raíces invasivas.</p>
-    </div>
-  </div>
-</section>
-
-<!-- =====================================================================
-  SIMULADOR BUP v2 — pegar COMPLETO entre </section> de #clima y <section id="datos">
-  Opcional en <nav class="dots">:  <a href="#simulador">Simulador</a>
-  Trae sus propios tokens (mismos valores de tu página), fuentes y estilos base,
-  todo acotado a #simulador: se ve igual pegado en tu página o abierto solo.
-===================================================================== -->
+<!-- ============ SIMULADOR ============ -->
 <section data-theme="simulador" id="simulador">
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap');
 #simulador{
   --canopy-950:#0E1A14;--canopy-800:#1B3328;--feozem-700:#5A2C18;--feozem-500:#9B4B2E;--feozem-300:#C97A4E;
   --agua-800:#0F2F36;--agua-500:#3C92A0;--agua-300:#7FC4CE;--hoja-400:#B7D94C;--hoja-300:#CFE87E;--parchment-50:#F4F0E4;
@@ -800,11 +892,16 @@ section[data-theme="datos"] .btn-ghost{border-color:rgba(22,19,16,.3); color:var
       <p class="sub">Descenso acumulado del agua subterránea si se mantiene el ritmo actual.</p>
       <div class="wctl">
         <div><label for="w-y">Años proyectados <output id="o-wy"></output></label><input type="range" id="w-y" min="1" max="20" value="10"></div>
-        <div><label for="w-n">Bosques Urbanos Productivos <output id="o-wn"></output></label><input type="range" id="w-n" min="0" max="100" step="1" value="20"></div>
+        <div><label for="w-n">Bosques Urbanos Productivos <output id="o-wn"></output></label><input type="range" id="w-n" min="0" max="100" step="0.01" value="20"></div>
       </div>
       <div class="wctl">
         <div><label for="w-k">Pavimento que drena a cada m² de BUP <output id="o-wk"></output></label><input type="range" id="w-k" min="0" max="10" step="1" value="5"></div>
         <div><label for="w-f">Tuberías reparadas <output id="o-wf"></output></label><input type="range" id="w-f" min="0" max="100" step="5" value="0"></div>
+      </div>
+      <div class="quick" style="grid-template-columns:repeat(3,1fr);margin:-.2rem 0 1rem">
+        <button type="button" id="wq50">50 nodos</button>
+        <button type="button" id="wq1k">1,000 nodos</button>
+        <button type="button" id="wqall">Cerrar el déficit</button>
       </div>
       <svg id="svgW" viewBox="0 0 460 240" style="width:100%;height:auto" role="img" aria-label="Descenso del nivel del acuífero sin y con nodos BUP"></svg>
       <div class="kpis" id="wk" style="grid-template-columns:1fr 1fr"></div>
@@ -816,7 +913,7 @@ section[data-theme="datos"] .btn-ghost{border-color:rgba(22,19,16,.3); color:var
       <div class="calwrap"><div class="cal" id="cal"></div></div>
       <p class="swipe">Desliza el calendario hacia los lados para ver los 12 meses →</p>
       <div class="kpis" id="ck" style="grid-template-columns:1fr 1fr"></div>
-      <p class="wnote">Distribución mensual de lluvia aproximada (cerca del 86 % cae entre junio y octubre) y demanda constante de riego y comercios; son supuestos ilustrativos, editables en <code>W</code> y en la demanda <code>D</code>.</p>
+      <p class="wnote">Distribución mensual de lluvia aproximada (cerca del 86 % cae entre junio y octubre) y demanda constante de riego y comercios; son supuestos ilustrativos.</p>
     </div>
   </div>
 </div>
@@ -921,21 +1018,22 @@ function update(){
   ['aCloud','bCloud'].forEach(i=>$(i).setAttribute('opacity',sun?0:1));
 
   // ===== A =====
-  $('t-a').textContent=sun?'Aire '+BASE+' °C · el concreto retiene el calor':BASE+' °C · 0 L aprovechados · encharcamiento';
+  const ev=m.R<=60;
+  $('t-a').textContent=sun?'Aire '+BASE+' °C · el concreto retiene el calor':BASE+' °C · 0 L aprovechados · '+(ev?'encharcamiento':'todo se va al drenaje');
   $('aHeatBg').setAttribute('opacity',sun?1:0);$('aHot').setAttribute('opacity',sun?.85:0);
   $('aWaves').setAttribute('opacity',sun?1:0);
   drops($('aRain'),sun?0:Math.round(4+m.R/530*36),10,400,10,190,'#9fc9d3');
-  const H=sun?0:Math.min(120,Math.sqrt(m.R/530)*120);
+  const H=sun?0:Math.sqrt(Math.min(m.R,120)/120)*90;
   let d='M-60 '+(200-H);for(let i=0;i<22;i++)d+=(i?'t30 0':'q15 -4 30 0');
   d+='V214H-60Z';$('aFlW').setAttribute('d',d);$('aFlood').setAttribute('opacity',sun?0:1);
   const dh=sun?0:Math.min(150,40+m.R*4);$('aDrain').setAttribute('y',346-dh);$('aDrain').setAttribute('height',dh);
   const na=sun?1:0;AX.forEach((x,i)=>$('pa'+i).setAttribute('opacity',i<na?1:0));
-  $('aCap').textContent=sun?'Sin sombra: pocas personas en la zona':'Calle intransitable · infiltración ≈ 0 mm/h · lámina ≈ '+Math.round(m.R*.95)+' mm';
+  $('aCap').textContent=sun?'Sin sombra: pocas personas en la zona':ev?'Calle intransitable · infiltración ≈ 0 mm/h · lámina ≈ '+Math.round(m.R*.95)+' mm':'Infiltración ≈ 0 · '+fmt(m.runA/1000)+' m³ de lluvia al drenaje en el año';
   $('aTemp').textContent=sun?'Superficie muy caliente: sol directo todo el día':'';
 
   // ===== B =====
   const zt=[BASE-s.cool*.5,BASE-s.cool*.6,BASE-s.core,BASE-s.core+1.5];
-  $('t-b').textContent=sun?'Núcleo '+(BASE-s.core).toFixed(0)+' °C · sombra y evaporación del dosel':(BASE-s.core)+' °C en el núcleo · '+m.N+' módulos · '+m.N+' personas';
+  $('t-b').textContent=sun?'Núcleo '+(BASE-s.core).toFixed(0)+' °C · sombra y evaporación del dosel':(BASE-s.core)+' °C en el núcleo · '+m.N+' módulos · '+m.jobs+' empleos';
   zt.forEach((t,i)=>{const z=$('bz'+i);z.setAttribute('fill',heat(t));z.setAttribute('opacity',sun?.5:0);$('bTemps').children[i].textContent=t.toFixed(1)+' °C'});
   $('bTemps').setAttribute('opacity',sun?1:0);$('bShadow').setAttribute('opacity',sun?.4:0);
   drops($('bRain'),sun?0:Math.round(4+m.R/530*36),10,470,10,170,'#9fc9d3');
@@ -948,7 +1046,7 @@ function update(){
 
   // KPIs y barras
   $('kpis').innerHTML=[
-   [fmt(m.captured),'L captados en techos ('+fmt(m.captured/1000)+' tinacos de 1,000 L); '+fmt(m.stored)+' L almacenados bajo tierra'],
+   [fmt(m.captured),'L de lluvia captados en techos'+(m.R>60?' en el año':' en esta lluvia')+' ('+fmt(m.captured/1000)+' tinacos de 1,000 L); cisterna sugerida de ≈ '+fmt(calc(530).stored*.35)+' L'],
    [fmt(m.inf),'L infiltrados al acuífero · '+s.rate+' mm/h · jardín de agua '+fmt(m.garden)+' m² ('+Math.round(s.jf*100)+' %)'],
    ['−'+s.cool+' °C','a nivel peatonal; hasta −'+s.core+' °C en el núcleo'],
    [fmt(m.jobs),'empleos directos (2 por módulo) frente a 0'],
@@ -968,6 +1066,8 @@ const PAVED=180;         // km² pavimentados en la zona metropolitana
 const EXT_EFF=.5;        // supuesto: fracción del escurrimiento externo que el BUP logra captar
 const FUGAS_MAX=.5;      // supuesto: reparar TODAS las fugas reduce 50 % del déficit (por confirmar)
 const ABAT=.7;           // m/año de descenso (Inagua: 0.6 a 0.8)
+let lastNeed=Infinity;
+const kmTxt=km=>km<1?km.toFixed(2):km<10?km.toFixed(1):fmt(km);
 function water(){
   const y=+$('w-y').value;
   $('o-wy').textContent=y+(y===1?' año':' años');
@@ -977,16 +1077,17 @@ function water(){
   const aport=x=>x*1e6*perM2+Math.min(x*k,PAVED)*1e6*ext;
   const leaks=fx*FUGAS_MAX*DEFICIT0, DEF=DEFICIT0-leaks;
   let need=Infinity;if(aport(600)>=DEF){let lo=0,hi=600;for(let i=0;i<40;i++){const md=(lo+hi)/2;aport(md)>=DEF?hi=md:lo=md}need=hi}
+  lastNeed=need;
   const wn=$('w-n'); wn.max=isFinite(need)?Math.max(10,Math.ceil(need*1.05/10)*10):600;
   const km=+wn.value, tot=aport(km), pav=Math.min(km*k,PAVED), rem=Math.max(0,DEF-tot)/DEFICIT0, nb=Math.round(km*1e6/m.A);
-  $('o-wn').textContent=(km<10?km.toFixed(1):fmt(km))+' km²';
+  $('o-wn').textContent=kmTxt(km)+' km²';
   const dA=ABAT*y, dB=dA*rem, Y=v=>(60+v*8).toFixed(1);
   const col=(x,d,lab,c)=>'<rect x="'+x+'" y="30" width="160" height="200" fill="#5A2C18"/><rect x="'+x+'" y="'+Y(d)+'" width="160" height="'+(230-Y(d))+'" fill="#3C92A0" opacity=".85"/>'+
    '<line x1="'+x+'" x2="'+(x+160)+'" y1="60" y2="60" stroke="#F4F0E4" stroke-dasharray="4 4" opacity=".7"/>'+
    '<text x="'+(x+80)+'" y="20" fill="#f4f0e4" font-size="11" text-anchor="middle">'+lab+'</text>'+
    '<text x="'+(x+80)+'" y="'+(+Y(d)-6)+'" fill="'+c+'" font-size="12" font-weight="700" text-anchor="middle">−'+d.toFixed(1)+' m</text>';
-  $('svgW').innerHTML=col(30,dA,'A · Sin BUP','#ffb08a')+col(270,dB,'B · Con '+(km<10?km.toFixed(1):fmt(km))+' km² de BUP','#CFE87E')+'<text x="230" y="56" fill="#f4f0e4" font-size="9" text-anchor="middle" opacity=".7">nivel inicial</text>';
-    $('wk').innerHTML=[[(tot/1e9).toFixed(tot<1e9?3:1)+' hm³','de agua al año que aportan '+(km<10?km.toFixed(1):fmt(km))+' km² de BUP (≈ '+fmt(nb)+' bosques de '+fmt(m.A)+' m²)'],
+  $('svgW').innerHTML=col(30,dA,'A · Sin BUP','#ffb08a')+col(270,dB,'B · Con '+kmTxt(km)+' km² de BUP','#CFE87E')+'<text x="230" y="56" fill="#f4f0e4" font-size="9" text-anchor="middle" opacity=".7">nivel inicial</text>';
+    $('wk').innerHTML=[[(tot/1e9).toFixed(tot<1e9?3:1)+' hm³','de agua al año que aportan '+kmTxt(km)+' km² de BUP (≈ '+fmt(nb)+' bosques de '+fmt(m.A)+' m²)'],
    [(leaks/1e9).toFixed(1)+' hm³','de extracción evitada con tuberías reparadas (supuesto: reparar todo = 50 % del déficit)'],
    [((1-rem)*100).toFixed(rem>.99?2:0)+' %','del déficit anual cubierto (BUP + tuberías)'],
    [fmt(pav)+' km² ('+Math.round(pav/PAVED*100)+' %)','de los 180 km² pavimentados cuyo escurrimiento llega a un BUP'],
@@ -1008,6 +1109,9 @@ function water(){
    [fmt(days)+' días','de autonomía con la cisterna llena si se corta la red'],
    [fmt(D)+' L','demanda anual supuesta (riego + comercios)']].map(k=>'<div class="kpi"><b>'+k[0]+'</b><span>'+k[1]+'</span></div>').join('');
 }
+$('wq50').onclick=()=>{$('w-n').value=50*area.value/1e6;water()};
+$('wq1k').onclick=()=>{$('w-n').value=1000*area.value/1e6;water()};
+$('wqall').onclick=()=>{if(isFinite(lastNeed)){$('w-n').value=lastNeed}water()};
 $('w-y').oninput=$('w-n').oninput=$('w-k').oninput=$('w-f').oninput=water;
 area.oninput=()=>{userMod=false;update()};
 rain.oninput=update;
@@ -1018,6 +1122,150 @@ $('q-sun').onclick=()=>{rain.value=0;update()};
 update();
 })();
 </script>
+</section>
+
+<!-- ============ 01 MENTE ============ -->
+<section data-theme="mente" id="mente">
+  <div class="container">
+    <div class="eyebrow"><svg class="mark-icon" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20c-5-1-8-5-7.5-10C4 5 7.5 2 12 2c2 3 2.5 6.5 1 9.5C11.5 15 9 17 11 20z"/><path d="M8.3 12c1.2-1.6 3.1-2.1 4.7-1"/></svg>01 / Salud mental y psiquiatría preventiva</div>
+    <div class="h2-row reveal">
+      <h2>Las ciudades nos están volviendo ansiosos.</h2>
+      <p class="lead">El diseño urbano de alta densidad somete a quienes lo habitan a estrés crónico: ruido constante, hacinamiento, congestión, sobreestimulación sensorial. Los investigadores llaman a esto el fenómeno de las <strong style="color:var(--ink)">"ciudades ansiosas"</strong> — y no es una metáfora, es un marco clínico. Frente a la arquitectura gris, el bosque urbano actúa como un amortiguador neuropsicológico.</p>
+    </div>
+
+    <div class="grid grid-2 reveal">
+      <div class="card">
+        <span class="stat">+20%</span>
+        <h3>Cobertura verde al 20%</h3>
+        <p>Las proyecciones epidemiológicas estiman que llevar la cobertura vegetal al 20% en zonas residenciales reduciría más del 10% la depresión y casi 20% el estrés y la ansiedad poblacional.</p>
+      </div>
+      <div class="card">
+        <span class="stat">21.5 → 7.1</span>
+        <h3>Terapia forestal asistida</h3>
+        <p>En ensayos clínicos con apoyo de app móvil, pacientes con depresión bajaron su puntuación en la escala MADRS de una media de 21.5 a 7.1 tras el programa.</p>
+      </div>
+      <div class="card">
+        <span class="stat">Londres, 2015</span>
+        <h3>Menos fármacos</h3>
+        <p>En los distritos de Londres con mayor densidad arbórea, las personas con depresión clínica necesitaron tasas significativamente más bajas de antidepresivos.</p>
+      </div>
+      <div class="card">
+        <span class="stat">Atención</span>
+        <h3>"Fascinación suave"</h3>
+        <p>El dosel arbóreo induce un estado atencional restaurador: la corteza prefrontal se recupera de la fatiga mental de forma similar a los estados meditativos.</p>
+      </div>
+    </div>
+
+    <div class="quiet-card reveal">
+      <h3 style="display:flex; align-items:flex-start; gap:.6rem;"><svg width="20" height="20" viewBox="0 0 22 22" fill="none" stroke="var(--agua-300)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0; margin-top:.2rem;"><path d="M11 20c-5-1-8-5-7.5-10C4 5 7.5 2 12 2c2 3 2.5 6.5 1 9.5C11.5 15 9 17 11 20z"/><path d="M8.3 12c1.2-1.6 3.1-2.1 4.7-1"/></svg>Un factor protector frente al riesgo de suicidio</h3>
+      <p style="color:var(--ink-soft);">La correlación entre vegetación urbana y mortalidad por suicidio es uno de los hallazgos más sólidos de la epidemiología ambiental reciente. Estudios satelitales que miden el índice de vegetación (NDVI) encuentran una asociación inversa robusta, independiente del nivel de ingreso, el género o el grado de urbanización.</p>
+      <ul>
+        <li>Un estudio de 368 municipios en Taiwán, con 18 años de seguimiento, encontró que <strong style="color:var(--ink)">cada 1% adicional de cobertura verde</strong> en una zona urbana se asocia con una caída del <strong style="color:var(--ink)">0.2% en su tasa de suicidios</strong>.</li>
+        <li>La cercanía a <strong style="color:var(--ink)">"espacios azules"</strong> — cuerpos de agua integrados al paisaje — se asocia con una reducción del <strong style="color:var(--ink)">17.9%</strong> en el riesgo; la cercanía a zonas con árboles priorizados, con una reducción del <strong style="color:var(--ink)">15.1%</strong>.</li>
+        <li>El efecto protector tiende a ser más fuerte en mujeres que en hombres, y se intensifica durante crisis colectivas: en Seúl, los parques urbanos amplios ayudaron a reducir las tasas de suicidio durante la pandemia de H1N1 de 2009.</li>
+      </ul>
+      <p class="care-note">Estos datos se presentan con fines informativos sobre planeación urbana y salud pública. <strong>Si tú o alguien que conoces está pasando por una crisis emocional, no estás solo/a:</strong> en México puedes llamar a la Línea de la Vida (800 911 2000) o a SAPTEL (55 5259 8121), disponibles las 24 horas, los 365 días del año.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 02 CUERPO ============ -->
+<section data-theme="cuerpo" id="cuerpo">
+  <div class="container">
+    <div class="eyebrow"><svg class="mark-icon" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20c-5-1-8-5-7.5-10C4 5 7.5 2 12 2c2 3 2.5 6.5 1 9.5C11.5 15 9 17 11 20z"/><path d="M5 11h2.3l1.3-2.3L11 13l1.3-2h3"/></svg>02 / Fisiología clínica y salud pública</div>
+    <div class="h2-row reveal">
+      <h2>El cuerpo también vive mejor cerca de los árboles.</h2>
+      <p class="lead">La silvicultura urbana interviene la biología humana mucho más allá de lo psicológico: longevidad, recuperación clínica y desarrollo infantil están directamente vinculados a la densidad arbórea de un vecindario.</p>
+    </div>
+
+    <div class="grid grid-4 reveal">
+      <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 8.6c0-3.2-2.6-5.6-5.6-5.6-1.8 0-3.4.9-4.4 2.3C9.8 3.9 8.2 3 6.4 3 3.4 3 .8 5.4.8 8.6c0 5 6 9 11.2 12.4C17.2 17.6 23.2 13.6 23.2 8.6"/><path d="M3 12h3l2-3 3 5 2-3h4"/></svg></div>
+        <h3>Corazón y pulmones</h3>
+        <p>Mayor densidad de copa arbórea se asocia con menor mortalidad por enfermedad cardiovascular y respiratoria crónica; el efecto crece con la edad del árbol.</p>
+      </div>
+      <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/></svg></div>
+        <h3>Sistema inmune</h3>
+        <p>La exposición recreativa pasiva a entornos verdes fortalece de forma medible la respuesta del sistema inmunológico humano.</p>
+      </div>
+      <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M5 21c0-3.9 3.1-7 7-7s7 3.1 7 7"/><path d="M9.5 8a2.5 2.5 0 015 0"/></svg></div>
+        <h3>TDAH infantil</h3>
+        <p>Niños con TDAH muestran mejor concentración y menos hiperactividad jugando en entornos naturales que en estacionamientos o patios de cemento.</p>
+      </div>
+      <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a3 3 0 013-3h12a3 3 0 013 3v6"/><path d="M3 18h18M7 12V8a2 2 0 012-2h6a2 2 0 012 2v4"/></svg></div>
+        <h3>Recuperación hospitalaria</h3>
+        <p>Pacientes con vista a árboles desde su habitación se recuperan más rápido, reportan menos dolor y usan menos analgésicos narcóticos que quienes ven un muro.</p>
+      </div>
+    </div>
+
+    <div class="note-strip reveal">
+      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12c2-4 5-6 9-6s7 2 9 6c-2 4-5 6-9 6s-7-2-9-6z"/><circle cx="12" cy="12" r="2.5"/></svg></div>
+      <p>Los bosques periurbanos intactos, lejos del centro urbano, funcionan como una barrera profiláctica: al conservar biodiversidad y hábitat, reducen el contagio de patógenos (<em>spillover</em>) desde la fauna silvestre hacia las poblaciones humanas — desde la malaria hasta nuevos virus respiratorios. A esto se suma evidencia de pesos al nacer más altos en comunidades con mayor densidad arbórea, y menos caídas físicas en programas de naturaleza para población geriátrica.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 03 AGUA ============ -->
+<section data-theme="agua" id="agua">
+  <div class="container">
+    <div class="eyebrow"><svg class="mark-icon" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 3c3 4 5.5 7.3 5.5 10.3a5.5 5.5 0 11-11 0C5.5 10.3 8 7 11 3z"/><path d="M11 9.5v7M8.7 14c1-1.3 2.6-1.6 4.3-1"/></svg>03 / Resiliencia hídrica</div>
+    <div class="h2-row reveal">
+      <h2>Cada árbol es una esponja biológica.</h2>
+      <p class="lead">El asfalto impide que el agua se infiltre, multiplicando la velocidad y el volumen de la escorrentía: alcantarillados sobrecargados, inundaciones y ríos contaminados. El bosque urbano resuelve esto a múltiples escalas, desde la hoja hasta el acuífero.</p>
+    </div>
+
+    <ul class="bullets reveal">
+      <li><strong>Más de 380 litros</strong> (100 galones) de agua interceptados, almacenados y evaporados por un árbol maduro en cada tormenta; algunas especies de hoja densa superan los <strong>15,000 litros al año</strong>.</li>
+      <li>Combinada con azoteas verdes, pavimentos porosos y biorretención, la cobertura arbórea de un distrito puede reducir hasta <strong>65% el volumen de escorrentía pluvial</strong>.</li>
+      <li>Por cada <strong>5% adicional</strong> de dosel urbano, la escorrentía superficial de la ciudad cae alrededor de un <strong>2%</strong>.</li>
+      <li>Más del <strong>47% de los contaminantes</strong> superficiales se neutralizan en los primeros 15 minutos de una tormenta, gracias a la biomasa edáfica y los sistemas de raíces.</li>
+      <li>Los sistemas radiculares evitan que se pierdan cerca de <strong>11,000 toneladas de suelo fértil</strong> al año en una ciudad de tamaño medio.</li>
+    </ul>
+
+    <div class="case-study reveal">
+      <h3 style="display:flex; align-items:flex-start; gap:.65rem;"><svg width="24" height="24" viewBox="0 0 22 22" fill="none" stroke="var(--feozem-300)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0; margin-top:.3rem;"><path d="M11 3c3 4 5.5 7.3 5.5 10.3a5.5 5.5 0 11-11 0C5.5 10.3 8 7 11 3z"/><path d="M11 9.5v7M8.7 14c1-1.3 2.6-1.6 4.3-1"/></svg>Bosque de Cobos-Parga, Aguascalientes</h3>
+      <p class="lead" style="color:var(--ink-soft);">A escala local, esta reserva periurbana ilustra con precisión el potencial hidrológico del arbolado nativo bien conservado.</p>
+      <p style="color:var(--ink-soft); max-width:680px;">Con una precipitación media regional de 530 mm anuales, las 176.6 hectáreas del Bosque de Cobos-Parga tienen un potencial de captación documentado de hasta <strong style="color:var(--ink)">935,980 metros cúbicos de agua al año</strong>. Sus suelos tipo <strong style="color:var(--ink)">Feozem</strong> — ricos en materia orgánica — junto con una cobertura vegetal continua, mantienen una tasa de erosión prácticamente nula y garantizan la infiltración profunda hacia los acuíferos de los que depende la capital del estado.</p>
+      <div class="case-stats">
+        <div class="mini"><span class="num">176.6 ha</span><span class="lbl">Superficie de la reserva</span></div>
+        <div class="mini"><span class="num">530 mm</span><span class="lbl">Precipitación media anual</span></div>
+        <div class="mini"><span class="num">935,980 m³</span><span class="lbl">Captación potencial / año</span></div>
+        <div class="mini"><span class="num">≈0%</span><span class="lbl">Erosión en suelo Feozem</span></div>
+      </div>
+    </div>
+
+    <div class="note-strip reveal">
+      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c3 4 6 7.5 6 11.5a6 6 0 11-12 0C6 9.5 9 6 12 2z"/></svg></div>
+      <p>A escala continental, las grandes masas forestales liberan vapor de agua hacia la atmósfera formando corrientes conocidas como <strong>"ríos voladores"</strong>, que transportan y estabilizan el régimen de lluvias del que dependen las ciudades, actuando como un blindaje natural frente a las sequías.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 04 CLIMA ============ -->
+<section data-theme="clima" id="clima">
+  <div class="container">
+    <div class="eyebrow"><svg class="mark-icon" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="15.5" cy="6" r="2.3"/><path d="M15.5 1.7v1.3M15.5 9v1.3M11.6 6h1.3M17.7 6H19M12.6 3.1l.9.9M17.5 7.9l.9.9M12.6 8.9l.9-.9M17.5 4.1l.9-.9"/><path d="M9 20c-4.3-1-7-4.6-6.4-9C3.2 7 6.4 4 10 4.3c1.3 2.6 1.5 5.7.2 8.3C9 15 7.2 17.2 9 20z"/></svg>04 / Regulación ecológica y climática</div>
+    <div class="h2-row reveal">
+      <h2>El bosque urbano es el aire acondicionado de la ciudad.</h2>
+      <p class="lead">El concreto y el asfalto absorben calor durante el día y lo liberan lentamente de noche: el llamado <strong style="color:var(--ink)">Efecto de Isla de Calor Urbana</strong>. Las superficies artificiales del centro pueden estar entre 11 y 22 °C más calientes que el entorno rural circundante.</p>
+    </div>
+
+    <ul class="bullets reveal">
+      <li>Mediante sombra directa y enfriamiento evaporativo, los corredores arbolados bajan la temperatura a nivel de calle entre <strong>2 y 8 grados Celsius</strong>.</li>
+      <li>Si las principales ciudades europeas hubieran duplicado su cobertura arbórea —de 15% a 30%— antes de la ola de calor de 2015, se habrían evitado más de <strong>2,600 muertes prematuras</strong>.</li>
+      <li>Las hojas filtran mecánicamente las partículas <strong>PM10 y PM2.5</strong> —las más peligrosas para los pulmones— y absorben gases como ozono, SO₂, NOx, COV y CO.</li>
+      <li>El bosque urbano de Houston remueve <strong>60,575 toneladas</strong> de contaminantes al año (valor estimado: 295.7 millones de dólares); el de Nueva York, <strong>1,821 toneladas métricas</strong>.</li>
+      <li>Un árbol grande y maduro (tronco de más de 76 cm de diámetro) elimina hasta <strong>70 veces más contaminación</strong> que un ejemplar joven, y secuestra cerca de <strong>150 kg de CO₂</strong> al año.</li>
+    </ul>
+
+    <div class="note-strip reveal">
+      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9a3 3 0 013-3h7a2.5 2.5 0 110 5H4M4 15h13a2.5 2.5 0 110 5H9"/></svg></div>
+      <p>Una hectárea de dosel arbóreo produce el oxígeno que respira diariamente un grupo de 18 personas, y un 35% de la seguridad alimentaria mundial depende de polinizadores que necesitan bosques estables para reproducirse. Por eso la elección de especie importa: nativas como el mezquite o el huizache se adaptan al clima semiárido a costo casi nulo, mientras que especies exóticas como el eucalipto o el ficus exigen riego intensivo y dañan banquetas y tuberías con sus raíces invasivas.</p>
+    </div>
+  </div>
 </section>
 
 <!-- ============ 05 DATOS ============ -->
@@ -1074,9 +1322,10 @@ update();
     </div>
 
     <div class="datos-cta reveal">
-      <a href="Bosque_Urbano.docx" download class="btn btn-primary">Descargar el informe completo
+      <a href="Bosque_Urbano.pdf" class="btn btn-primary">Descargar el informe (PDF)
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg>
       </a>
+      <a href="Bosque_Urbano.docx" download class="btn btn-ghost">Versión en Word</a>
       <a href="#fuentes" class="btn btn-ghost">Ver fuentes y referencias</a>
     </div>
   </div>
@@ -1120,8 +1369,9 @@ update();
 
       <div class="footer-meta">
         <h4>Contacto</h4>
-        <div class="contact-line"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z" opacity="0"/><path d="M3 6l9 7 9-7M3 6h18v12H3z"/></svg> bosquesurbanosags@gmail.com</div>
-        <div class="contact-line"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1 1 .3 2 .6 2.9a2 2 0 01-.5 2.1L8 10a16 16 0 006 6l1.3-1.2a2 2 0 012.1-.5c.9.3 1.9.5 2.9.6a2 2 0 011.7 2z"/></svg> 449 493 2405</div>
+        <div class="contact-line"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z" opacity="0"/><path d="M3 6l9 7 9-7M3 6h18v12H3z"/></svg> <a href="mailto:bosquesurbanosags@gmail.com">bosquesurbanosags@gmail.com</a></div>
+        <div class="contact-line"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1 1 .3 2 .6 2.9a2 2 0 01-.5 2.1L8 10a16 16 0 006 6l1.3-1.2a2 2 0 012.1-.5c.9.3 1.9.5 2.9.6a2 2 0 011.7 2z"/></svg> <a href="tel:+524494932405">449 493 2405</a></div>
+        <div class="contact-line"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11.6a8.5 8.5 0 01-12.6 7.4L3.5 20.5l1.5-4.3a8.5 8.5 0 1115.5-4.6z"/></svg> <a href="https://wa.me/524494932405" target="_blank" rel="noopener">Escribir por WhatsApp</a></div>
         <div class="contact-line"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.1-7-11a7 7 0 1114 0c0 5.9-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg> Diego José Márquez Brand</div>
       </div>
     </div>
@@ -1148,9 +1398,21 @@ function onScroll(){
   const h = document.documentElement;
   const pct = (h.scrollTop)/(h.scrollHeight - h.clientHeight) * 100;
   progressBar.style.width = pct + '%';
-  if(h.scrollTop > window.innerHeight * 0.6){ nav.classList.add('show'); } else { nav.classList.remove('show'); }
+  if(h.scrollTop > window.innerHeight * 0.6 || mainNav.classList.contains('open')){ nav.classList.add('show'); } else { nav.classList.remove('show'); }
 }
 document.addEventListener('scroll', ()=>requestAnimationFrame(onScroll), {passive:true});
+
+// menú móvil
+const menuBtn = document.querySelector('.menu-btn');
+const mainNav = document.getElementById('mainNav');
+menuBtn.addEventListener('click', ()=>{
+  const open = mainNav.classList.toggle('open');
+  menuBtn.setAttribute('aria-expanded', open);
+});
+mainNav.querySelectorAll('a').forEach(a=>a.addEventListener('click', ()=>{
+  mainNav.classList.remove('open'); menuBtn.setAttribute('aria-expanded', false);
+}));
+
 onScroll();
 
 // animated counters
