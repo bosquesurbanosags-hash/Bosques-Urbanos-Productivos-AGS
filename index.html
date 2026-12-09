@@ -122,8 +122,6 @@ em{font-style:italic;color:var(--accent);}
 .h2-row h2{font-size:clamp(2rem, 3.4vw, 2.85rem);}
 .lead{font-size:1.2rem; color:var(--ink-soft); max-width:680px; font-weight:400;}
 p{margin:0 0 1rem;}
-.reveal{opacity:0; transform:translateY(22px); transition:opacity .7s ease, transform .7s ease;}
-.reveal.is-visible{opacity:1; transform:translateY(0);}
 .btn{
   display:inline-flex;
   align-items:center;
@@ -238,7 +236,7 @@ nav.dots .nav-only-mobile{display:none;}
 .tree-leader{stroke:var(--hoja-400); stroke-width:1; stroke-dasharray:2 5; fill:none; opacity:.85;}
 .tree-node{fill:var(--hoja-400);}
 .tree-label-title{
-  font-family:var(--font-mono); font-size:20px; font-weight:700; letter-spacing:.08em;
+  font-family:var(--font-body); font-size:22px; font-weight:600; letter-spacing:0;
   fill:var(--hoja-300);
 }
 .tree-label-sub{
@@ -329,8 +327,10 @@ footer[data-theme="fuentes"]{
 
 /* ===== propuesta ===== */
 section[data-theme="proyecto"]{
-  --accent:var(--hoja-400); --accent-soft:rgba(183,217,76,.14);
-  background:linear-gradient(180deg, #0a140f 0%, var(--agua-800) 100%);
+  --ink:#16201A; --ink-soft:rgba(22,32,26,.7); --line:rgba(22,32,26,.15);
+  --card-bg:rgba(255,255,255,.45); --card-border:rgba(22,32,26,.12);
+  --accent:#4D6B16; --accent-soft:rgba(77,107,22,.12);
+  background:var(--liquen);
 }
 .bup-grid{display:grid; grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr); gap:clamp(2rem,5vw,4.5rem); align-items:start;}
 @media (max-width:900px){ .bup-grid{grid-template-columns:1fr;} }
@@ -341,27 +341,27 @@ section[data-theme="proyecto"]{
 .zone-key li{display:grid; grid-template-columns:14px 1fr; gap:.75rem; font-size:.93rem; color:var(--ink-soft); line-height:1.5;}
 .zone-key i{width:14px; height:14px; border-radius:50%; margin-top:.3rem;}
 .zone-key b{color:var(--ink); font-weight:600;}
-.comp{padding:1.6rem 0; border-top:1px solid rgba(244,240,228,.14);}
+.comp{padding:1.6rem 0; border-top:1px solid var(--line);}
 .comp:first-child{border-top:0; padding-top:0;}
 .comp h3{font-size:1.55rem; margin-bottom:.55rem;}
 .comp p{color:var(--ink-soft); margin:0; max-width:60ch;}
 .comp .facts{display:flex; flex-wrap:wrap; gap:.45rem; margin-top:.9rem;}
-.comp .facts span{font-size:.8rem; border:1px solid rgba(244,240,228,.22); border-radius:100px; padding:.22rem .75rem; color:var(--ink);}
+.comp .facts span{font-size:.8rem; border:1px solid var(--line); border-radius:100px; padding:.22rem .75rem; color:var(--ink); background:rgba(255,255,255,.4);}
 .sub-h{font-size:clamp(1.55rem,2.6vw,2.05rem); margin:4.5rem 0 1.6rem; max-width:760px;}
 .phases{list-style:none; padding:0; margin:0; display:grid; grid-template-columns:repeat(3,1fr); gap:1.25rem;}
 @media (max-width:880px){ .phases{grid-template-columns:1fr;} }
-.phases li{padding:1.5rem 1.4rem; border-radius:18px; background:var(--card-bg); border:1px solid var(--card-border); border-top:3px solid var(--accent);}
-.phases li:nth-child(2){border-top-color:var(--feozem-300);}
-.phases li:nth-child(3){border-top-color:var(--agua-300);}
+.phases li{padding:1.3rem 0 0; border-top:3px solid var(--accent);}
+.phases li:nth-child(2){border-top-color:var(--feozem-500);}
+.phases li:nth-child(3){border-top-color:var(--agua-500);}
 .phases .when{font-family:var(--font-mono); font-size:.82rem; color:var(--ink-soft);}
 .phases h4{font-family:var(--font-display); font-weight:600; font-size:1.3rem; margin:.3rem 0 .55rem;}
 .phases p{color:var(--ink-soft); font-size:.95rem; margin:0;}
 .scale{display:grid; grid-template-columns:1fr 1fr; gap:1.25rem;}
 @media (max-width:700px){ .scale{grid-template-columns:1fr;} }
-.scale > div{padding:1.7rem; border-radius:18px; background:rgba(127,196,206,.07); border:1px solid rgba(127,196,206,.24);}
+.scale > div{padding:1.7rem; border-radius:18px; background:rgba(60,146,160,.09); border:1px solid rgba(60,146,160,.28);}
 .scale h4{font-family:var(--font-body); font-size:1rem; margin:0 0 1.1rem;}
 .scale dl{margin:0; display:grid; gap:1rem;}
-.scale dt{font-family:var(--font-mono); font-weight:700; font-size:1.3rem; color:var(--agua-300); line-height:1.2;}
+.scale dt{font-family:var(--font-display); font-weight:500; font-size:clamp(1.6rem,2.6vw,2.1rem); letter-spacing:-.01em; color:#1D6370; line-height:1.1;}
 .scale dd{margin:.2rem 0 0; font-size:.9rem; color:var(--ink-soft);}
 .scale-note{font-size:.82rem; color:var(--ink-soft); margin:1rem 0 0; max-width:760px;}
 .ask{margin-top:4.5rem; display:grid; grid-template-columns:1fr 1.1fr; gap:clamp(1.5rem,4vw,3rem); align-items:start;
@@ -443,8 +443,8 @@ ul.bullets li strong{color:var(--ink); font-weight:600;}
 .note-strip p{color:var(--ink-soft); font-size:.95rem; margin:0;}
 
 /* ===== data counters ===== */
-.counter-grid{display:grid; grid-template-columns:repeat(5,1fr); gap:1.1rem;}
-@media (max-width:980px){.counter-grid{grid-template-columns:repeat(2,1fr);}}
+.counter-grid{display:grid; grid-template-columns:1.35fr repeat(4,1fr); gap:1.1rem;}
+@media (max-width:1080px){.counter-grid{grid-template-columns:repeat(2,1fr);}}
 @media (max-width:560px){.counter-grid{grid-template-columns:1fr;}}
 .counter-card{
   background:var(--card-bg); border:1px solid var(--card-border);
@@ -489,6 +489,142 @@ section[data-theme="datos"] .btn-ghost{border-color:rgba(22,19,16,.3); color:var
   font-size:.8rem; color:var(--ink-soft);
 }
 .roots-svg{display:block; width:100%; max-width:560px; opacity:.5; margin:0 auto 1.2rem;}
+
+
+/* ===== plano interactivo ===== */
+.zones svg{cursor:pointer; -webkit-tap-highlight-color:transparent;}
+.zones svg *{outline:none;}
+.zones .zg{transition:opacity .35s ease;}
+.zones[data-active] .zg{opacity:.2;}
+.zones[data-active="per"] .zg[data-z="per"],.zones[data-active="tra"] .zg[data-z="tra"],
+.zones[data-active="nuc"] .zg[data-z="nuc"],.zones[data-active="agua"] .zg[data-z="agua"]{opacity:1;}
+.zones .zlabels{pointer-events:none;}
+.zones .pop{transform-box:fill-box; transform-origin:center;}
+.zones[data-active="per"] [data-z="per"] .pop,.zones[data-active="tra"] [data-z="tra"] .pop,
+.zones[data-active="nuc"] [data-z="nuc"] .pop{animation:zpop .55s calc(var(--i)*24ms) cubic-bezier(.3,1.6,.5,1) both;}
+@keyframes zpop{0%{transform:scale(1);}45%{transform:scale(1.4);}100%{transform:scale(1);}}
+.zones .mod{transition:fill .2s;}
+.zones .mod:hover,.zones .mod.sel{fill:#E0874F;}
+.zones .ripple{fill:none; stroke:#3C92A0; stroke-width:1.5; opacity:0; transform-box:fill-box; transform-origin:center; pointer-events:none;}
+.zones[data-active="agua"] .ripple{animation:ripple 1.8s ease-out infinite;}
+@keyframes ripple{0%{transform:scale(.5); opacity:.9;}100%{transform:scale(1.9); opacity:0;}}
+.zone-info{font-size:.92rem; color:var(--ink); min-height:3.2em; margin:1.1rem auto 0; max-width:440px; padding-left:.85rem; border-left:3px solid var(--accent);}
+.zone-key li{display:block;}
+.zk{all:unset; box-sizing:border-box; display:grid; grid-template-columns:14px 1fr; gap:.75rem; width:100%; cursor:pointer;
+  font-size:.93rem; color:var(--ink-soft); line-height:1.5; padding:.45rem .6rem; margin:-.45rem -.6rem; border-radius:10px;
+  transition:background .25s, opacity .25s;}
+.zk i{width:14px; height:14px; border-radius:50%; margin-top:.3rem;}
+.zk b{color:var(--ink); font-weight:600;}
+.zk:hover,.zk[aria-pressed="true"]{background:rgba(22,32,26,.07);}
+.zk:focus-visible{outline:2px solid var(--accent); outline-offset:2px;}
+.zones[data-active] .zk[aria-pressed="false"]{opacity:.45;}
+
+/* =================== CAPA ESTÉTICA v3 =================== */
+:root{ --liquen:#E4E8D6; --line:rgba(244,240,228,.14); }
+html,body{overflow-x:clip;}
+p{margin:0 0 1.1em; max-width:68ch;}
+h1,h2{letter-spacing:-.015em;}
+
+/* grano de papel, muy sutil */
+body::after{content:''; position:fixed; inset:0; pointer-events:none; z-index:80; opacity:.09; mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");}
+
+/* etiquetas de sección: sin mayúsculas ni monoespaciada */
+.eyebrow{font-family:var(--font-body); font-size:.95rem; font-weight:600; letter-spacing:0; text-transform:none; gap:.55rem;}
+.eyebrow::before{content:none;}
+.brand{font-family:var(--font-display); font-size:1.08rem; letter-spacing:0; font-weight:600;}
+
+/* sin apariciones al hacer scroll: el único movimiento es el árbol */
+.blob{animation:none;}
+.scroll-cue{font-family:var(--font-body); text-transform:none; letter-spacing:0; font-size:.9rem;}
+.scroll-cue .line{animation:none;}
+
+/* raíces que cuelgan entre secciones */
+.seam{position:absolute; top:0; left:50%; transform:translateX(-50%); width:180px; height:56px; color:var(--accent); opacity:.5; pointer-events:none; z-index:1;}
+
+/* ---------- portada ---------- */
+.hero h1{font-size:clamp(2.15rem, 1.1rem + 3.5vw, 3.9rem); text-wrap:balance;}
+.hero .lead{font-size:clamp(1.08rem, 1rem + .35vw, 1.28rem);}
+.hero-inner{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); gap:clamp(1rem,3vw,3rem);}
+.hero-tree svg{max-width:600px;}
+@media (max-width:1000px){ .hero-inner{grid-template-columns:1fr;} .hero-tree svg{max-width:400px;} }
+@media (max-width:560px){ .hero-tree svg{max-width:330px;} }
+.hero-tree .draw{stroke-dasharray:1; stroke-dashoffset:1; animation:draw 1.7s cubic-bezier(.55,0,.25,1) forwards;}
+.tree-ground{stroke:rgba(244,240,228,.32); stroke-width:1.1;}
+.tree-leader{opacity:1; stroke-opacity:.85;}
+.hero-tree .late{opacity:0; animation:fadein .7s ease forwards;}
+@keyframes draw{to{stroke-dashoffset:0;}}
+@keyframes fadein{to{opacity:1;}}
+@media (prefers-reduced-motion: reduce){ *{animation-delay:0s !important;} }
+
+/* ---------- ritmo de fondos ---------- */
+section[data-theme="mente"]{background:linear-gradient(180deg, var(--canopy-950) 0%, #13261C 100%);}
+section[data-theme="cuerpo"]{
+  --ink:#16201A; --ink-soft:rgba(22,32,26,.7); --line:rgba(22,32,26,.15);
+  --accent:#4D6B16; --accent-soft:rgba(77,107,22,.12);
+  background:var(--liquen);
+}
+section[data-theme="agua"]{
+  --accent:#E8A274; --accent-soft:rgba(232,162,116,.14); --line:rgba(244,240,228,.15);
+  background:linear-gradient(180deg, #24160F 0%, #2E1B12 100%);
+}
+section[data-theme="clima"]{
+  --accent:var(--agua-300); --line:rgba(244,240,228,.15);
+  background:linear-gradient(180deg, #0F2F36 0%, #0B252B 100%);
+}
+section[data-theme="datos"]{--line:rgba(22,19,16,.14);}
+
+/* ---------- menos cajas ---------- */
+.card{background:none; border:0; border-top:1px solid var(--line); border-radius:0; padding:1.4rem 0 .6rem;}
+.card:hover{border-color:var(--line);}
+.grid-2{gap:0 clamp(1.5rem,4vw,3.5rem);}
+.grid-4{gap:0 clamp(1.2rem,3vw,2.2rem);}
+.card .stat{font-family:var(--font-display); font-weight:500; font-size:clamp(2.6rem,5vw,3.8rem); line-height:1; letter-spacing:-.02em; color:var(--hoja-300); margin-bottom:.9rem;}
+.card h3{font-size:1.08rem;}
+.note-strip{border-top-color:var(--line);}
+section[data-theme="cuerpo"] .card .icon{background:var(--accent-soft); color:var(--accent);}
+
+/* ---------- cifras grandes ---------- */
+.figs{list-style:none; padding:0; margin:0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:0 clamp(1.5rem,3vw,2.75rem);}
+@media (max-width:900px){ .figs{grid-template-columns:repeat(2,minmax(0,1fr));} }
+@media (max-width:560px){ .figs{grid-template-columns:1fr;} }
+.figs li{border-top:1px solid var(--line); padding:1.3rem 0 1.9rem;}
+.figs .fig{display:block; font-family:var(--font-display); font-weight:500; font-size:clamp(2.5rem,4.4vw,3.5rem); line-height:1; letter-spacing:-.02em; color:var(--accent); margin-bottom:.75rem;}
+.figs .fig small{font-size:.42em; letter-spacing:0; margin-left:.1em;}
+.figs p{margin:0; color:var(--ink-soft); font-size:.97rem;}
+
+.case-study{margin-top:3.5rem; display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); gap:clamp(1.5rem,4vw,3.5rem); align-items:center;
+  background:rgba(244,240,228,.05); border:1px solid rgba(244,240,228,.16); border-radius:22px; padding:clamp(1.6rem,4vw,3rem); overflow:visible;}
+.case-study::before{content:none;}
+@media (max-width:880px){ .case-study{grid-template-columns:1fr;} }
+.case-study h3{font-size:clamp(1.6rem,3vw,2.1rem); margin-bottom:1rem;}
+.case-text .lead{font-size:1.1rem; color:var(--ink);}
+.case-text p{color:var(--ink-soft);}
+.case-text p:last-child{margin-bottom:0;}
+.case-fig .big{display:block; font-family:var(--font-display); font-weight:500; font-size:clamp(3rem,6.5vw,5.4rem); line-height:.95; letter-spacing:-.025em; color:var(--accent); white-space:nowrap;}
+.case-fig .big small{font-size:.4em; letter-spacing:0; margin-left:.12em;}
+.case-fig .lbl{display:block; margin-top:.7rem; color:var(--ink-soft);}
+.case-fig dl{display:grid; grid-template-columns:repeat(3,1fr); gap:1rem; margin:1.8rem 0 0; padding-top:1.2rem; border-top:1px solid var(--line);}
+.case-fig dt{font-family:var(--font-display); font-size:1.4rem; font-weight:500;}
+.case-fig dd{margin:.15rem 0 0; font-size:.84rem; color:var(--ink-soft);}
+
+.crime{margin-top:4rem; display:grid; grid-template-columns:auto minmax(0,1fr); gap:clamp(1.5rem,4vw,3.5rem); align-items:center; padding-top:2.2rem; border-top:1px solid var(--line);}
+@media (max-width:760px){ .crime{grid-template-columns:1fr;} }
+.crime-figs{display:flex; gap:clamp(1.5rem,3vw,2.6rem);}
+.crime-figs div{display:flex; flex-direction:column;}
+.crime-figs .big{font-family:var(--font-display); font-weight:500; font-size:clamp(3.2rem,7vw,5.2rem); line-height:.95; letter-spacing:-.025em; color:var(--feozem-500); white-space:nowrap;}
+.crime-figs span:not(.big){font-size:.88rem; color:var(--ink-soft); max-width:13ch; margin-top:.55rem; line-height:1.35;}
+.crime p{margin:0; color:var(--ink-soft);}
+.crime strong{color:var(--ink);}
+
+.counter-grid{gap:0 clamp(1.2rem,2.5vw,2rem);}
+.counter-card{background:none; border:0; border-top:1px solid var(--line); border-radius:0; padding:1.3rem 0 1.5rem; box-shadow:none;}
+.counter-card .num{font-family:var(--font-display); font-weight:500; font-size:clamp(2.2rem,3.3vw,2.9rem); letter-spacing:-.02em; color:var(--feozem-500); white-space:nowrap;}
+.counter-card .num small{font-size:.45em; letter-spacing:0; margin-left:.1em;}
+.counter-card .lbl{margin-top:.7rem; color:var(--ink-soft);}
+
+.rings-watermark{opacity:.16;}
+.footer-meta h4{font-family:var(--font-display); font-size:1.3rem; font-weight:600; text-transform:none; letter-spacing:0; color:var(--ink);}
 </style>
 </head>
 <body>
@@ -496,7 +632,7 @@ section[data-theme="datos"] .btn-ghost{border-color:rgba(22,19,16,.3); color:var
 <a class="skip" href="#proyecto">Saltar al contenido</a>
 <div id="progress"></div>
 <header class="site-nav" id="siteNav">
-  <a href="#top" class="brand"><svg class="mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c3.5 3 5.5 5.8 5.5 9a5.5 5.5 0 11-11 0c0-3.2 2-6 5.5-9z"/><path d="M12 14v8M9 22h6"/></svg>BOSQUE URBANO · AGS</a>
+  <a href="#top" class="brand"><svg class="mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c3.5 3 5.5 5.8 5.5 9a5.5 5.5 0 11-11 0c0-3.2 2-6 5.5-9z"/><path d="M12 14v8M9 22h6"/></svg>Bosque Urbano AGS</a>
   <nav class="dots" id="mainNav" aria-label="Secciones">
     <a href="#proyecto">Propuesta</a>
     <a href="#simulador">Simulador</a>
@@ -519,13 +655,11 @@ section[data-theme="datos"] .btn-ghost{border-color:rgba(22,19,16,.3); color:var
   <div class="hero-blobs"><div class="blob b1"></div><div class="blob b2"></div></div>
   <div class="container hero-inner">
     <div class="hero-text">
-      <div class="eyebrow">Bosque Urbano Productivo · De: Diego Brand</div>
-      <h1 class="reveal">Un árbol no es paisaje.<br><em>Es infraestructura vital.</em></h1>
-      <p class="lead reveal">Durante décadas tratamos al arbolado urbano como ornamento. La evidencia científica dice otra cosa: cada árbol es una pieza activa de infraestructura pública que regula el agua, refresca el aire, protege la salud física y mental, y sostiene la economía de los barrios donde crece.</p>
-      <div class="hero-cta reveal">
-        <a href="#proyecto" class="btn btn-primary">Conoce la propuesta
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </a>
+      <div class="eyebrow">Una propuesta de Diego Brand para Aguascalientes</div>
+      <h1>Un árbol no es paisaje.<br><em>Es infraestructura vital.</em></h1>
+      <p class="lead">Durante décadas tratamos al arbolado urbano como ornamento. La evidencia científica dice otra cosa: cada árbol es una pieza activa de infraestructura pública que regula el agua, refresca el aire, protege la salud física y mental, y sostiene la economía de los barrios donde crece.</p>
+      <div class="hero-cta">
+        <a href="#proyecto" class="btn btn-primary">Conoce la propuesta</a>
         <a href="Bosque_Urbano.pdf" class="btn btn-ghost">Descargar el informe (PDF)
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg>
         </a>
@@ -534,14 +668,14 @@ section[data-theme="datos"] .btn-ghost{border-color:rgba(22,19,16,.3); color:var
       <div class="scroll-cue"><span class="line"></span>Desplázate para recorrer el bosque</div>
     </div>
 
-    <div class="hero-tree reveal" aria-hidden="true">
-      <svg viewBox="0 0 640 700" role="img">
+    <div class="hero-tree" aria-hidden="true">
+      <svg viewBox="40 0 590 570" role="img">
         <title>Diagrama de un árbol como infraestructura: dosel, tronco y raíces</title>
         <!-- ground / cross-section line -->
-        <line x1="6" y1="430" x2="404" y2="430" class="tree-silhouette-soft" stroke-dasharray="1 7"/>
+        <line x1="46" y1="430" x2="404" y2="430" class="tree-ground late" stroke-dasharray="1 7" style="animation-delay:.1s"/>
 
         <!-- canopy outline -->
-        <path class="tree-silhouette" d="M150,205
+        <path pathLength="1" class="tree-silhouette draw" style="animation-delay:.15s" d="M150,205
              C108,205 78,178 84,142
              C62,128 66,92 100,82
              C100,46 140,20 176,32
@@ -552,38 +686,38 @@ section[data-theme="datos"] .btn-ghost{border-color:rgba(22,19,16,.3); color:var
              C298,222 260,232 234,212
              C208,230 172,224 160,202 Z"/>
         <!-- foliage cluster lines -->
-        <path class="tree-silhouette-soft" d="M128,148c14,-20 38,-26 56,-14M206,108c18,-14 40,-10 52,6M248,158c16,-8 34,-2 42,12"/>
+        <path pathLength="1" class="tree-silhouette-soft draw" style="animation-delay:1.15s;animation-duration:1s" d="M128,148c14,-20 38,-26 56,-14M206,108c18,-14 40,-10 52,6M248,158c16,-8 34,-2 42,12"/>
 
         <!-- trunk -->
-        <path class="tree-silhouette" d="M205,214 C202,276 198,350 192,430 L246,430 C240,350 236,276 233,214 Z"/>
+        <path pathLength="1" class="tree-silhouette draw" style="animation-delay:.95s" d="M205,214 C202,276 198,350 192,430 L246,430 C240,350 236,276 233,214 Z"/>
 
         <!-- roots -->
-        <path class="tree-silhouette" d="M219,430 v18"/>
-        <path class="tree-silhouette" d="M219,448 c-46,10 -80,24 -124,62 M219,448 c46,10 80,24 124,62 M219,448 c-16,18 -22,40 -26,92 M219,448 c16,18 22,40 26,92 M125,494 c-22,12 -38,24 -58,50 M313,494 c22,12 38,24 58,50"/>
-        <circle class="tree-root-tip" cx="95" cy="510" r="2.6"/>
-        <circle class="tree-root-tip" cx="343" cy="510" r="2.6"/>
-        <circle class="tree-root-tip" cx="193" cy="540" r="2.6"/>
-        <circle class="tree-root-tip" cx="245" cy="540" r="2.6"/>
-        <circle class="tree-root-tip" cx="67" cy="544" r="2.6"/>
-        <circle class="tree-root-tip" cx="371" cy="544" r="2.6"/>
+        <path pathLength="1" class="tree-silhouette draw" style="animation-delay:1.45s" d="M219,430 v18"/>
+        <path pathLength="1" class="tree-silhouette draw" style="animation-delay:1.6s" d="M219,448 c-46,10 -80,24 -124,62 M219,448 c46,10 80,24 124,62 M219,448 c-16,18 -22,40 -26,92 M219,448 c16,18 22,40 26,92 M125,494 c-22,12 -38,24 -58,50 M313,494 c22,12 38,24 58,50"/>
+        <circle class="tree-root-tip late" style="animation-delay:2.6s" cx="95" cy="510" r="2.6"/>
+        <circle class="tree-root-tip late" style="animation-delay:2.6s" cx="343" cy="510" r="2.6"/>
+        <circle class="tree-root-tip late" style="animation-delay:2.6s" cx="193" cy="540" r="2.6"/>
+        <circle class="tree-root-tip late" style="animation-delay:2.6s" cx="245" cy="540" r="2.6"/>
+        <circle class="tree-root-tip late" style="animation-delay:2.6s" cx="67" cy="544" r="2.6"/>
+        <circle class="tree-root-tip late" style="animation-delay:2.6s" cx="371" cy="544" r="2.6"/>
 
         <!-- leader: dosel -->
-        <circle class="tree-node" cx="322" cy="86" r="3"/>
-        <path class="tree-leader" d="M322,86 L420,58"/>
-        <text x="430" y="50" class="tree-label-title">DOSEL</text>
-        <text x="430" y="74" class="tree-label-sub">Filtra PM10/PM2.5</text>
+        <circle class="late tree-node" style="animation-delay:2.7s" cx="322" cy="86" r="3"/>
+        <path class="late tree-leader" style="animation-delay:2.8s" d="M322,86 L420,58"/>
+        <text x="430" y="50" class="late tree-label-title" style="animation-delay:2.9s">Dosel</text>
+        <text x="430" y="74" class="late tree-label-sub" style="animation-delay:2.9s">Filtra PM10/PM2.5</text>
 
         <!-- leader: tronco -->
-        <circle class="tree-node" cx="240" cy="300" r="3"/>
-        <path class="tree-leader" d="M240,300 L420,300"/>
-        <text x="430" y="292" class="tree-label-title">TRONCO</text>
-        <text x="430" y="316" class="tree-label-sub">≈150 kg CO₂/año</text>
+        <circle class="late tree-node" style="animation-delay:2.7s" cx="240" cy="300" r="3"/>
+        <path class="late tree-leader" style="animation-delay:2.8s" d="M240,300 L420,300"/>
+        <text x="430" y="292" class="late tree-label-title" style="animation-delay:2.9s">Tronco</text>
+        <text x="430" y="316" class="late tree-label-sub" style="animation-delay:2.9s">≈150 kg CO₂/año</text>
 
         <!-- leader: raices -->
-        <circle class="tree-node" cx="313" cy="494" r="3"/>
-        <path class="tree-leader" d="M313,494 L420,524"/>
-        <text x="430" y="518" class="tree-label-title">RAÍCES</text>
-        <text x="430" y="542" class="tree-label-sub">380+ L/tormenta</text>
+        <circle class="late tree-node" style="animation-delay:2.7s" cx="313" cy="494" r="3"/>
+        <path class="late tree-leader" style="animation-delay:2.8s" d="M313,494 L420,524"/>
+        <text x="430" y="518" class="late tree-label-title" style="animation-delay:2.9s">Raíces</text>
+        <text x="430" y="542" class="late tree-label-sub" style="animation-delay:2.9s">380+ L/tormenta</text>
       </svg>
     </div>
   </div>
@@ -591,88 +725,101 @@ section[data-theme="datos"] .btn-ghost{border-color:rgba(22,19,16,.3); color:var
 
 <!-- ============ LA PROPUESTA ============ -->
 <section data-theme="proyecto" id="proyecto">
+  <svg class="seam" viewBox="0 0 180 56" aria-hidden="true"><path d="M90 0v12M90 12c-18 4-30 9-44 22M90 12c18 4 30 9 44 22M90 12c-6 8-9 17-11 30M90 12c6 8 9 17 11 30M46 34c-10 4-17 9-24 16M134 34c10 4 17 9 24 16" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><g fill="currentColor"><circle cx="79" cy="42" r="1.6"/><circle cx="101" cy="42" r="1.6"/><circle cx="22" cy="50" r="1.6"/><circle cx="158" cy="50" r="1.6"/></g></svg>
   <div class="container">
     <div class="eyebrow">La propuesta</div>
-    <div class="h2-row reveal">
+    <div class="h2-row">
       <h2>Qué es un Bosque Urbano Productivo.</h2>
       <p class="lead">Un predio de 800 a 6,000 m² en una colonia marginada donde conviven tres cosas: árboles nativos, un mercado de barrio bajo su sombra y un sistema que guarda la lluvia y la devuelve al acuífero. No es un parque para mirar: es infraestructura pública que, con los años, la colonia opera y mantiene.</p>
     </div>
 
     <div class="bup-grid">
-      <figure class="zones reveal">
+      <figure class="zones">
         <svg viewBox="0 0 400 400" role="img" aria-labelledby="zonesTitle">
         <title id="zonesTitle">Plano de un nodo visto desde arriba: perímetro con arbustos y accesos, anillo de transición con módulos comerciales, núcleo arbolado con jardín de agua</title>
-        <circle cx="200" cy="200" r="188" fill="rgba(201,122,78,.06)" stroke="rgba(244,240,228,.35)" stroke-dasharray="2 6"/>
-        <circle cx="200" cy="200" r="134" fill="rgba(201,122,78,.10)" stroke="rgba(201,122,78,.55)"/>
-        <circle cx="200" cy="200" r="78" fill="rgba(183,217,76,.10)" stroke="rgba(183,217,76,.6)"/>
-        <circle cx="362.4" cy="238.9" r="5" fill="#6d8f3a" opacity=".75"/>
-        <circle cx="343.4" cy="264.0" r="5" fill="#6d8f3a" opacity=".75"/>
-        <circle cx="337.4" cy="294.9" r="7" fill="#6d8f3a" opacity=".75"/>
-        <circle cx="310.6" cy="311.4" r="5" fill="#6d8f3a" opacity=".75"/>
-        <circle cx="293.9" cy="338.1" r="5" fill="#6d8f3a" opacity=".75"/>
-        <circle cx="262.9" cy="343.9" r="7" fill="#6d8f3a" opacity=".75"/>
-        <circle cx="237.6" cy="362.7" r="5" fill="#6d8f3a" opacity=".75"/>
-        <circle cx="176.3" cy="365.3" r="7" fill="#6d8f3a" opacity=".75"/>
-        <circle cx="149.5" cy="348.7" r="5" fill="#6d8f3a" opacity=".75"/>
-        <circle cx="118.2" cy="345.6" r="5" fill="#6d8f3a" opacity=".75"/>
-        <circle cx="99.2" cy="320.4" r="7" fill="#6d8f3a" opacity=".75"/>
-        <circle cx="71.1" cy="306.2" r="5" fill="#6d8f3a" opacity=".75"/>
-        <circle cx="62.6" cy="275.9" r="5" fill="#6d8f3a" opacity=".75"/>
-        <circle cx="41.5" cy="252.5" r="7" fill="#6d8f3a" opacity=".75"/>
-        <circle cx="47.3" cy="163.5" r="7" fill="#6d8f3a" opacity=".75"/>
-        <circle cx="47.5" cy="132.0" r="5" fill="#6d8f3a" opacity=".75"/>
-        <circle cx="70.8" cy="110.8" r="5" fill="#6d8f3a" opacity=".75"/>
-        <circle cx="82.4" cy="81.5" r="7" fill="#6d8f3a" opacity=".75"/>
-        <circle cx="111.8" cy="70.1" r="5" fill="#6d8f3a" opacity=".75"/>
-        <circle cx="133.1" cy="47.0" r="5" fill="#6d8f3a" opacity=".75"/>
-        <circle cx="164.6" cy="47.0" r="7" fill="#6d8f3a" opacity=".75"/>
-        <circle cx="222.3" cy="44.6" r="5" fill="#6d8f3a" opacity=".75"/>
-        <circle cx="253.7" cy="41.9" r="7" fill="#6d8f3a" opacity=".75"/>
-        <circle cx="276.9" cy="63.1" r="5" fill="#6d8f3a" opacity=".75"/>
-        <circle cx="307.2" cy="71.9" r="5" fill="#6d8f3a" opacity=".75"/>
-        <circle cx="321.2" cy="100.2" r="7" fill="#6d8f3a" opacity=".75"/>
-        <circle cx="346.2" cy="119.3" r="5" fill="#6d8f3a" opacity=".75"/>
-        <circle cx="349.0" cy="150.7" r="5" fill="#6d8f3a" opacity=".75"/>
-        <line x1="378.0" y1="200.0" x2="398.0" y2="200.0" stroke="#F4F0E4" stroke-width="2.5" stroke-linecap="round"/>
-        <line x1="200.0" y1="378.0" x2="200.0" y2="398.0" stroke="#F4F0E4" stroke-width="2.5" stroke-linecap="round"/>
-        <line x1="22.0" y1="200.0" x2="2.0" y2="200.0" stroke="#F4F0E4" stroke-width="2.5" stroke-linecap="round"/>
-        <line x1="200.0" y1="22.0" x2="200.0" y2="2.0" stroke="#F4F0E4" stroke-width="2.5" stroke-linecap="round"/>
-        <rect x="296.0" y="212.7" width="16" height="16" rx="2.5" fill="#C97A4E" transform="rotate(11 304.0 220.7)"/>
-        <rect x="280.1" y="250.9" width="16" height="16" rx="2.5" fill="#C97A4E" transform="rotate(34 288.1 258.9)"/>
-        <rect x="250.9" y="280.1" width="16" height="16" rx="2.5" fill="#C97A4E" transform="rotate(56 258.9 288.1)"/>
-        <rect x="212.7" y="296.0" width="16" height="16" rx="2.5" fill="#C97A4E" transform="rotate(79 220.7 304.0)"/>
-        <rect x="171.3" y="296.0" width="16" height="16" rx="2.5" fill="#C97A4E" transform="rotate(101 179.3 304.0)"/>
-        <rect x="133.1" y="280.1" width="16" height="16" rx="2.5" fill="#C97A4E" transform="rotate(124 141.1 288.1)"/>
-        <rect x="103.9" y="250.9" width="16" height="16" rx="2.5" fill="#C97A4E" transform="rotate(146 111.9 258.9)"/>
-        <rect x="88.0" y="212.7" width="16" height="16" rx="2.5" fill="#C97A4E" transform="rotate(169 96.0 220.7)"/>
-        <rect x="88.0" y="171.3" width="16" height="16" rx="2.5" fill="#C97A4E" transform="rotate(191 96.0 179.3)"/>
-        <rect x="103.9" y="133.1" width="16" height="16" rx="2.5" fill="#C97A4E" transform="rotate(214 111.9 141.1)"/>
-        <rect x="133.1" y="103.9" width="16" height="16" rx="2.5" fill="#C97A4E" transform="rotate(236 141.1 111.9)"/>
-        <rect x="171.3" y="88.0" width="16" height="16" rx="2.5" fill="#C97A4E" transform="rotate(259 179.3 96.0)"/>
-        <rect x="212.7" y="88.0" width="16" height="16" rx="2.5" fill="#C97A4E" transform="rotate(281 220.7 96.0)"/>
-        <rect x="250.9" y="103.9" width="16" height="16" rx="2.5" fill="#C97A4E" transform="rotate(304 258.9 111.9)"/>
-        <rect x="280.1" y="133.1" width="16" height="16" rx="2.5" fill="#C97A4E" transform="rotate(326 288.1 141.1)"/>
-        <rect x="296.0" y="171.3" width="16" height="16" rx="2.5" fill="#C97A4E" transform="rotate(349 304.0 179.3)"/>
+        <g class="zg" data-z="per">
+        <circle cx="200" cy="200" r="188" fill="rgba(155,75,46,.05)" stroke="rgba(22,32,26,.35)" stroke-dasharray="2 6"/>
+        <circle class="pop" style="--i:0" cx="362.4" cy="238.9" r="5" fill="#6d8f3a" opacity=".75"/>
+        <circle class="pop" style="--i:1" cx="343.4" cy="264.0" r="5" fill="#6d8f3a" opacity=".75"/>
+        <circle class="pop" style="--i:2" cx="337.4" cy="294.9" r="7" fill="#6d8f3a" opacity=".75"/>
+        <circle class="pop" style="--i:3" cx="310.6" cy="311.4" r="5" fill="#6d8f3a" opacity=".75"/>
+        <circle class="pop" style="--i:4" cx="293.9" cy="338.1" r="5" fill="#6d8f3a" opacity=".75"/>
+        <circle class="pop" style="--i:5" cx="262.9" cy="343.9" r="7" fill="#6d8f3a" opacity=".75"/>
+        <circle class="pop" style="--i:6" cx="237.6" cy="362.7" r="5" fill="#6d8f3a" opacity=".75"/>
+        <circle class="pop" style="--i:7" cx="176.3" cy="365.3" r="7" fill="#6d8f3a" opacity=".75"/>
+        <circle class="pop" style="--i:8" cx="149.5" cy="348.7" r="5" fill="#6d8f3a" opacity=".75"/>
+        <circle class="pop" style="--i:9" cx="118.2" cy="345.6" r="5" fill="#6d8f3a" opacity=".75"/>
+        <circle class="pop" style="--i:10" cx="99.2" cy="320.4" r="7" fill="#6d8f3a" opacity=".75"/>
+        <circle class="pop" style="--i:11" cx="71.1" cy="306.2" r="5" fill="#6d8f3a" opacity=".75"/>
+        <circle class="pop" style="--i:12" cx="62.6" cy="275.9" r="5" fill="#6d8f3a" opacity=".75"/>
+        <circle class="pop" style="--i:13" cx="41.5" cy="252.5" r="7" fill="#6d8f3a" opacity=".75"/>
+        <circle class="pop" style="--i:14" cx="47.3" cy="163.5" r="7" fill="#6d8f3a" opacity=".75"/>
+        <circle class="pop" style="--i:15" cx="47.5" cy="132.0" r="5" fill="#6d8f3a" opacity=".75"/>
+        <circle class="pop" style="--i:16" cx="70.8" cy="110.8" r="5" fill="#6d8f3a" opacity=".75"/>
+        <circle class="pop" style="--i:17" cx="82.4" cy="81.5" r="7" fill="#6d8f3a" opacity=".75"/>
+        <circle class="pop" style="--i:18" cx="111.8" cy="70.1" r="5" fill="#6d8f3a" opacity=".75"/>
+        <circle class="pop" style="--i:19" cx="133.1" cy="47.0" r="5" fill="#6d8f3a" opacity=".75"/>
+        <circle class="pop" style="--i:20" cx="164.6" cy="47.0" r="7" fill="#6d8f3a" opacity=".75"/>
+        <circle class="pop" style="--i:21" cx="222.3" cy="44.6" r="5" fill="#6d8f3a" opacity=".75"/>
+        <circle class="pop" style="--i:22" cx="253.7" cy="41.9" r="7" fill="#6d8f3a" opacity=".75"/>
+        <circle class="pop" style="--i:23" cx="276.9" cy="63.1" r="5" fill="#6d8f3a" opacity=".75"/>
+        <circle class="pop" style="--i:24" cx="307.2" cy="71.9" r="5" fill="#6d8f3a" opacity=".75"/>
+        <circle class="pop" style="--i:25" cx="321.2" cy="100.2" r="7" fill="#6d8f3a" opacity=".75"/>
+        <circle class="pop" style="--i:26" cx="346.2" cy="119.3" r="5" fill="#6d8f3a" opacity=".75"/>
+        <circle class="pop" style="--i:27" cx="349.0" cy="150.7" r="5" fill="#6d8f3a" opacity=".75"/>
+        <line x1="378.0" y1="200.0" x2="398.0" y2="200.0" stroke="#16201A" stroke-width="2.5" stroke-linecap="round"/>
+        <line x1="200.0" y1="378.0" x2="200.0" y2="398.0" stroke="#16201A" stroke-width="2.5" stroke-linecap="round"/>
+        <line x1="22.0" y1="200.0" x2="2.0" y2="200.0" stroke="#16201A" stroke-width="2.5" stroke-linecap="round"/>
+        <line x1="200.0" y1="22.0" x2="200.0" y2="2.0" stroke="#16201A" stroke-width="2.5" stroke-linecap="round"/>
+        </g>
+        <g class="zg" data-z="tra">
+        <circle cx="200" cy="200" r="134" fill="rgba(155,75,46,.09)" stroke="rgba(155,75,46,.5)"/>
+        <g transform="rotate(11 304.0 220.7)"><rect class="mod pop" data-m="0" style="--i:0" x="296.0" y="212.7" width="16" height="16" rx="2.5" fill="#B5643A"/></g>
+        <g transform="rotate(34 288.1 258.9)"><rect class="mod pop" data-m="1" style="--i:1" x="280.1" y="250.9" width="16" height="16" rx="2.5" fill="#B5643A"/></g>
+        <g transform="rotate(56 258.9 288.1)"><rect class="mod pop" data-m="2" style="--i:2" x="250.9" y="280.1" width="16" height="16" rx="2.5" fill="#B5643A"/></g>
+        <g transform="rotate(79 220.7 304.0)"><rect class="mod pop" data-m="3" style="--i:3" x="212.7" y="296.0" width="16" height="16" rx="2.5" fill="#B5643A"/></g>
+        <g transform="rotate(101 179.3 304.0)"><rect class="mod pop" data-m="4" style="--i:4" x="171.3" y="296.0" width="16" height="16" rx="2.5" fill="#B5643A"/></g>
+        <g transform="rotate(124 141.1 288.1)"><rect class="mod pop" data-m="5" style="--i:5" x="133.1" y="280.1" width="16" height="16" rx="2.5" fill="#B5643A"/></g>
+        <g transform="rotate(146 111.9 258.9)"><rect class="mod pop" data-m="6" style="--i:6" x="103.9" y="250.9" width="16" height="16" rx="2.5" fill="#B5643A"/></g>
+        <g transform="rotate(169 96.0 220.7)"><rect class="mod pop" data-m="7" style="--i:7" x="88.0" y="212.7" width="16" height="16" rx="2.5" fill="#B5643A"/></g>
+        <g transform="rotate(191 96.0 179.3)"><rect class="mod pop" data-m="8" style="--i:8" x="88.0" y="171.3" width="16" height="16" rx="2.5" fill="#B5643A"/></g>
+        <g transform="rotate(214 111.9 141.1)"><rect class="mod pop" data-m="9" style="--i:9" x="103.9" y="133.1" width="16" height="16" rx="2.5" fill="#B5643A"/></g>
+        <g transform="rotate(236 141.1 111.9)"><rect class="mod pop" data-m="10" style="--i:10" x="133.1" y="103.9" width="16" height="16" rx="2.5" fill="#B5643A"/></g>
+        <g transform="rotate(259 179.3 96.0)"><rect class="mod pop" data-m="11" style="--i:11" x="171.3" y="88.0" width="16" height="16" rx="2.5" fill="#B5643A"/></g>
+        <g transform="rotate(281 220.7 96.0)"><rect class="mod pop" data-m="12" style="--i:12" x="212.7" y="88.0" width="16" height="16" rx="2.5" fill="#B5643A"/></g>
+        <g transform="rotate(304 258.9 111.9)"><rect class="mod pop" data-m="13" style="--i:13" x="250.9" y="103.9" width="16" height="16" rx="2.5" fill="#B5643A"/></g>
+        <g transform="rotate(326 288.1 141.1)"><rect class="mod pop" data-m="14" style="--i:14" x="280.1" y="133.1" width="16" height="16" rx="2.5" fill="#B5643A"/></g>
+        <g transform="rotate(349 304.0 179.3)"><rect class="mod pop" data-m="15" style="--i:15" x="296.0" y="171.3" width="16" height="16" rx="2.5" fill="#B5643A"/></g>
+        </g>
+        <g class="zg" data-z="nuc">
+        <circle cx="200" cy="200" r="78" fill="rgba(77,107,22,.1)" stroke="rgba(77,107,22,.55)"/>
+        <circle class="pop" style="--i:0" cx="170" cy="160" r="17" fill="#3F6B2A" stroke="#16201A" stroke-opacity=".35"/>
+        <circle class="pop" style="--i:2" cx="206" cy="150" r="20" fill="#3F6B2A" stroke="#16201A" stroke-opacity=".35"/>
+        <circle class="pop" style="--i:4" cx="242" cy="170" r="15" fill="#3F6B2A" stroke="#16201A" stroke-opacity=".35"/>
+        <circle class="pop" style="--i:6" cx="160" cy="198" r="15" fill="#3F6B2A" stroke="#16201A" stroke-opacity=".35"/>
+        <circle class="pop" style="--i:8" cx="232" cy="204" r="12" fill="#3F6B2A" stroke="#16201A" stroke-opacity=".35"/>
+        <circle class="pop" style="--i:10" cx="184" cy="236" r="11" fill="#3F6B2A" stroke="#16201A" stroke-opacity=".35"/>
+        <circle class="pop" style="--i:12" cx="150" cy="232" r="10" fill="#3F6B2A" stroke="#16201A" stroke-opacity=".35"/>
+        <circle class="pop" style="--i:14" cx="220" cy="128" r="9" fill="#3F6B2A" stroke="#16201A" stroke-opacity=".35"/>
+        </g>
+        <g class="zg" data-z="agua">
         <path d="M196 214c18-6 42 0 46 16s-12 30-34 30-36-8-38-22 10-20 26-24z" fill="#3C92A0" opacity=".85"/>
-        <circle cx="170" cy="160" r="17" fill="#2f6b34" stroke="#B7D94C" stroke-opacity=".5"/>
-        <circle cx="206" cy="150" r="20" fill="#2f6b34" stroke="#B7D94C" stroke-opacity=".5"/>
-        <circle cx="242" cy="170" r="15" fill="#2f6b34" stroke="#B7D94C" stroke-opacity=".5"/>
-        <circle cx="160" cy="198" r="15" fill="#2f6b34" stroke="#B7D94C" stroke-opacity=".5"/>
-        <circle cx="232" cy="204" r="12" fill="#2f6b34" stroke="#B7D94C" stroke-opacity=".5"/>
-        <circle cx="184" cy="236" r="11" fill="#2f6b34" stroke="#B7D94C" stroke-opacity=".5"/>
-        <circle cx="150" cy="232" r="10" fill="#2f6b34" stroke="#B7D94C" stroke-opacity=".5"/>
-        <circle cx="220" cy="128" r="9" fill="#2f6b34" stroke="#B7D94C" stroke-opacity=".5"/>
-        <g fill="#F4F0E4" font-size="11" text-anchor="middle"><text x="200" y="24">Perímetro</text><text x="200" y="80">Transición</text><text x="200" y="196" font-weight="700">Núcleo</text></g>
+        <circle class="ripple" style="animation-delay:0s" cx="210" cy="237" r="24"/>
+        <circle class="ripple" style="animation-delay:0.6s" cx="210" cy="237" r="24"/>
+        <circle class="ripple" style="animation-delay:1.2s" cx="210" cy="237" r="24"/>
+        </g>
+        <g class="zlabels" fill="#16201A" font-size="11" text-anchor="middle"><text x="200" y="46">Perímetro</text><text x="200" y="80">Transición</text><text x="200" y="196" font-weight="700" fill="#F4F0E4">Núcleo</text></g>
         </svg>
+        <p class="zone-info" id="zinfo" aria-live="polite">Toca una zona del plano o de la lista para resaltarla, o un módulo para ver qué podría haber ahí.</p>
         <ul class="zone-key">
-          <li><i style="background:#6d8f3a"></i><span><b>Perímetro.</b> Accesos peatonales y para bici, y una franja de arbustos nativos y cactáceas que filtra ruido y tráfico.</span></li>
-          <li><i style="background:#C97A4E"></i><span><b>Transición.</b> Módulos comerciales techados, comida con mesas comunes y techos que captan la lluvia.</span></li>
-          <li><i style="background:#2f6b34;box-shadow:inset 0 0 0 2px #B7D94C"></i><span><b>Núcleo.</b> Dosel completo, bancas y juegos; entre 4 y 8 °C más fresco que una calle comercial sin árboles.</span></li>
-          <li><i style="background:#3C92A0"></i><span><b>Jardín de agua.</b> Del 15 al 25 % del predio, donde las raíces son más profundas, para infiltrar la lluvia al acuífero.</span></li>
+          <li><button type="button" class="zk" data-z="per" aria-pressed="false"><i style="background:#6d8f3a"></i><span><b>Perímetro.</b> Accesos peatonales y para bici, y una franja de arbustos nativos y cactáceas que filtra ruido y tráfico.</span></button></li>
+          <li><button type="button" class="zk" data-z="tra" aria-pressed="false"><i style="background:#B5643A"></i><span><b>Transición.</b> Módulos comerciales techados, comida con mesas comunes y techos que captan la lluvia.</span></button></li>
+          <li><button type="button" class="zk" data-z="nuc" aria-pressed="false"><i style="background:#3F6B2A"></i><span><b>Núcleo.</b> Dosel completo, bancas y juegos; entre 4 y 8 °C más fresco que una calle comercial sin árboles.</span></button></li>
+          <li><button type="button" class="zk" data-z="agua" aria-pressed="false"><i style="background:#3C92A0"></i><span><b>Jardín de agua.</b> Del 15 al 25 % del predio, donde las raíces son más profundas, para infiltrar la lluvia al acuífero.</span></button></li>
         </ul>
       </figure>
 
-      <div class="components reveal">
+      <div class="components">
         <div class="comp">
           <h3>Árboles nativos con riego por etapas</h3>
           <p>Mezquites, huizaches y tepozanes del matorral de Aguascalientes. Los primeros tres años se riegan con pipas o brigadas vecinales; después, con cisternas; y desde el quinto año sus raíces alcanzan la humedad del subsuelo y casi no necesitan riego. El costo de mantenimiento baja justo cuando los beneficios suben.</p>
@@ -691,20 +838,23 @@ section[data-theme="datos"] .btn-ghost{border-color:rgba(22,19,16,.3); color:var
       </div>
     </div>
 
-    <div class="note-strip reveal" style="max-width:860px">
-      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12c2-4 5-6 9-6s7 2 9 6c-2 4-5 6-9 6s-7-2-9-6z"/><circle cx="12" cy="12" r="2.5"/></svg></div>
-      <p><strong style="color:var(--ink)">Más ojos en la calle, menos delitos.</strong> En un conjunto de vivienda social de Chicago, los edificios rodeados de árboles registraron 48 % menos delitos contra la propiedad y 56 % menos delitos violentos que sus vecinos sin árboles. En Baltimore, 10 % más de copa arbórea se asoció con cerca de 12 % menos delitos, y en Filadelfia, sanear y arbolar lotes baldíos redujo los asaltos con arma de fuego entre 7 y 8 %.</p>
+    <div class="crime">
+      <div class="crime-figs">
+        <div><span class="big">48 %</span><span>menos delitos contra la propiedad</span></div>
+        <div><span class="big">56 %</span><span>menos delitos violentos</span></div>
+      </div>
+      <p><strong>Más ojos en la calle, menos delitos.</strong> En un conjunto de vivienda social de Chicago, los edificios rodeados de árboles registraron esas cifras frente a sus vecinos sin árboles. En Baltimore, 10 % más de copa arbórea se asoció con cerca de 12 % menos delitos, y en Filadelfia, sanear y arbolar lotes baldíos redujo los asaltos con arma de fuego entre 7 y 8 %.</p>
     </div>
 
-    <h3 class="sub-h reveal">Del municipio a la colonia, en tres fases</h3>
-    <ol class="phases reveal">
+    <h3 class="sub-h">Del municipio a la colonia, en tres fases</h3>
+    <ol class="phases">
       <li><span class="when">Años 1–2</span><h4>Arranque municipal</h4><p>El ayuntamiento construye la infraestructura, abre una convocatoria para locatarios con prioridad a gente de la colonia y crea el fideicomiso que administra el nodo. Las rentas son simbólicas.</p></li>
       <li><span class="when">Años 2–4</span><h4>Transición comunitaria</h4><p>Se forma una asociación de locatarios que asume limpieza, seguridad y riego con supervisión municipal. Las rentas suben poco a poco hasta cubrir la operación.</p></li>
       <li><span class="when">Año 4 en adelante</span><h4>Autonomía</h4><p>La asociación opera el nodo con auditoría municipal y reinvierte del 15 al 20 % de las rentas en el bosque. El predio sigue siendo público.</p></li>
     </ol>
 
-    <h3 class="sub-h reveal">De un piloto a una red</h3>
-    <div class="scale reveal">
+    <h3 class="sub-h">De un piloto a una red</h3>
+    <div class="scale">
       <div>
         <h4>Un nodo con 20 módulos</h4>
         <dl>
@@ -723,7 +873,7 @@ section[data-theme="datos"] .btn-ghost{border-color:rgba(22,19,16,.3); color:var
     </div>
     <p class="scale-note">Órdenes de magnitud del informe técnico. No resuelven solos la crisis del acuífero; demuestran, con instalaciones medibles en colonias concretas, otra forma de usar la lluvia que ya cae.</p>
 
-    <div class="ask reveal">
+    <div class="ask">
       <div>
         <h3>¿Cómo puedes sumarte?</h3>
         <p>El proyecto está abierto a la valoración de autoridades, vecinos y especialistas. Escríbenos y platicamos.</p>
@@ -743,6 +893,7 @@ section[data-theme="datos"] .btn-ghost{border-color:rgba(22,19,16,.3); color:var
 
 <!-- ============ SIMULADOR ============ -->
 <section data-theme="simulador" id="simulador">
+  <svg class="seam" viewBox="0 0 180 56" aria-hidden="true"><path d="M90 0v12M90 12c-18 4-30 9-44 22M90 12c18 4 30 9 44 22M90 12c-6 8-9 17-11 30M90 12c6 8 9 17 11 30M46 34c-10 4-17 9-24 16M134 34c10 4 17 9 24 16" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><g fill="currentColor"><circle cx="79" cy="42" r="1.6"/><circle cx="101" cy="42" r="1.6"/><circle cx="22" cy="50" r="1.6"/><circle cx="158" cy="50" r="1.6"/></g></svg>
 <style>
 #simulador{
   --canopy-950:#0E1A14;--canopy-800:#1B3328;--feozem-700:#5A2C18;--feozem-500:#9B4B2E;--feozem-300:#C97A4E;
@@ -753,11 +904,10 @@ section[data-theme="datos"] .btn-ghost{border-color:rgba(22,19,16,.3); color:var
   --font-display:'Fraunces',serif;--font-body:'Inter',system-ui,sans-serif;--font-mono:'JetBrains Mono',monospace;
   position:relative;padding-block:clamp(4rem,9vw,7.5rem);color:var(--ink);
   font-family:var(--font-body);font-size:1.05rem;line-height:1.65;box-sizing:border-box;
-  background:linear-gradient(180deg,var(--agua-800) 0%,var(--canopy-950) 100%);}
+  background:linear-gradient(180deg,#0F2F36 0%,#0B2228 100%);}
 #simulador *{box-sizing:border-box}
 #simulador .container{max-width:1180px;margin-inline:auto;padding-inline:clamp(1.25rem,5vw,3.5rem)}
-#simulador .eyebrow{display:flex;align-items:center;gap:.65rem;font-family:var(--font-mono);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:1.1rem}
-#simulador .eyebrow::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
+#simulador .eyebrow{display:flex;align-items:center;gap:.55rem;font-family:var(--font-body);font-size:.95rem;font-weight:600;color:var(--accent);margin-bottom:1rem}
 #simulador .h2-row{display:flex;flex-direction:column;gap:1.1rem;max-width:760px;margin-bottom:2.75rem}
 #simulador h2{font-family:var(--font-display);font-weight:600;line-height:1.05;margin:0;font-size:clamp(2rem,3.4vw,2.85rem)}
 #simulador .lead{font-size:1.2rem;color:var(--ink-soft);max-width:680px;margin:0}
@@ -781,7 +931,7 @@ section[data-theme="datos"] .btn-ghost{border-color:rgba(22,19,16,.3); color:var
 #simulador .quick button.sun{grid-column:1/-1}
 #simulador .scenes{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
 @media(max-width:700px){#simulador .scenes{grid-template-columns:1fr}}
-#simulador .scene{border:1px solid var(--card-border);border-radius:18px;overflow:hidden;background:rgba(14,26,20,.5)}
+#simulador .scene{border:1px solid var(--card-border);border-radius:18px;overflow:hidden;background:#121c18}
 #simulador .scene h3{font-family:var(--font-body);font-size:.98rem;font-weight:700;margin:0;padding:.85rem 1rem .2rem}
 #simulador .scene p{font-family:var(--font-mono);font-size:.74rem;color:var(--ink-soft);margin:0;padding:0 1rem .6rem}
 #simulador .scene svg{width:100%;height:auto;display:block}
@@ -796,15 +946,15 @@ section[data-theme="datos"] .btn-ghost{border-color:rgba(22,19,16,.3); color:var
 @keyframes simwave{to{transform:translateX(60px)}}
 #simulador .sunray{transform-box:fill-box;transform-origin:center;animation:simspin 40s linear infinite}
 @keyframes simspin{to{transform:rotate(360deg)}}
-#simulador .tr{transition:transform .6s ease;transform-box:fill-box;transform-origin:50% 100%}
-#simulador .pp{transition:opacity .5s ease}
+#simulador .tr{transition:transform 1.2s cubic-bezier(.34,1.45,.5,1);transform-box:fill-box;transform-origin:50% 100%}#simulador .tr:nth-child(2){transition-delay:.15s}#simulador .tr:nth-child(3){transition-delay:.3s}
+#simulador .pp{opacity:0;transform:translateY(6px);transition:opacity .45s ease,transform .45s ease}#simulador .pp.on{opacity:1;transform:none}#simulador .fill{transform-box:fill-box;transform-origin:50% 100%;transition:transform 1.3s cubic-bezier(.3,.7,.3,1)}#simulador .play{display:inline-flex;align-items:center;gap:.5rem;margin:0 0 .8rem;padding:.5rem 1rem;border-radius:100px;border-color:var(--accent);color:var(--accent);font-weight:600}#simulador .play svg{width:13px;height:13px}#simulador .play[aria-pressed=true]{background:var(--accent-soft)}@media(prefers-reduced-motion:reduce){#simulador .tr,#simulador .pp,#simulador .fill{transition:none}}
 #simulador .legend{display:none;align-items:center;gap:.7rem;margin-top:.8rem;font-family:var(--font-mono);font-size:.74rem;color:var(--ink-soft)}
 #simulador .legend i{flex:0 1 220px;height:9px;border-radius:9px;background:linear-gradient(90deg,hsl(158,75%,50%),hsl(75,75%,50%),hsl(32,75%,50%),hsl(0,75%,50%))}
 #simulador .kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:.8rem;margin-top:1rem}
 @media(max-width:1100px){#simulador .kpis{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:640px){#simulador .kpis{grid-template-columns:1fr 1fr}}
 #simulador .kpi{background:var(--card-bg);border:1px solid var(--card-border);border-radius:14px;padding:.95rem}
-#simulador .kpi b{display:block;font-family:var(--font-mono);font-size:1.3rem;color:var(--accent);line-height:1.15}
+#simulador .kpi b{display:block;font-family:var(--font-display);font-weight:500;letter-spacing:-.01em;font-size:1.55rem;color:var(--accent);line-height:1.15}
 #simulador .kpi span{font-size:.78rem;color:var(--ink-soft);display:block;margin-top:.3rem;line-height:1.4}
 #simulador .cmp{margin-top:1rem}
 #simulador .row{padding:.7rem 0;border-bottom:1px solid rgba(244,240,228,.1)}
@@ -838,7 +988,7 @@ section[data-theme="datos"] .btn-ghost{border-color:rgba(22,19,16,.3); color:var
 #simulador .wnote{font-size:.78rem;color:var(--ink-soft);margin:.9rem 0 0}
 </style>
 <div class="container">
-  <div class="eyebrow">Simulador interactivo</div>
+  <div class="eyebrow">Simulador</div>
   <div class="h2-row">
     <h2>Un mismo predio, dos futuros.</h2>
     <p class="lead">Mueve la superficie, la lluvia y la madurez del proyecto y compara en vivo un terreno convencional con un Nodo de Bosque Urbano Productivo.</p>
@@ -903,6 +1053,7 @@ section[data-theme="datos"] .btn-ghost{border-color:rgba(22,19,16,.3); color:var
         <button type="button" id="wq1k">1,000 nodos</button>
         <button type="button" id="wqall">Cerrar el déficit</button>
       </div>
+      <button type="button" id="w-play" class="play" aria-pressed="false"><svg viewBox="0 0 14 14" fill="currentColor"><path d="M3 1.5l9 5.5-9 5.5z"/></svg><span>Ver los años pasar</span></button>
       <svg id="svgW" viewBox="0 0 460 240" style="width:100%;height:auto" role="img" aria-label="Descenso del nivel del acuífero sin y con nodos BUP"></svg>
       <div class="kpis" id="wk" style="grid-template-columns:1fr 1fr"></div>
       <p class="wnote">Cada m² de BUP aporta la lluvia que infiltra más la de la cisterna (530 mm, con el predio, los módulos y la etapa elegidos arriba), y además capta la mitad del escurrimiento del pavimento que drena hacia él (supuesto editable; la razón de 5 a 1 es un punto de partida, no una medición). El pavimento total es de 180 km². Las tuberías reparadas se calculan con el supuesto de que arreglar todas las fugas reduce el déficit a la mitad; confírmalo con el organismo operador, porque depende de qué parte de la extracción va a la red urbana. El descenso del acuífero se escala de forma proporcional al déficit restante. El slider llega al valor que cierra el déficit.</p>
@@ -925,7 +1076,7 @@ const ST=[
  {n:'Establecimiento',y:'Años 1–3',d:'riego asistido, desarrollo radicular',cool:2,core:4,ie:.45,ci:.03,jf:.15,rate:15,eff:.5,ann:25,dep:70,tree:.4},
  {n:'Consolidación',y:'Años 2–5',d:'cisternas conectadas, cobertura parcial',cool:3.5,core:6,ie:.7,ci:.08,jf:.20,rate:27,eff:.85,ann:45,dep:30,tree:.7},
  {n:'Madurez y autonomía',y:'Año 5+',d:'dosel completo de mezquites, huizaches y tepozanes',cool:5,core:8,ie:.9,ci:.15,jf:.25,rate:40,eff:1,ann:60,dep:0,tree:1}];
-const ROOF=20, BASE=32, PCOL=['#F4F0E4','#CFE87E','#C97A4E','#7FC4CE'];
+const ROOF=20, BASE=32, PCOL=['#F4F0E4','#CFE87E','#E9B48F','#A9D9E0'];
 let st=2, userMod=false;
 const area=$('s-area'),rain=$('s-rain'),mod=$('s-mod');
 
@@ -933,48 +1084,62 @@ ST.forEach((s,i)=>{const b=document.createElement('button');b.type='button';
   b.innerHTML=(i+1)+'. '+s.n+'<small>'+s.y+' · '+s.d+'</small>';
   b.onclick=()=>{st=i;update()};$('stages').appendChild(b)});
 
-function person(id,x,y,c){return '<g class="pp" id="'+id+'" opacity="0"><circle cx="'+x+'" cy="'+(y-16)+'" r="3.2" fill="'+c+'"/><path d="M'+x+' '+(y-12)+'v8M'+x+' '+(y-4)+'l-3 5M'+x+' '+(y-4)+'l3 5M'+(x-4)+' '+(y-10)+'h8" stroke="'+c+'" stroke-width="1.8" fill="none" stroke-linecap="round"/></g>'}
+const LN='rgba(244,240,228,.55)', SKY='#121c18';
+function person(id,x,y,c){return '<g class="pp" id="'+id+'" fill="'+c+'"><circle cx="'+x+'" cy="'+(y-12.5)+'" r="2.6"/><path d="M'+(x-3.6)+' '+(y+1)+'L'+(x-2.8)+' '+(y-7)+'Q'+x+' '+(y-10)+' '+(x+2.8)+' '+(y-7)+'L'+(x+3.6)+' '+(y+1)+'Z"/></g>'}
 function drops(g,n,x0,x1,y0,dy,col){let h='';for(let i=0;i<n;i++){const x=x0+((i*83.7)%(x1-x0));
-  h+='<line class="drop" x1="'+x+'" y1="'+(y0+(i*37)%40)+'" x2="'+(x-3)+'" y2="'+(y0+10+(i*37)%40)+'" stroke="'+col+'" stroke-width="1.6" style="--d:'+dy+'px;animation-delay:-'+((i*0.37)%1).toFixed(2)+'s"/>'}g.innerHTML=h}
-const sunSVG=(id,x,y)=>'<g id="'+id+'" opacity="0"><circle cx="'+x+'" cy="'+y+'" r="34" fill="#f2c94c" opacity=".25"/><g class="sunray" stroke="#f2c94c" stroke-width="3" stroke-linecap="round"><path d="M'+x+' '+(y-34)+'v-10M'+x+' '+(y+34)+'v10M'+(x-34)+' '+y+'h-10M'+(x+34)+' '+y+'h10M'+(x-24)+' '+(y-24)+'l-7-7M'+(x+24)+' '+(y-24)+'l7-7M'+(x-24)+' '+(y+24)+'l-7 7M'+(x+24)+' '+(y+24)+'l7 7"/></g><circle cx="'+x+'" cy="'+y+'" r="20" fill="#f2c94c"/></g>';
-const cloudSVG=(id,x,y)=>'<g id="'+id+'" fill="#56656a"><ellipse cx="'+x+'" cy="'+y+'" rx="46" ry="14"/><ellipse cx="'+(x+30)+'" cy="'+(y+4)+'" rx="40" ry="12"/><ellipse cx="'+(x+190)+'" cy="'+(y-4)+'" rx="50" ry="14"/><ellipse cx="'+(x+250)+'" cy="'+(y+6)+'" rx="40" ry="12"/></g>';
+  h+='<line class="drop" x1="'+x+'" y1="'+(y0+(i*37)%40)+'" x2="'+(x-3)+'" y2="'+(y0+10+(i*37)%40)+'" stroke="'+col+'" stroke-width="1.4" style="--d:'+dy+'px;animation-delay:-'+((i*0.37)%1).toFixed(2)+'s"/>'}g.innerHTML=h}
+const sunSVG=(id,x,y)=>{let r='';for(let k=0;k<12;k++){const t=k*Math.PI/6,l=k%2?29:35;r+='M'+(x+Math.cos(t)*23).toFixed(1)+' '+(y+Math.sin(t)*23).toFixed(1)+'L'+(x+Math.cos(t)*l).toFixed(1)+' '+(y+Math.sin(t)*l).toFixed(1)}
+  return '<g id="'+id+'" opacity="0"><circle cx="'+x+'" cy="'+y+'" r="32" fill="#f2c94c" opacity=".07"/><g class="sunray"><path d="'+r+'" stroke="#f2c94c" stroke-width="1.6" stroke-linecap="round" fill="none"/></g><circle cx="'+x+'" cy="'+y+'" r="16" fill="'+SKY+'" stroke="#f2c94c" stroke-width="1.8"/></g>'};
+// contorno de varias elipses unidas: primero el trazo, luego el relleno encima
+const blob=(E,fill,stroke)=>E.map(q=>'<ellipse cx="'+q[0]+'" cy="'+q[1]+'" rx="'+q[2]+'" ry="'+q[3]+'" fill="none" stroke="'+stroke+'" stroke-width="2.4"/>').join('')+E.map(q=>'<ellipse cx="'+q[0]+'" cy="'+q[1]+'" rx="'+q[2]+'" ry="'+q[3]+'" fill="'+fill+'"/>').join('');
+const cloudSVG=(id,x,y)=>'<g id="'+id+'">'+blob([[x,y,46,14],[x+30,y+4,40,12]],SKY,LN)+blob([[x+190,y-4,50,14],[x+250,y+6,40,12]],SKY,LN)+'</g>';
+function canopy(cx,cy,r){let d='';const n=9;for(let k=0;k<=n;k++){const t=-Math.PI/2+k/n*2*Math.PI,x=(cx+Math.cos(t)*r).toFixed(1),y=(cy+Math.sin(t)*r*.9).toFixed(1);d+=(k?'A'+(r*.4).toFixed(1)+' '+(r*.4).toFixed(1)+' 0 0 1 ':'M')+x+' '+y}return d+'Z'}
+const tree=(cx,base,cy,r)=>'<g class="tr"><path d="M'+(cx-4)+' '+base+'L'+(cx-2.5)+' '+(cy+r*.5)+'H'+(cx+2.5)+'L'+(cx+4)+' '+base+'" fill="#2b1a12" stroke="'+LN+'" stroke-width="1.1"/>'+
+  '<path d="'+canopy(cx,cy,r)+'" fill="#1a3324" stroke="#B7D94C" stroke-width="1.3" stroke-linejoin="round"/>'+
+  '<path d="M'+(cx-r*.45).toFixed(1)+' '+(cy+r*.12).toFixed(1)+'q'+(r*.25).toFixed(1)+' '+(-r*.3).toFixed(1)+' '+(r*.5).toFixed(1)+' '+(-r*.15).toFixed(1)+'M'+(cx+r*.02).toFixed(1)+' '+(cy-r*.32).toFixed(1)+'q'+(r*.2).toFixed(1)+' '+(-r*.18).toFixed(1)+' '+(r*.4).toFixed(1)+' 0" stroke="rgba(183,217,76,.45)" stroke-width="1" fill="none" stroke-linecap="round"/></g>';
+const kiosk=x=>'<path d="M'+x+' 162L'+(x+60)+' 154V190H'+x+'Z" fill="#18221d" stroke="'+LN+'" stroke-width="1.1" stroke-linejoin="round"/><path d="M'+(x+22)+' 190v-17h14v17" fill="none" stroke="'+LN+'" stroke-width="1"/><path d="M'+(x-4)+' 162.5L'+(x+64)+' 150" stroke="#C97A4E" stroke-width="3.2" stroke-linecap="round"/>';
+const halo='stroke="'+SKY+'" stroke-width="3.5" paint-order="stroke" stroke-linejoin="round"';
 const AX=[44,118,196,270,350], BX=i=>64+((i*0.618034)%1)*284;
 
 // ---------- Escena A ----------
-let a='<defs><linearGradient id="aHg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e2452f" stop-opacity="0"/><stop offset="1" stop-color="#e2452f" stop-opacity=".7"/></linearGradient></defs>'+
-'<rect width="480" height="360" fill="#2a2f2e"/><rect width="480" height="200" fill="#3b4547"/>'+
+let a='<defs><linearGradient id="aHg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e2452f" stop-opacity="0"/><stop offset="1" stop-color="#e2452f" stop-opacity=".5"/></linearGradient>'+
+'<pattern id="hatchA" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V7" stroke="rgba(244,240,228,.11)" stroke-width="1.1"/></pattern></defs>'+
+'<rect width="480" height="360" fill="'+SKY+'"/>'+
 sunSVG('aSun',60,56)+cloudSVG('aCloud',90,34)+
 '<rect id="aHeatBg" y="20" width="480" height="180" fill="url(#aHg)" opacity="0"/>'+
-'<g id="aWaves" fill="none" stroke="#ff7a3c" stroke-width="3" stroke-linecap="round" opacity=".4"><g class="heat"><path d="M40 190q10-20 0-40t0-40"/><path d="M110 190q10-20 0-40t0-40"/></g><g class="heat" style="animation-delay:-1s"><path d="M200 190q10-20 0-40t0-40"/><path d="M290 190q10-20 0-40t0-40"/></g><g class="heat" style="animation-delay:-2s"><path d="M380 190q10-20 0-40t0-40"/><path d="M450 190q10-20 0-40t0-40"/></g></g>'+
+'<g id="aWaves" fill="none" stroke="#ff7a3c" stroke-width="1.8" stroke-linecap="round" opacity=".4"><g class="heat"><path d="M40 190q10-20 0-40t0-40"/><path d="M110 190q10-20 0-40t0-40"/></g><g class="heat" style="animation-delay:-1s"><path d="M200 190q10-20 0-40t0-40"/><path d="M290 190q10-20 0-40t0-40"/></g><g class="heat" style="animation-delay:-2s"><path d="M380 190q10-20 0-40t0-40"/><path d="M450 190q10-20 0-40t0-40"/></g></g>'+
 '<g id="aRain"></g>'+
-'<rect y="200" width="480" height="14" fill="#8b8f8d"/><rect y="214" width="480" height="146" fill="#4a4f4d"/>'+
+'<rect y="200" width="480" height="160" fill="#1b211e"/><rect y="214" width="480" height="146" fill="url(#hatchA)"/>'+
+'<path d="M0 200H480M0 214H410" stroke="'+LN+'" stroke-width="1.2"/>'+
 '<rect id="aHot" y="200" width="480" height="14" fill="#e2452f" opacity="0"/>';
 AX.forEach((x,i)=>a+=person('pa'+i,x,206,PCOL[i%4]));
-a+='<rect x="410" y="196" width="56" height="150" rx="6" fill="#1d2221" stroke="#8b8f8d"/><rect id="aDrain" x="412" y="346" width="52" height="0" fill="#7FC4CE" opacity=".85"/>'+
-'<g id="aFlood" opacity="0"><path id="aFlW" class="wave" fill="#7FC4CE" fill-opacity=".62" d=""/></g>'+
-'<text x="438" y="190" fill="#f4f0e4" font-size="10" text-anchor="middle">Drenaje</text>'+
-'<text x="16" y="290" fill="#f4f0e4" font-size="12">Concreto impermeable</text><text id="aCap" x="16" y="308" fill="#cfd3d0" font-size="11"></text><text id="aTemp" x="16" y="336" fill="#ffb08a" font-size="11"></text>';
+a+='<rect x="410" y="196" width="56" height="150" rx="3" fill="'+SKY+'" stroke="'+LN+'" stroke-width="1.2"/><rect id="aDrain" class="fill" x="412" y="196" width="52" height="150" style="transform:scaleY(0)" fill="#3C92A0" opacity=".75"/>'+
+'<g id="aFlood" class="fill" opacity="0" style="transform:scaleY(0)"><path id="aFlW" class="wave" vector-effect="non-scaling-stroke" fill="#3C92A0" fill-opacity=".4" stroke="#7FC4CE" stroke-width="1.3" d=""/></g>'+
+'<text x="438" y="190" fill="#f4f0e4" font-size="10" text-anchor="middle" '+halo+'>Drenaje</text>'+
+'<g stroke="#1b211e" stroke-width="4" paint-order="stroke" stroke-linejoin="round"><text x="16" y="290" fill="#f4f0e4" font-size="12">Concreto impermeable</text><text id="aCap" x="16" y="308" fill="rgba(244,240,228,.75)" font-size="11"></text><text id="aTemp" x="16" y="336" fill="#ffb08a" font-size="11"></text></g>';
 $('svgA').innerHTML=a;
+(function(){let d='M-60 110';for(let i=0;i<22;i++)d+=(i?'t30 0':'q15 -4 30 0');$('aFlW').setAttribute('d',d+'V214H-60Z')})();
 
 // ---------- Escena B ----------
-let b='<defs><linearGradient id="bsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2d5b66"/><stop offset="1" stop-color="#3f7a73"/></linearGradient></defs>'+
-'<rect width="480" height="360" fill="#4a2a1a"/><rect width="480" height="190" fill="url(#bsky)"/>'+
+let b='<defs><pattern id="soilB" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="2" cy="3" r=".9" fill="rgba(244,240,228,.15)"/><circle cx="7" cy="8" r=".7" fill="rgba(244,240,228,.1)"/></pattern></defs>'+
+'<rect width="480" height="360" fill="'+SKY+'"/>'+
 sunSVG('bSun',436,50)+cloudSVG('bCloud',70,34);
 [[0,62],[62,143],[205,145],[350,130]].forEach((z,i)=>b+='<rect id="bz'+i+'" x="'+z[0]+'" y="20" width="'+z[1]+'" height="170" opacity="0"/>');
 b+='<g id="bRain"></g>'+
-'<rect y="190" width="480" height="170" fill="#5A2C18"/><rect y="190" width="480" height="8" fill="#6d8f3a"/>'+
+'<rect y="190" width="480" height="128" fill="#2b1a12"/><rect y="190" width="480" height="128" fill="url(#soilB)"/>'+
 '<g id="bShadow" fill="#000" opacity="0"><ellipse cx="242" cy="194" rx="30" ry="4"/><ellipse cx="290" cy="194" rx="36" ry="4"/><ellipse cx="331" cy="194" rx="26" ry="4"/></g>'+
-'<rect y="318" width="480" height="42" fill="#0F2F36"/><path d="M0 326q30-8 60 0t60 0 60 0 60 0 60 0 60 0 60 0 60 0" stroke="#3C92A0" fill="none" stroke-width="2"/><text x="240" y="348" fill="#7FC4CE" font-size="10" text-anchor="middle">Acuífero · recarga</text>'+
-'<g fill="#7aa63a"><circle cx="18" cy="182" r="10"/><circle cx="36" cy="184" r="8"/><circle cx="54" cy="183" r="9"/></g>'+
-'<polygon points="66,160 126,152 126,190 66,190" fill="#2a1d14"/><polygon points="62,160 130,148 130,153 62,165" fill="#CFE87E"/><polygon points="136,160 196,152 196,190 136,190" fill="#2a1d14"/><polygon points="132,160 200,148 200,153 132,165" fill="#CFE87E"/>'+
-'<path d="M128 168v40M198 168v40" stroke="#7FC4CE" stroke-width="2"/>'+
-'<rect x="84" y="212" width="132" height="62" rx="8" fill="#0F2F36" stroke="#7FC4CE"/><rect id="bCis" x="86" y="272" width="128" height="0" fill="#3C92A0"/><text x="150" y="228" fill="#f4f0e4" font-size="9" text-anchor="middle">Cisterna subterránea</text>'+
+'<rect y="318" width="480" height="42" fill="#0F2F36"/><path d="M0 318H480" stroke="#7FC4CE" stroke-width="1" opacity=".5"/><path d="M0 331q30-6 60 0t60 0 60 0 60 0 60 0 60 0 60 0 60 0" stroke="#3C92A0" fill="none" stroke-width="1.4"/><text x="240" y="350" fill="#7FC4CE" font-size="10" text-anchor="middle">Acuífero · recarga</text>'+
+blob([[18,182,9,9],[36,184,7,7],[53,183,8,8]],'#1a3324','#B7D94C')+
+'<path d="M0 190H480" stroke="#B7D94C" stroke-width="1.3" opacity=".75"/>'+
+kiosk(66)+kiosk(136)+
+'<path d="M128 152v56M198 152v56" stroke="#7FC4CE" stroke-width="1.5"/>'+
+'<rect x="84" y="212" width="132" height="62" rx="5" fill="#0F2F36" stroke="#7FC4CE" stroke-width="1.2"/><rect id="bCis" class="fill" x="86" y="214" width="128" height="58" style="transform:scaleY(0)" fill="#3C92A0" opacity=".85"/><text x="150" y="228" fill="#f4f0e4" font-size="9" text-anchor="middle">Cisterna subterránea</text>'+
 '<path d="M150 274v14M150 288l-30 10M150 288l30 10" stroke="#7FC4CE" stroke-dasharray="3 3" fill="none"/>'+
-'<g id="bTrees" fill="#2f6b34"><g class="tr"><rect x="238" y="140" width="8" height="50" fill="#3a2414"/><circle cx="242" cy="124" r="34"/></g><g class="tr"><rect x="286" y="130" width="8" height="60" fill="#3a2414"/><circle cx="290" cy="110" r="40"/></g><g class="tr"><rect x="328" y="146" width="7" height="44" fill="#3a2414"/><circle cx="331" cy="132" r="28"/></g></g>';
+'<g id="bTrees">'+tree(242,190,124,34)+tree(290,190,110,40)+tree(331,190,132,28)+'</g>';
 for(let i=0;i<24;i++)b+=person('pb'+i,BX(i),192+(i%3)*2,PCOL[i%4]);
-b+='<clipPath id="bTrC"><path d="M366 190L376 214H436L446 190ZM452 190V232H460V190Z"/></clipPath><path d="M366 190L376 214H436L446 190ZM452 190V232H460V190Z" fill="#2a1810"/><rect id="bGW" x="366" y="232" width="100" height="0" fill="#3C92A0" clip-path="url(#bTrC)"/><g id="bInf" fill="#7FC4CE"></g>'+
-'<g id="bTemps" opacity="0" fill="#f4f0e4" font-size="11" font-weight="700" text-anchor="middle"><text x="31" y="38"></text><text x="134" y="38"></text><text x="278" y="38"></text><text x="415" y="38"></text></g>'+
-'<g fill="#f4f0e4" font-size="9"><text x="6" y="172">Perímetro</text><text x="70" y="142">Módulos</text><text x="262" y="206">Núcleo</text><text x="366" y="176">Jardín de agua</text><text x="352" y="248">Zanja de infiltración</text></g>';
+b+='<clipPath id="bTrC"><path d="M366 190L376 214H436L446 190ZM452 190V232H460V190Z"/></clipPath><path d="M366 190L376 214H436L446 190ZM452 190V232H460V190Z" fill="#1a0f0a" stroke="'+LN+'" stroke-width="1"/><g clip-path="url(#bTrC)"><rect id="bGW" class="fill" x="366" y="190" width="100" height="42" fill="#3C92A0" style="transform:scaleY(0)"/></g><g id="bInf" fill="#7FC4CE"></g>'+
+'<g id="bTemps" opacity="0" fill="#f4f0e4" font-size="11" font-weight="700" text-anchor="middle" '+halo+'><text x="31" y="38"></text><text x="134" y="38"></text><text x="278" y="38"></text><text x="415" y="38"></text></g>'+
+'<g fill="rgba(244,240,228,.85)" font-size="9" '+halo+'><text x="6" y="168">Perímetro</text><text x="70" y="142">Módulos</text><text x="262" y="208">Núcleo</text><text x="366" y="180">Jardín de agua</text><text x="352" y="250">Zanja de infiltración</text></g>';
 $('svgB').innerHTML=b;
 (function(){let h='';for(let i=0;i<5;i++)h+='<circle class="inf" cx="'+(384+i*12)+'" cy="200" r="3" style="animation-delay:-'+(i*0.4)+'s"/>';h+='<circle class="inf" cx="456" cy="205" r="3"/>';
  for(let i=0;i<3;i++)h+='<circle class="inf" cx="'+(268+i*30)+'" cy="214" r="3" style="animation-delay:-'+(i*0.7)+'s"/>';
@@ -1002,6 +1167,26 @@ const ROWS=[
 $('rows').innerHTML=ROWS.map((r,i)=>'<div class="row"><div>'+r[0]+'</div>'+
  ['a','b'].map(c=>'<div class="bar"><span>'+c.toUpperCase()+'</span><i class="'+c+'"><u id="u'+i+c+'" style="width:0"></u></i><em id="e'+i+c+'"></em></div>').join('')+'</div>').join('');
 
+const VAL=new Map(), TOK=new Map(), RM=matchMedia('(prefers-reduced-motion: reduce)');
+function tweenIn(root){
+  root.querySelectorAll('b,em').forEach((el,i)=>{
+    const key=root.id+i, txt=el.textContent, mt=txt.match(/[−-]?\d[\d,]*(?:\.\d+)?/);
+    if(!mt){VAL.delete(key);return}
+    const s=mt[0], sign=/^[−-]/.test(s)?s[0]:'', body=s.slice(sign.length), dec=(body.split('.')[1]||'').length;
+    const to=parseFloat(body.replace(/,/g,'')), from=VAL.get(key);
+    VAL.set(key,to);
+    if(from===undefined||from===to||RM.matches)return;
+    const pre=txt.slice(0,mt.index)+sign, post=txt.slice(mt.index+s.length), t0=performance.now(), tok=(TOK.get(key)||0)+1;
+    TOK.set(key,tok);
+    const f=v=>v.toLocaleString('es-MX',{minimumFractionDigits:dec,maximumFractionDigits:dec});
+    (function step(now){
+      if(TOK.get(key)!==tok||!el.isConnected)return;
+      const p=Math.min(1,(now-t0)/550), v=from+(to-from)*(1-Math.pow(1-p,3));
+      el.textContent=pre+f(v)+post; VAL.set(key,v);
+      if(p<1)requestAnimationFrame(step);
+    })(t0);
+  });
+}
 function update(){
   if(!userMod)mod.value=Math.round(8+(area.value-800)/5200*16);
   const m=calc(),s=m.s,sun=m.R===0;
@@ -1024,25 +1209,24 @@ function update(){
   $('aWaves').setAttribute('opacity',sun?1:0);
   drops($('aRain'),sun?0:Math.round(4+m.R/530*36),10,400,10,190,'#9fc9d3');
   const H=sun?0:Math.sqrt(Math.min(m.R,120)/120)*90;
-  let d='M-60 '+(200-H);for(let i=0;i<22;i++)d+=(i?'t30 0':'q15 -4 30 0');
-  d+='V214H-60Z';$('aFlW').setAttribute('d',d);$('aFlood').setAttribute('opacity',sun?0:1);
-  const dh=sun?0:Math.min(150,40+m.R*4);$('aDrain').setAttribute('y',346-dh);$('aDrain').setAttribute('height',dh);
-  const na=sun?1:0;AX.forEach((x,i)=>$('pa'+i).setAttribute('opacity',i<na?1:0));
-  $('aCap').textContent=sun?'Sin sombra: pocas personas en la zona':ev?'Calle intransitable · infiltración ≈ 0 mm/h · lámina ≈ '+Math.round(m.R*.95)+' mm':'Infiltración ≈ 0 · '+fmt(m.runA/1000)+' m³ de lluvia al drenaje en el año';
+  $('aFlood').style.transform='scaleY('+(H/90).toFixed(3)+')';$('aFlood').setAttribute('opacity',sun?0:1);
+  const dh=sun?0:Math.min(150,40+m.R*4);$('aDrain').style.transform='scaleY('+(dh/150).toFixed(3)+')';
+  const na=sun?1:0;AX.forEach((x,i)=>$('pa'+i).classList.toggle('on',i<na));
+  $('aCap').textContent=sun?'Sin sombra: pocas personas en la zona':ev?'Calle inundada · infiltración ≈ 0 · lámina ≈ '+Math.round(m.R*.95)+' mm':'Infiltración ≈ 0 · '+fmt(m.runA/1000)+' m³ de lluvia al drenaje en el año';
   $('aTemp').textContent=sun?'Superficie muy caliente: sol directo todo el día':'';
 
   // ===== B =====
   const zt=[BASE-s.cool*.5,BASE-s.cool*.6,BASE-s.core,BASE-s.core+1.5];
   $('t-b').textContent=sun?'Núcleo '+(BASE-s.core).toFixed(0)+' °C · sombra y evaporación del dosel':(BASE-s.core)+' °C en el núcleo · '+m.N+' módulos · '+m.jobs+' empleos';
-  zt.forEach((t,i)=>{const z=$('bz'+i);z.setAttribute('fill',heat(t));z.setAttribute('opacity',sun?.5:0);$('bTemps').children[i].textContent=t.toFixed(1)+' °C'});
+  zt.forEach((t,i)=>{const z=$('bz'+i);z.setAttribute('fill',heat(t));z.setAttribute('opacity',sun?.28:0);$('bTemps').children[i].textContent=t.toFixed(1)+' °C'});
   $('bTemps').setAttribute('opacity',sun?1:0);$('bShadow').setAttribute('opacity',sun?.4:0);
   drops($('bRain'),sun?0:Math.round(4+m.R/530*36),10,470,10,170,'#9fc9d3');
   [...$('bTrees').children].forEach((t,i)=>t.style.transform='scale('+(s.tree*(1-i*.05)).toFixed(2)+')');
   const full=Math.min(1,m.stored/Math.max(1,ROOF*m.N*530*.9)),ch=Math.round(58*Math.max(m.stored>0?.06:0,full));
-  $('bCis').setAttribute('y',272-ch);$('bCis').setAttribute('height',ch);
+  $('bCis').style.transform='scaleY('+(ch/58).toFixed(3)+')';
   $('bInf').setAttribute('opacity',sun?0:Math.min(1,.4+s.ie*.6));
-  const hw=sun?0:Math.min(42,10+Math.sqrt(m.R/530)*32*(.6+.4*s.ie));$('bGW').setAttribute('y',232-hw);$('bGW').setAttribute('height',hw);
-  for(let i=0;i<24;i++)$('pb'+i).setAttribute('opacity',i<m.N?1:0);
+  const hw=sun?0:Math.min(42,10+Math.sqrt(m.R/530)*32*(.6+.4*s.ie));$('bGW').style.transform='scaleY('+(hw/42).toFixed(3)+')';
+  const vis=Math.round(m.N*[.45,.75,1][st]);for(let i=0;i<24;i++){const p=$('pb'+i);p.style.transitionDelay=(i*45)+'ms';p.classList.toggle('on',i<vis)}
 
   // KPIs y barras
   $('kpis').innerHTML=[
@@ -1052,12 +1236,14 @@ function update(){
    [fmt(m.jobs),'empleos directos (2 por módulo) frente a 0'],
    [m.ann.toFixed(0)+' %','menos agua de la red al año; '+(100-m.dep)+' % de autonomía en lluvias']
   ].map(k=>'<div class="kpi"><b>'+k[0]+'</b><span>'+k[1]+'</span></div>').join('');
+  tweenIn($('kpis'));
   ROWS.forEach((r,i)=>{const [x,y,max,f]=r[1](m);
     $('u'+i+'a').style.width=Math.max(x?2:0,x/max*100)+'%';$('e'+i+'a').textContent=f(x);
     $('u'+i+'b').style.width=Math.max(y?2:0,y/max*100)+'%';$('e'+i+'b').textContent=f(y)});
   $('note').textContent='Escorrentía: A ≈ '+fmt(m.runA)+' L al drenaje; B ≈ '+fmt(m.runB)+' L. '+
     (st===2?'En Fase 3 el 15–20 % de las cuotas de locatarios se reinvierte en el mantenimiento del bosque. ':'')+
     'Modelo ilustrativo con los parámetros técnicos del proyecto BUP; no sustituye un estudio hidrológico.';
+  tweenIn($('rows'));
   water();
 }
 const W=[.02,.01,.01,.015,.03,.18,.22,.21,.16,.095,.02,.03], MES='ENE FEB MAR ABR MAY JUN JUL AGO SEP OCT NOV DIC'.split(' ');
@@ -1068,9 +1254,14 @@ const FUGAS_MAX=.5;      // supuesto: reparar TODAS las fugas reduce 50 % del d�
 const ABAT=.7;           // m/año de descenso (Inagua: 0.6 a 0.8)
 let lastNeed=Infinity;
 const kmTxt=km=>km<1?km.toFixed(2):km<10?km.toFixed(1):fmt(km);
-function water(){
-  const y=+$('w-y').value;
-  $('o-wy').textContent=y+(y===1?' año':' años');
+let playRaf=0;
+function setPlay(on){const b=$('w-play');b.setAttribute('aria-pressed',on);b.querySelector('span').textContent=on?'Detener':'Ver los años pasar';
+  b.querySelector('path').setAttribute('d',on?'M3 2h3v10H3zM8 2h3v10H8z':'M3 1.5l9 5.5-9 5.5z')}
+function stopPlay(){if(playRaf){cancelAnimationFrame(playRaf);playRaf=0;setPlay(false)}}
+function water(yo){
+  if(yo===undefined)stopPlay();
+  const y=yo===undefined?+$('w-y').value:yo, yr=Math.round(y);
+  $('o-wy').textContent=(yo===undefined?y:yr)+((yo===undefined?y:yr)===1?' año':' años');
   const m=calc(530), per=m.inf+m.stored, perM2=per/m.A;
   const k=+$('w-k').value, fx=+$('w-f').value/100, ext=530*.95*EXT_EFF;
   $('o-wk').textContent=k+' m² por m²';$('o-wf').textContent=Math.round(fx*100)+' %';
@@ -1082,11 +1273,20 @@ function water(){
   const km=+wn.value, tot=aport(km), pav=Math.min(km*k,PAVED), rem=Math.max(0,DEF-tot)/DEFICIT0, nb=Math.round(km*1e6/m.A);
   $('o-wn').textContent=kmTxt(km)+' km²';
   const dA=ABAT*y, dB=dA*rem, Y=v=>(60+v*8).toFixed(1);
-  const col=(x,d,lab,c)=>'<rect x="'+x+'" y="30" width="160" height="200" fill="#5A2C18"/><rect x="'+x+'" y="'+Y(d)+'" width="160" height="'+(230-Y(d))+'" fill="#3C92A0" opacity=".85"/>'+
-   '<line x1="'+x+'" x2="'+(x+160)+'" y1="60" y2="60" stroke="#F4F0E4" stroke-dasharray="4 4" opacity=".7"/>'+
-   '<text x="'+(x+80)+'" y="20" fill="#f4f0e4" font-size="11" text-anchor="middle">'+lab+'</text>'+
-   '<text x="'+(x+80)+'" y="'+(+Y(d)-6)+'" fill="'+c+'" font-size="12" font-weight="700" text-anchor="middle">−'+d.toFixed(1)+' m</text>';
-  $('svgW').innerHTML=col(30,dA,'A · Sin BUP','#ffb08a')+col(270,dB,'B · Con '+kmTxt(km)+' km² de BUP','#CFE87E')+'<text x="230" y="56" fill="#f4f0e4" font-size="9" text-anchor="middle" opacity=".7">nivel inicial</text>';
+const col=(x,d,lab,c,g)=>{const yw=+Y(d);let s='<rect x="'+x+'" y="40" width="160" height="190" fill="#2b1a12"/><rect x="'+x+'" y="40" width="160" height="190" fill="url(#soilW)"/>'+
+   '<path d="M'+x+' 104q40 7 80 0t80 0M'+x+' 152q40-6 80 0t80 0M'+x+' 198q40 5 80 0t80 0" stroke="rgba(244,240,228,.16)" fill="none"/>'+
+   '<path d="M'+x+' '+yw+'q20-3 40 0t40 0t40 0t40 0V230H'+x+'Z" fill="#3C92A0" fill-opacity=".7" stroke="#7FC4CE" stroke-width="1.3"/>'+
+   '<line x1="'+x+'" x2="'+(x+160)+'" y1="60" y2="60" stroke="#F4F0E4" stroke-dasharray="3 4" opacity=".6"/>'+
+   '<path d="M'+(x+124)+' 34V'+(yw+16)+'M'+(x+132)+' 34V'+(yw+16)+'" stroke="rgba(244,240,228,.7)" stroke-width="1"/><path d="M'+(x+119)+' 34h18" stroke="#F4F0E4" stroke-width="1.4"/>';
+   if(g)[[x+20,8],[x+50,10],[x+82,7]].forEach(t=>s+='<path d="M'+t[0]+' 40v-'+t[1]+'" stroke="rgba(244,240,228,.6)"/><circle cx="'+t[0]+'" cy="'+(40-t[1]*1.45).toFixed(1)+'" r="'+(t[1]*.75).toFixed(1)+'" fill="#1a3324" stroke="#B7D94C" stroke-width="1.2"/>');
+   else[[x+10,24,15],[x+38,18,10],[x+62,30,21]].forEach(t=>s+='<rect x="'+t[0]+'" y="'+(40-t[2])+'" width="'+t[1]+'" height="'+t[2]+'" fill="#121c18" stroke="rgba(244,240,228,.55)"/>');
+   s+='<path d="M'+x+' 40H'+(x+160)+'" stroke="'+(g?'#B7D94C':'rgba(244,240,228,.6)')+'" stroke-width="1.5"/>'+
+   '<text x="'+x+'" y="11" fill="#f4f0e4" font-size="11">'+lab+'</text>'+
+   '<text x="'+(x+58)+'" y="'+(yw+22)+'" fill="'+c+'" font-size="14" font-weight="700" text-anchor="middle">−'+d.toFixed(1)+' m</text>';return s};
+  $('svgW').innerHTML='<defs><pattern id="soilW" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="2" cy="3" r=".9" fill="rgba(244,240,228,.16)"/><circle cx="7" cy="8" r=".7" fill="rgba(244,240,228,.12)"/></pattern></defs>'+col(30,dA,'A · Sin BUP','#ffb08a',0)+col(270,dB,'B · Con '+kmTxt(km)+' km² de BUP','#CFE87E',1)+'<text x="230" y="63" fill="#f4f0e4" font-size="9" text-anchor="middle" opacity=".7">nivel inicial</text>'+
+   '<text x="230" y="120" fill="rgba(244,240,228,.65)" font-size="9" text-anchor="middle">después de</text>'+
+   '<text x="230" y="148" fill="#f4f0e4" font-size="28" font-weight="700" text-anchor="middle">'+yr+'</text>'+
+   '<text x="230" y="164" fill="rgba(244,240,228,.65)" font-size="9" text-anchor="middle">'+(yr===1?'año':'años')+'</text>';
     $('wk').innerHTML=[[(tot/1e9).toFixed(tot<1e9?3:1)+' hm³','de agua al año que aportan '+kmTxt(km)+' km² de BUP (≈ '+fmt(nb)+' bosques de '+fmt(m.A)+' m²)'],
    [(leaks/1e9).toFixed(1)+' hm³','de extracción evitada con tuberías reparadas (supuesto: reparar todo = 50 % del déficit)'],
    [((1-rem)*100).toFixed(rem>.99?2:0)+' %','del déficit anual cubierto (BUP + tuberías)'],
@@ -1094,6 +1294,7 @@ function water(){
    [fmt(perM2),'L al año por m² de bosque, sin contar el pavimento vecino'],
    [isFinite(need)?fmt(need)+' km²':'—',isFinite(need)?'de BUP para cerrar el déficit con estos supuestos':'no se cierra el déficit ni con 600 km² de BUP']]
    .map(q=>'<div class="kpi"><b>'+q[0]+'</b><span>'+q[1]+'</span></div>').join('');
+  tweenIn($('wk'));
   // calendario
   const s=m.s, S=m.stored, D=S/(s.ann/100)||1, cap=S*.35; let stor=0,peak=0,sh=[],lv=[];
   for(let k=0;k<24;k++){const i=k%12,avail=stor+S*W[i],d=D/12,use=Math.min(avail,d);
@@ -1108,11 +1309,21 @@ function water(){
    [Math.round(rainy*100)+' %','dependencia de la red en jun–oct (A: 100 %)'],
    [fmt(days)+' días','de autonomía con la cisterna llena si se corta la red'],
    [fmt(D)+' L','demanda anual supuesta (riego + comercios)']].map(k=>'<div class="kpi"><b>'+k[0]+'</b><span>'+k[1]+'</span></div>').join('');
+  tweenIn($('ck'));
 }
 $('wq50').onclick=()=>{$('w-n').value=50*area.value/1e6;water()};
 $('wq1k').onclick=()=>{$('w-n').value=1000*area.value/1e6;water()};
 $('wqall').onclick=()=>{if(isFinite(lastNeed)){$('w-n').value=lastNeed}water()};
-$('w-y').oninput=$('w-n').oninput=$('w-k').oninput=$('w-f').oninput=water;
+$('w-y').oninput=$('w-n').oninput=$('w-k').oninput=$('w-f').oninput=()=>water();
+$('w-play').onclick=()=>{
+  if(playRaf){stopPlay();water();return}
+  if(RM.matches){water();return}
+  const Y=+$('w-y').value, dur=Math.max(2000,Y*400), t0=performance.now();
+  setPlay(true);
+  const step=now=>{const p=Math.min(1,(now-t0)/dur);water(Y*p);
+    if(p<1)playRaf=requestAnimationFrame(step);else{playRaf=0;setPlay(false)}};
+  playRaf=requestAnimationFrame(step);
+};
 area.oninput=()=>{userMod=false;update()};
 rain.oninput=update;
 mod.oninput=()=>{userMod=true;update()};
@@ -1126,17 +1337,18 @@ update();
 
 <!-- ============ 01 MENTE ============ -->
 <section data-theme="mente" id="mente">
+  <svg class="seam" viewBox="0 0 180 56" aria-hidden="true"><path d="M90 0v12M90 12c-18 4-30 9-44 22M90 12c18 4 30 9 44 22M90 12c-6 8-9 17-11 30M90 12c6 8 9 17 11 30M46 34c-10 4-17 9-24 16M134 34c10 4 17 9 24 16" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><g fill="currentColor"><circle cx="79" cy="42" r="1.6"/><circle cx="101" cy="42" r="1.6"/><circle cx="22" cy="50" r="1.6"/><circle cx="158" cy="50" r="1.6"/></g></svg>
   <div class="container">
-    <div class="eyebrow"><svg class="mark-icon" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20c-5-1-8-5-7.5-10C4 5 7.5 2 12 2c2 3 2.5 6.5 1 9.5C11.5 15 9 17 11 20z"/><path d="M8.3 12c1.2-1.6 3.1-2.1 4.7-1"/></svg>01 / Salud mental y psiquiatría preventiva</div>
-    <div class="h2-row reveal">
+    <div class="eyebrow"><svg class="mark-icon" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20c-5-1-8-5-7.5-10C4 5 7.5 2 12 2c2 3 2.5 6.5 1 9.5C11.5 15 9 17 11 20z"/><path d="M8.3 12c1.2-1.6 3.1-2.1 4.7-1"/></svg>Salud mental</div>
+    <div class="h2-row">
       <h2>Las ciudades nos están volviendo ansiosos.</h2>
       <p class="lead">El diseño urbano de alta densidad somete a quienes lo habitan a estrés crónico: ruido constante, hacinamiento, congestión, sobreestimulación sensorial. Los investigadores llaman a esto el fenómeno de las <strong style="color:var(--ink)">"ciudades ansiosas"</strong> — y no es una metáfora, es un marco clínico. Frente a la arquitectura gris, el bosque urbano actúa como un amortiguador neuropsicológico.</p>
     </div>
 
-    <div class="grid grid-2 reveal">
+    <div class="grid grid-2">
       <div class="card">
-        <span class="stat">+20%</span>
-        <h3>Cobertura verde al 20%</h3>
+        <span class="stat">−10 %</span>
+        <h3>Menos depresión con 20 % de verde</h3>
         <p>Las proyecciones epidemiológicas estiman que llevar la cobertura vegetal al 20% en zonas residenciales reduciría más del 10% la depresión y casi 20% el estrés y la ansiedad poblacional.</p>
       </div>
       <div class="card">
@@ -1145,18 +1357,16 @@ update();
         <p>En ensayos clínicos con apoyo de app móvil, pacientes con depresión bajaron su puntuación en la escala MADRS de una media de 21.5 a 7.1 tras el programa.</p>
       </div>
       <div class="card">
-        <span class="stat">Londres, 2015</span>
         <h3>Menos fármacos</h3>
         <p>En los distritos de Londres con mayor densidad arbórea, las personas con depresión clínica necesitaron tasas significativamente más bajas de antidepresivos.</p>
       </div>
       <div class="card">
-        <span class="stat">Atención</span>
         <h3>"Fascinación suave"</h3>
         <p>El dosel arbóreo induce un estado atencional restaurador: la corteza prefrontal se recupera de la fatiga mental de forma similar a los estados meditativos.</p>
       </div>
     </div>
 
-    <div class="quiet-card reveal">
+    <div class="quiet-card">
       <h3 style="display:flex; align-items:flex-start; gap:.6rem;"><svg width="20" height="20" viewBox="0 0 22 22" fill="none" stroke="var(--agua-300)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0; margin-top:.2rem;"><path d="M11 20c-5-1-8-5-7.5-10C4 5 7.5 2 12 2c2 3 2.5 6.5 1 9.5C11.5 15 9 17 11 20z"/><path d="M8.3 12c1.2-1.6 3.1-2.1 4.7-1"/></svg>Un factor protector frente al riesgo de suicidio</h3>
       <p style="color:var(--ink-soft);">La correlación entre vegetación urbana y mortalidad por suicidio es uno de los hallazgos más sólidos de la epidemiología ambiental reciente. Estudios satelitales que miden el índice de vegetación (NDVI) encuentran una asociación inversa robusta, independiente del nivel de ingreso, el género o el grado de urbanización.</p>
       <ul>
@@ -1171,14 +1381,15 @@ update();
 
 <!-- ============ 02 CUERPO ============ -->
 <section data-theme="cuerpo" id="cuerpo">
+  <svg class="seam" viewBox="0 0 180 56" aria-hidden="true"><path d="M90 0v12M90 12c-18 4-30 9-44 22M90 12c18 4 30 9 44 22M90 12c-6 8-9 17-11 30M90 12c6 8 9 17 11 30M46 34c-10 4-17 9-24 16M134 34c10 4 17 9 24 16" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><g fill="currentColor"><circle cx="79" cy="42" r="1.6"/><circle cx="101" cy="42" r="1.6"/><circle cx="22" cy="50" r="1.6"/><circle cx="158" cy="50" r="1.6"/></g></svg>
   <div class="container">
-    <div class="eyebrow"><svg class="mark-icon" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20c-5-1-8-5-7.5-10C4 5 7.5 2 12 2c2 3 2.5 6.5 1 9.5C11.5 15 9 17 11 20z"/><path d="M5 11h2.3l1.3-2.3L11 13l1.3-2h3"/></svg>02 / Fisiología clínica y salud pública</div>
-    <div class="h2-row reveal">
+    <div class="eyebrow"><svg class="mark-icon" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20c-5-1-8-5-7.5-10C4 5 7.5 2 12 2c2 3 2.5 6.5 1 9.5C11.5 15 9 17 11 20z"/><path d="M5 11h2.3l1.3-2.3L11 13l1.3-2h3"/></svg>Salud física</div>
+    <div class="h2-row">
       <h2>El cuerpo también vive mejor cerca de los árboles.</h2>
       <p class="lead">La silvicultura urbana interviene la biología humana mucho más allá de lo psicológico: longevidad, recuperación clínica y desarrollo infantil están directamente vinculados a la densidad arbórea de un vecindario.</p>
     </div>
 
-    <div class="grid grid-4 reveal">
+    <div class="grid grid-4">
       <div class="card">
         <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 8.6c0-3.2-2.6-5.6-5.6-5.6-1.8 0-3.4.9-4.4 2.3C9.8 3.9 8.2 3 6.4 3 3.4 3 .8 5.4.8 8.6c0 5 6 9 11.2 12.4C17.2 17.6 23.2 13.6 23.2 8.6"/><path d="M3 12h3l2-3 3 5 2-3h4"/></svg></div>
         <h3>Corazón y pulmones</h3>
@@ -1201,7 +1412,7 @@ update();
       </div>
     </div>
 
-    <div class="note-strip reveal">
+    <div class="note-strip">
       <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12c2-4 5-6 9-6s7 2 9 6c-2 4-5 6-9 6s-7-2-9-6z"/><circle cx="12" cy="12" r="2.5"/></svg></div>
       <p>Los bosques periurbanos intactos, lejos del centro urbano, funcionan como una barrera profiláctica: al conservar biodiversidad y hábitat, reducen el contagio de patógenos (<em>spillover</em>) desde la fauna silvestre hacia las poblaciones humanas — desde la malaria hasta nuevos virus respiratorios. A esto se suma evidencia de pesos al nacer más altos en comunidades con mayor densidad arbórea, y menos caídas físicas en programas de naturaleza para población geriátrica.</p>
     </div>
@@ -1210,34 +1421,40 @@ update();
 
 <!-- ============ 03 AGUA ============ -->
 <section data-theme="agua" id="agua">
+  <svg class="seam" viewBox="0 0 180 56" aria-hidden="true"><path d="M90 0v12M90 12c-18 4-30 9-44 22M90 12c18 4 30 9 44 22M90 12c-6 8-9 17-11 30M90 12c6 8 9 17 11 30M46 34c-10 4-17 9-24 16M134 34c10 4 17 9 24 16" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><g fill="currentColor"><circle cx="79" cy="42" r="1.6"/><circle cx="101" cy="42" r="1.6"/><circle cx="22" cy="50" r="1.6"/><circle cx="158" cy="50" r="1.6"/></g></svg>
   <div class="container">
-    <div class="eyebrow"><svg class="mark-icon" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 3c3 4 5.5 7.3 5.5 10.3a5.5 5.5 0 11-11 0C5.5 10.3 8 7 11 3z"/><path d="M11 9.5v7M8.7 14c1-1.3 2.6-1.6 4.3-1"/></svg>03 / Resiliencia hídrica</div>
-    <div class="h2-row reveal">
+    <div class="eyebrow"><svg class="mark-icon" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 3c3 4 5.5 7.3 5.5 10.3a5.5 5.5 0 11-11 0C5.5 10.3 8 7 11 3z"/><path d="M11 9.5v7M8.7 14c1-1.3 2.6-1.6 4.3-1"/></svg>Agua</div>
+    <div class="h2-row">
       <h2>Cada árbol es una esponja biológica.</h2>
       <p class="lead">El asfalto impide que el agua se infiltre, multiplicando la velocidad y el volumen de la escorrentía: alcantarillados sobrecargados, inundaciones y ríos contaminados. El bosque urbano resuelve esto a múltiples escalas, desde la hoja hasta el acuífero.</p>
     </div>
 
-    <ul class="bullets reveal">
-      <li><strong>Más de 380 litros</strong> (100 galones) de agua interceptados, almacenados y evaporados por un árbol maduro en cada tormenta; algunas especies de hoja densa superan los <strong>15,000 litros al año</strong>.</li>
-      <li>Combinada con azoteas verdes, pavimentos porosos y biorretención, la cobertura arbórea de un distrito puede reducir hasta <strong>65% el volumen de escorrentía pluvial</strong>.</li>
-      <li>Por cada <strong>5% adicional</strong> de dosel urbano, la escorrentía superficial de la ciudad cae alrededor de un <strong>2%</strong>.</li>
-      <li>Más del <strong>47% de los contaminantes</strong> superficiales se neutralizan en los primeros 15 minutos de una tormenta, gracias a la biomasa edáfica y los sistemas de raíces.</li>
-      <li>Los sistemas radiculares evitan que se pierdan cerca de <strong>11,000 toneladas de suelo fértil</strong> al año en una ciudad de tamaño medio.</li>
+    <ul class="figs">
+      <li><span class="fig">380<small> L</small></span><p>o más de agua intercepta, almacena y evapora un árbol maduro en cada tormenta. Algunas especies de hoja densa superan los 15,000 litros al año.</p></li>
+      <li><span class="fig">65<small> %</small></span><p>menos escorrentía pluvial, como máximo, cuando el arbolado de un distrito se combina con azoteas verdes, pavimentos porosos y biorretención.</p></li>
+      <li><span class="fig">2<small> %</small></span><p>cae la escorrentía superficial de la ciudad por cada 5 % adicional de dosel urbano.</p></li>
+      <li><span class="fig">47<small> %</small></span><p>de los contaminantes superficiales se neutralizan en los primeros 15 minutos de una tormenta, gracias al suelo y a las raíces.</p></li>
+      <li><span class="fig">11,000<small> t</small></span><p>de suelo fértil al año evitan perder las raíces en una ciudad de tamaño medio.</p></li>
     </ul>
 
-    <div class="case-study reveal">
-      <h3 style="display:flex; align-items:flex-start; gap:.65rem;"><svg width="24" height="24" viewBox="0 0 22 22" fill="none" stroke="var(--feozem-300)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0; margin-top:.3rem;"><path d="M11 3c3 4 5.5 7.3 5.5 10.3a5.5 5.5 0 11-11 0C5.5 10.3 8 7 11 3z"/><path d="M11 9.5v7M8.7 14c1-1.3 2.6-1.6 4.3-1"/></svg>Bosque de Cobos-Parga, Aguascalientes</h3>
-      <p class="lead" style="color:var(--ink-soft);">A escala local, esta reserva periurbana ilustra con precisión el potencial hidrológico del arbolado nativo bien conservado.</p>
-      <p style="color:var(--ink-soft); max-width:680px;">Con una precipitación media regional de 530 mm anuales, las 176.6 hectáreas del Bosque de Cobos-Parga tienen un potencial de captación documentado de hasta <strong style="color:var(--ink)">935,980 metros cúbicos de agua al año</strong>. Sus suelos tipo <strong style="color:var(--ink)">Feozem</strong> — ricos en materia orgánica — junto con una cobertura vegetal continua, mantienen una tasa de erosión prácticamente nula y garantizan la infiltración profunda hacia los acuíferos de los que depende la capital del estado.</p>
-      <div class="case-stats">
-        <div class="mini"><span class="num">176.6 ha</span><span class="lbl">Superficie de la reserva</span></div>
-        <div class="mini"><span class="num">530 mm</span><span class="lbl">Precipitación media anual</span></div>
-        <div class="mini"><span class="num">935,980 m³</span><span class="lbl">Captación potencial / año</span></div>
-        <div class="mini"><span class="num">≈0%</span><span class="lbl">Erosión en suelo Feozem</span></div>
+    <div class="case-study">
+      <div class="case-text">
+        <h3>Bosque de Cobos-Parga, Aguascalientes</h3>
+        <p class="lead">A escala local, esta reserva periurbana ilustra el potencial hidrológico del arbolado nativo bien conservado.</p>
+        <p>Con una precipitación media regional de 530 mm anuales, sus 176.6 hectáreas tienen un potencial de captación documentado de hasta 935,980 metros cúbicos de agua al año. Sus suelos tipo Feozem, ricos en materia orgánica, y su cobertura vegetal continua mantienen la erosión prácticamente en cero y garantizan la infiltración profunda hacia los acuíferos de los que depende la capital del estado.</p>
+      </div>
+      <div class="case-fig">
+        <span class="big">935,980<small>m³</small></span>
+        <span class="lbl">de agua al año puede captar la reserva</span>
+        <dl>
+          <div><dt>176.6 ha</dt><dd>de superficie</dd></div>
+          <div><dt>530 mm</dt><dd>de lluvia al año</dd></div>
+          <div><dt>≈ 0 %</dt><dd>de erosión</dd></div>
+        </dl>
       </div>
     </div>
 
-    <div class="note-strip reveal">
+    <div class="note-strip">
       <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c3 4 6 7.5 6 11.5a6 6 0 11-12 0C6 9.5 9 6 12 2z"/></svg></div>
       <p>A escala continental, las grandes masas forestales liberan vapor de agua hacia la atmósfera formando corrientes conocidas como <strong>"ríos voladores"</strong>, que transportan y estabilizan el régimen de lluvias del que dependen las ciudades, actuando como un blindaje natural frente a las sequías.</p>
     </div>
@@ -1246,22 +1463,23 @@ update();
 
 <!-- ============ 04 CLIMA ============ -->
 <section data-theme="clima" id="clima">
+  <svg class="seam" viewBox="0 0 180 56" aria-hidden="true"><path d="M90 0v12M90 12c-18 4-30 9-44 22M90 12c18 4 30 9 44 22M90 12c-6 8-9 17-11 30M90 12c6 8 9 17 11 30M46 34c-10 4-17 9-24 16M134 34c10 4 17 9 24 16" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><g fill="currentColor"><circle cx="79" cy="42" r="1.6"/><circle cx="101" cy="42" r="1.6"/><circle cx="22" cy="50" r="1.6"/><circle cx="158" cy="50" r="1.6"/></g></svg>
   <div class="container">
-    <div class="eyebrow"><svg class="mark-icon" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="15.5" cy="6" r="2.3"/><path d="M15.5 1.7v1.3M15.5 9v1.3M11.6 6h1.3M17.7 6H19M12.6 3.1l.9.9M17.5 7.9l.9.9M12.6 8.9l.9-.9M17.5 4.1l.9-.9"/><path d="M9 20c-4.3-1-7-4.6-6.4-9C3.2 7 6.4 4 10 4.3c1.3 2.6 1.5 5.7.2 8.3C9 15 7.2 17.2 9 20z"/></svg>04 / Regulación ecológica y climática</div>
-    <div class="h2-row reveal">
+    <div class="eyebrow"><svg class="mark-icon" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="15.5" cy="6" r="2.3"/><path d="M15.5 1.7v1.3M15.5 9v1.3M11.6 6h1.3M17.7 6H19M12.6 3.1l.9.9M17.5 7.9l.9.9M12.6 8.9l.9-.9M17.5 4.1l.9-.9"/><path d="M9 20c-4.3-1-7-4.6-6.4-9C3.2 7 6.4 4 10 4.3c1.3 2.6 1.5 5.7.2 8.3C9 15 7.2 17.2 9 20z"/></svg>Clima y aire</div>
+    <div class="h2-row">
       <h2>El bosque urbano es el aire acondicionado de la ciudad.</h2>
       <p class="lead">El concreto y el asfalto absorben calor durante el día y lo liberan lentamente de noche: el llamado <strong style="color:var(--ink)">Efecto de Isla de Calor Urbana</strong>. Las superficies artificiales del centro pueden estar entre 11 y 22 °C más calientes que el entorno rural circundante.</p>
     </div>
 
-    <ul class="bullets reveal">
-      <li>Mediante sombra directa y enfriamiento evaporativo, los corredores arbolados bajan la temperatura a nivel de calle entre <strong>2 y 8 grados Celsius</strong>.</li>
-      <li>Si las principales ciudades europeas hubieran duplicado su cobertura arbórea —de 15% a 30%— antes de la ola de calor de 2015, se habrían evitado más de <strong>2,600 muertes prematuras</strong>.</li>
-      <li>Las hojas filtran mecánicamente las partículas <strong>PM10 y PM2.5</strong> —las más peligrosas para los pulmones— y absorben gases como ozono, SO₂, NOx, COV y CO.</li>
-      <li>El bosque urbano de Houston remueve <strong>60,575 toneladas</strong> de contaminantes al año (valor estimado: 295.7 millones de dólares); el de Nueva York, <strong>1,821 toneladas métricas</strong>.</li>
-      <li>Un árbol grande y maduro (tronco de más de 76 cm de diámetro) elimina hasta <strong>70 veces más contaminación</strong> que un ejemplar joven, y secuestra cerca de <strong>150 kg de CO₂</strong> al año.</li>
+    <ul class="figs">
+      <li><span class="fig">2–8<small> °C</small></span><p>menos a nivel de calle bajo corredores arbolados, por la sombra directa y el enfriamiento por evaporación.</p></li>
+      <li><span class="fig">2,600</span><p>muertes prematuras se habrían evitado en la ola de calor europea de 2015 si las grandes ciudades hubieran duplicado su arbolado, de 15 % a 30 %.</p></li>
+      <li><span class="fig">PM2.5</span><p>y PM10, las partículas más dañinas para los pulmones, quedan atrapadas en las hojas, que además absorben ozono, SO₂, NOx, COV y CO.</p></li>
+      <li><span class="fig">60,575<small> t</small></span><p>de contaminantes al año remueve el bosque urbano de Houston, un servicio valuado en 295.7 millones de dólares. El de Nueva York remueve 1,821 t.</p></li>
+      <li><span class="fig">70<small>×</small></span><p>más contaminación elimina un árbol grande y maduro (tronco de más de 76 cm) que uno joven. Además secuestra cerca de 150 kg de CO₂ al año.</p></li>
     </ul>
 
-    <div class="note-strip reveal">
+    <div class="note-strip">
       <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9a3 3 0 013-3h7a2.5 2.5 0 110 5H4M4 15h13a2.5 2.5 0 110 5H9"/></svg></div>
       <p>Una hectárea de dosel arbóreo produce el oxígeno que respira diariamente un grupo de 18 personas, y un 35% de la seguridad alimentaria mundial depende de polinizadores que necesitan bosques estables para reproducirse. Por eso la elección de especie importa: nativas como el mezquite o el huizache se adaptan al clima semiárido a costo casi nulo, mientras que especies exóticas como el eucalipto o el ficus exigen riego intensivo y dañan banquetas y tuberías con sus raíces invasivas.</p>
     </div>
@@ -1270,6 +1488,7 @@ update();
 
 <!-- ============ 05 DATOS ============ -->
 <section data-theme="datos" id="datos">
+  <svg class="seam" viewBox="0 0 180 56" aria-hidden="true"><path d="M90 0v12M90 12c-18 4-30 9-44 22M90 12c18 4 30 9 44 22M90 12c-6 8-9 17-11 30M90 12c6 8 9 17 11 30M46 34c-10 4-17 9-24 16M134 34c10 4 17 9 24 16" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><g fill="currentColor"><circle cx="79" cy="42" r="1.6"/><circle cx="101" cy="42" r="1.6"/><circle cx="22" cy="50" r="1.6"/><circle cx="158" cy="50" r="1.6"/></g></svg>
   <div class="rings-watermark" aria-hidden="true">
     <svg viewBox="0 0 200 200">
       <g fill="none" stroke="var(--feozem-500)">
@@ -1285,43 +1504,21 @@ update();
     </svg>
   </div>
   <div class="container">
-    <div class="eyebrow"><svg class="mark-icon" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="11" cy="11" r="9"/><circle cx="11" cy="11" r="6"/><circle cx="11" cy="11" r="3"/><path d="M11 2v18M2 11h18" stroke-width=".8" opacity=".45"/></svg>05 / La evidencia, en números</div>
-    <div class="h2-row reveal">
+    <div class="eyebrow"><svg class="mark-icon" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="11" cy="11" r="9"/><circle cx="11" cy="11" r="6"/><circle cx="11" cy="11" r="3"/><path d="M11 2v18M2 11h18" stroke-width=".8" opacity=".45"/></svg>La evidencia en números</div>
+    <div class="h2-row">
       <h2>Lo que hace cada árbol, en cifras.</h2>
       <p class="lead">Una síntesis de los indicadores más representativos del informe completo, listos para citar en juntas, presupuestos y cabildos.</p>
     </div>
 
-    <div class="counter-grid reveal">
-      <div class="counter-card">
-        <svg class="ring-mark" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="11" cy="11" r="9"/><circle cx="11" cy="11" r="5.5"/><circle cx="11" cy="11" r="2"/></svg>
-        <span class="num" data-count="935980" data-decimals="0">0</span>
-        <span class="lbl">m³ de agua captados al año — Bosque de Cobos-Parga</span>
-      </div>
-      <div class="counter-card">
-        <svg class="ring-mark" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="11" cy="11" r="9"/><circle cx="11" cy="11" r="5.5"/><circle cx="11" cy="11" r="2"/></svg>
-        <span class="pre">Hasta</span>
-        <span class="num" data-count="65">0</span><span class="num" style="font-size:1.4rem;">%</span>
-        <span class="lbl">de reducción de escorrentía pluvial con infraestructura verde combinada</span>
-      </div>
-      <div class="counter-card">
-        <svg class="ring-mark" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="11" cy="11" r="9"/><circle cx="11" cy="11" r="5.5"/><circle cx="11" cy="11" r="2"/></svg>
-        <span class="num" data-count="15000">0</span>
-        <span class="lbl">litros de agua interceptados al año por un árbol maduro de hoja densa</span>
-      </div>
-      <div class="counter-card">
-        <svg class="ring-mark" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="11" cy="11" r="9"/><circle cx="11" cy="11" r="5.5"/><circle cx="11" cy="11" r="2"/></svg>
-        <span class="pre">Hasta</span>
-        <span class="num" data-count="8">0</span><span class="num" style="font-size:1.4rem;">°C</span>
-        <span class="lbl">menos de temperatura bajo el dosel arbóreo (efecto isla de calor)</span>
-      </div>
-      <div class="counter-card">
-        <svg class="ring-mark" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="11" cy="11" r="9"/><circle cx="11" cy="11" r="5.5"/><circle cx="11" cy="11" r="2"/></svg>
-        <span class="num" data-count="150">0</span>
-        <span class="lbl">kg de CO₂ secuestrados al año por un árbol grande y sano</span>
-      </div>
+    <div class="counter-grid">
+      <div class="counter-card"><span class="num">935,980<small>m³</small></span><span class="lbl">de agua al año puede captar el Bosque de Cobos-Parga</span></div>
+      <div class="counter-card"><span class="num">65<small>%</small></span><span class="lbl">menos escorrentía pluvial, como máximo, con infraestructura verde combinada</span></div>
+      <div class="counter-card"><span class="num">15,000<small>L</small></span><span class="lbl">de agua intercepta al año un árbol maduro de hoja densa</span></div>
+      <div class="counter-card"><span class="num">8<small>°C</small></span><span class="lbl">menos, como máximo, bajo el dosel arbóreo</span></div>
+      <div class="counter-card"><span class="num">150<small>kg</small></span><span class="lbl">de CO₂ al año secuestra un árbol grande y sano</span></div>
     </div>
 
-    <div class="datos-cta reveal">
+    <div class="datos-cta">
       <a href="Bosque_Urbano.pdf" class="btn btn-primary">Descargar el informe (PDF)
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg>
       </a>
@@ -1344,8 +1541,8 @@ update();
         <circle cx="466" cy="126" r="2.2"/>
       </g>
     </svg>
-    <div class="eyebrow" style="justify-content:center;">06 / Fuentes y referencias</div>
-    <div class="h2-row reveal" style="margin-inline:auto; text-align:center; align-items:center;">
+    <div class="eyebrow" style="justify-content:center;">Fuentes</div>
+    <div class="h2-row" style="margin-inline:auto; text-align:center; align-items:center;">
       <h2 style="font-size:clamp(1.7rem,3vw,2.3rem);">Cada cifra de esta página viene de algún lugar.</h2>
       <p class="lead" style="margin-inline:auto;">Selección de las fuentes académicas, institucionales y periodísticas citadas en el informe completo «Análisis Integral de la Infraestructura Verde Urbana».</p>
     </div>
@@ -1384,13 +1581,6 @@ update();
 </footer>
 
 <script>
-// reveal on scroll
-const reveals = document.querySelectorAll('.reveal');
-const io = new IntersectionObserver((entries)=>{
-  entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('is-visible'); io.unobserve(e.target); } });
-},{threshold:.15, rootMargin:'0px 0px -40px 0px'});
-reveals.forEach(el=>io.observe(el));
-
 // top progress bar
 const progressBar = document.getElementById('progress');
 const nav = document.getElementById('siteNav');
@@ -1401,6 +1591,37 @@ function onScroll(){
   if(h.scrollTop > window.innerHeight * 0.6 || mainNav.classList.contains('open')){ nav.classList.add('show'); } else { nav.classList.remove('show'); }
 }
 document.addEventListener('scroll', ()=>requestAnimationFrame(onScroll), {passive:true});
+
+// plano del nodo
+(function(){
+  const zf=document.querySelector('.zones'), info=document.getElementById('zinfo'), DEF=info.textContent;
+  const ZI={per:'Accesos en los cuatro lados. Los arbustos y cactáceas nativos frenan el ruido, el polvo y el calor que llegan de la calle.',
+    tra:'En este ejemplo hay 16 módulos de 8 a 20 m²: 32 empleos directos. Sus techos llevan la lluvia a la cisterna subterránea.',
+    nuc:'Mezquites, huizaches y tepozanes con el dosel cerrado: entre 4 y 8 °C más fresco que la calle, con bancas y juegos a la sombra.',
+    agua:'Del 15 al 25 % del predio. Aquí se junta la lluvia que no cabe en la cisterna y se infiltra hacia el acuífero.'};
+  const USOS=['frutas y verduras','comida tradicional','sastrería','reparación de calzado','plantas y semillas nativas','productos de la región'];
+  let lock=null, selMod=null;
+  const modMsg=m=>'Módulo '+(+m+1)+' de 16 · por ejemplo, '+USOS[m%USOS.length]+'. Su techo con 5 % de pendiente lleva la lluvia a la cisterna.';
+  function set(z,msg){
+    if(z)zf.dataset.active=z;else delete zf.dataset.active;
+    info.textContent=msg||(z?ZI[z]:DEF);
+    zf.querySelectorAll('.zk').forEach(b=>b.setAttribute('aria-pressed',b.dataset.z===z));
+  }
+  function mark(m){if(selMod)selMod.classList.remove('sel');selMod=m;if(m)m.classList.add('sel')}
+  zf.querySelectorAll('[data-z]').forEach(el=>{
+    const z=el.dataset.z;
+    el.addEventListener('mouseenter',()=>{if(!lock)set(z)});
+    el.addEventListener('mouseleave',()=>{if(!lock)set(null)});
+    el.addEventListener('focus',()=>{if(!lock)set(z)});
+    el.addEventListener('blur',()=>{if(!lock)set(null)});
+    el.addEventListener('click',()=>{mark(null);lock=lock===z?null:z;set(lock)});
+  });
+  zf.querySelectorAll('.mod').forEach(m=>{
+    m.addEventListener('mouseenter',()=>{if(!lock)set('tra',modMsg(m.dataset.m))});
+    m.addEventListener('mouseleave',()=>{if(!lock)set('tra')});
+    m.addEventListener('click',e=>{e.stopPropagation();lock='tra';mark(m);set('tra',modMsg(m.dataset.m))});
+  });
+})();
 
 // menú móvil
 const menuBtn = document.querySelector('.menu-btn');
@@ -1415,28 +1636,7 @@ mainNav.querySelectorAll('a').forEach(a=>a.addEventListener('click', ()=>{
 
 onScroll();
 
-// animated counters
-const counters = document.querySelectorAll('[data-count]');
-const cio = new IntersectionObserver((entries)=>{
-  entries.forEach(e=>{
-    if(e.isIntersecting){
-      const el = e.target;
-      const target = parseFloat(el.getAttribute('data-count'));
-      const dur = 1400;
-      const start = performance.now();
-      function tick(now){
-        const p = Math.min(1, (now-start)/dur);
-        const eased = 1 - Math.pow(1-p, 3);
-        const val = target * eased;
-        el.textContent = target >= 1000 ? Math.round(val).toLocaleString('es-MX') : (Number.isInteger(target) ? Math.round(val) : val.toFixed(1));
-        if(p < 1){ requestAnimationFrame(tick); }
-      }
-      requestAnimationFrame(tick);
-      cio.unobserve(el);
-    }
-  });
-},{threshold:.4});
-counters.forEach(el=>cio.observe(el));
+
 </script>
 </body>
 </html>
